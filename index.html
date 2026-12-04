@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond — A place to belong</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="#" class="logo" data-page="home">beyond<span>.</span></a>
+
+    <nav class="main-nav">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="spaces">Our spaces</button>
+        <button class="nav-link" data-page="about">About</button>
+    </nav>
+
+    <div class="header-actions">
+        <button id="theme-toggle" class="icon-button" aria-label="Toggle theme">☾</button>
+        <button id="login-button" class="outline-button">Sign in</button>
+        <button id="join-button" class="primary-button">Join us</button>
+    </div>
+
+    <button class="menu-button" id="menu-button" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="home-page">
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">A COMMUNITY THAT UNDERSTANDS</p>
+                <h1>You are more than<br>what you're going through<span>.</span></h1>
+                <p class="hero-description">
+                    A little corner of the internet for people living with
+                    long-term illness, and the people who care about them.
+                    A place to share, create, connect and simply be.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-button large" data-action="join">Find your space</button>
+                    <button class="text-button" data-page="about">Discover Beyond →</button>
+                </div>
+
+                <p class="hero-note">No pressure to explain. No need to pretend.</p>
+            </div>
+
+            <div class="hero-art">
+                <div class="art-circle circle-one"></div>
+                <div class="art-circle circle-two"></div>
+                <div class="art-card">
+                    <span class="art-symbol">✳</span>
+                    <p>There is room<br>for you here.</p>
+                    <span class="art-small">— beyond community</span>
+                </div>
+                <span class="floating-star star-one">✦</span>
+                <span class="floating-star star-two">✧</span>
+            </div>
+        </section>
+
+        <section class="intro-section section-padding">
+            <p class="eyebrow">A DIFFERENT KIND OF COMMUNITY</p>
+            <h2>Some things are easier<br>when you don't have to explain.</h2>
+            <p class="section-description">
+                Beyond is built around the little things that make us human:
+                stories, creativity, memories, conversations and connection.
+                You don't have to be having a good day to belong here.
+            </p>
+        </section>
+
+        <section class="spaces-preview section-padding" id="spaces">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE BEYOND</p>
+                    <h2>Find a space that feels like yours.</h2>
+                </div>
+                <button class="text-button" data-page="spaces">Explore all spaces →</button>
+            </div>
+
+            <div class="spaces-grid" id="home-spaces-grid"></div>
+        </section>
+
+        <section class="quote-section">
+            <span class="quote-mark">“</span>
+            <h2>You don't have to be okay<br>to be welcome here.</h2>
+            <p>That's what Beyond is about.</p>
+        </section>
+
+        <section class="join-section section-padding">
+            <p class="eyebrow">YOUR SPACE IS WAITING</p>
+            <h2>Come as you are.</h2>
+            <p>Whether you want to share a story, make something, or just listen — there's a place for you.</p>
+            <button class="primary-button large" data-action="join">Become part of Beyond</button>
+        </section>
+
+    </section>
+
+
+    <!-- SPACES PAGE -->
+    <section class="page" id="spaces-page">
+        <section class="page-heading">
+            <p class="eyebrow">THE BEYOND COMMUNITY</p>
+            <h1>Our spaces<span>.</span></h1>
+            <p>Different corners for different feelings, thoughts and stories.</p>
+        </section>
+
+        <div class="spaces-grid full-grid" id="all-spaces-grid"></div>
+    </section>
+
+
+    <!-- ABOUT PAGE -->
+    <section class="page" id="about-page">
+        <section class="page-heading">
+            <p class="eyebrow">OUR STORY</p>
+            <h1>More than a diagnosis<span>.</span></h1>
+            <p>Beyond is a community built around people, not conditions.</p>
+        </section>
+
+        <section class="about-content">
+            <div class="about-card">
+                <h2>Why Beyond?</h2>
+                <p>
+                    Living with a long-term illness can make the world feel
+                    smaller. Sometimes people don't know what to say, and
+                    sometimes you don't want to explain.
+                </p>
+                <p>
+                    Beyond exists to make room for everything that doesn't
+                    fit into a medical label: creativity, humour, friendship,
+                    frustration, hope and ordinary everyday life.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h2>What we believe</h2>
+                <ul class="belief-list">
+                    <li>People are more than their health conditions.</li>
+                    <li>Everyone deserves to feel heard.</li>
+                    <li>Creativity can bring people together.</li>
+                    <li>Support should never require pretending.</li>
+                    <li>There is no single right way to belong.</li>
+                </ul>
+            </div>
+        </section>
+    </section>
+
+
+    <!-- MEMBER DASHBOARD -->
+    <section class="page" id="dashboard-page">
+        <div class="dashboard-header">
+            <div>
+                <p class="eyebrow">YOUR BEYOND</p>
+                <h1>Welcome in, <span id="member-name">friend</span>.</h1>
+                <p class="muted">Your space, at your own pace.</p>
+            </div>
+            <button class="outline-button" id="logout-button">Sign out</button>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <span>✦</span>
+                <p class="muted">Your contributions</p>
+                <h3 id="contribution-count">0</h3>
+            </div>
+            <div class="stat-card">
+                <span>♡</span>
+                <p class="muted">Your saved memories</p>
+                <h3 id="memory-count">0</h3>
+            </div>
+            <div class="stat-card">
+                <span>✎</span>
+                <p class="muted">Your journal entries</p>
+                <h3 id="journal-count">0</h3>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR COMMUNITY</p>
+                    <h2>Where would you like to go?</h2>
+                </div>
+            </div>
+            <div class="spaces-grid" id="dashboard-spaces-grid"></div>
+        </div>
+
+        <div class="dashboard-section">
+            <h2>Your personal corner</h2>
+            <div class="personal-grid">
+                <button class="personal-card" data-page="journal">
+                    <span>✎</span>
+                    <h3>My Journal</h3>
+                    <p>A place for your thoughts.</p>
+                </button>
+                <button class="personal-card" data-page="letters">
+                    <span>♡</span>
+                    <h3>Letters to Keep</h3>
+                    <p>Words worth holding onto.</p>
+                </button>
+                <button class="personal-card" data-page="memories">
+                    <span>✧</span>
+                    <h3>Memory Museum</h3>
+                    <p>Collect the little things.</p>
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-section owner-preview">
+            <p class="eyebrow">DEMO FEATURE</p>
+            <h2>Owners Desk</h2>
+            <p class="muted">Preview the community management area. This is not protected by real permissions yet.</p>
+            <button class="outline-button" data-page="owners">Open Owners Desk →</button>
+        </div>
+    </section>
+
+
+    <!-- INDIVIDUAL COMMUNITY SPACE -->
+    <section class="page" id="space-page">
+        <button class="text-button back-button" data-page="dashboard">← Back to your spaces</button>
+        <div class="page-heading">
+            <p class="eyebrow" id="space-eyebrow">BEYOND COMMUNITY</p>
+            <h1 id="space-title">The Commons<span>.</span></h1>
+            <p id="space-description"></p>
+        </div>
+
+        <div class="content-panel">
+            <form id="post-form" class="post-form">
+                <label for="post-content">Add something to this space</label>
+                <textarea id="post-content" placeholder="Whatever is on your mind..." required></textarea>
+                <div class="form-footer">
+                    <span class="muted">Share only what you're comfortable sharing.</span>
+                    <button class="primary-button" type="submit">Share</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="space-posts" class="posts-list"></div>
+    </section>
+
+
+    <!-- JOURNAL -->
+    <section class="page" id="journal-page">
+        <div class="page-heading">
+            <p class="eyebrow">YOUR PERSONAL CORNER</p>
+            <h1>My Journal<span>.</span></h1>
+            <p>A private place for your thoughts in this browser.</p>
+        </div>
+
+        <div class="content-panel">
+            <form id="journal-form">
+                <label for="journal-content">What's on your mind?</label>
+                <textarea id="journal-content" placeholder="Start wherever you like..." required></textarea>
+                <button class="primary-button" type="submit">Save entry</button>
+            </form>
+        </div>
+        <div id="journal-list" class="posts-list"></div>
+    </section>
+
+
+    <!-- LETTERS -->
+    <section class="page" id="letters-page">
+        <div class="page-heading">
+            <p class="eyebrow">WORDS TO HOLD ONTO</p>
+            <h1>Letters to Keep<span>.</span></h1>
+            <p>Write a letter to yourself or someone important to you.</p>
+        </div>
+
+        <div class="content-panel">
+            <form id="letter-form">
+                <label for="letter-title">Letter title</label>
+                <input id="letter-title" type="text" placeholder="A letter for..." required>
+                <label for="letter-content">Your letter</label>
+                <textarea id="letter-content" placeholder="Dear..." required></textarea>
+                <button class="primary-button" type="submit">Keep this letter</button>
+            </form>
+        </div>
+        <div id="letters-list" class="posts-list"></div>
+    </section>
+
+
+    <!-- RIPPLE WALL -->
+    <section class="page" id="ripple-page">
+        <div class="page-heading">
+            <p class="eyebrow">SMALL WORDS, BIG RIPPLE</p>
+            <h1>Ripple Wall<span>.</span></h1>
+            <p>Leave a little encouragement for someone passing by.</p>
+        </div>
+
+        <div class="content-panel">
+            <form id="ripple-form">
+                <label for="ripple-content">Leave a note</label>
+                <textarea id="ripple-content" placeholder="A little reminder for someone..." required></textarea>
+                <button class="primary-button" type="submit">Add to the wall</button>
+            </form>
+        </div>
+        <div id="ripple-list" class="ripple-grid"></div>
+    </section>
+
+
+    <!-- MEMORY MUSEUM -->
+    <section class="page" id="memories-page">
+        <div class="page-heading">
+            <p class="eyebrow">LITTLE THINGS MATTER</p>
+            <h1>Memory Museum<span>.</span></h1>
+            <p>Collect moments, reminders and things you don't want to forget.</p>
+        </div>
+
+        <div class="content-panel">
+            <form id="memory-form">
+                <label for="memory-title">What would you like to remember?</label>
+                <input id="memory-title" type="text" placeholder="A little moment..." required>
+                <label for="memory-content">Add a few words</label>
+                <textarea id="memory-content" placeholder="Tell the story..."></textarea>
+                <button class="primary-button" type="submit">Save memory</button>
+            </form>
+        </div>
+        <div id="memories-list" class="memory-grid"></div>
+    </section>
+
+
+    <!-- CALENDAR -->
+    <section class="page" id="calendar-page">
+        <div class="page-heading">
+            <p class="eyebrow">THINGS TO LOOK FORWARD TO</p>
+            <h1>Community Calendar<span>.</span></h1>
+            <p>A place for community activities and upcoming moments.</p>
+        </div>
+
+        <div class="content-panel">
+            <form id="event-form">
+                <label for="event-title">Event name</label>
+                <input id="event-title" type="text" placeholder="Community catch-up..." required>
+                <label for="event-date">Date</label>
+                <input id="event-date" type="date" required>
+                <label for="event-description">Description</label>
+                <textarea id="event-description" placeholder="What's happening?"></textarea>
+                <button class="primary-button" type="submit">Add event</button>
+            </form>
+        </div>
+        <div id="events-list" class="posts-list"></div>
+    </section>
+
+
+    <!-- OWNERS DESK -->
+    <section class="page" id="owners-page">
+        <div class="page-heading">
+            <p class="eyebrow">COMMUNITY MANAGEMENT</p>
+            <h1>Owners Desk<span>.</span></h1>
+            <p>A demo area for community announcements and weekly questions.</p>
+        </div>
+
+        <div class="notice">
+            Demo only: anyone using this frontend can open this page. Real access restrictions will be added with the backend.
+        </div>
+
+        <div class="content-panel">
+            <form id="announcement-form">
+                <h2>Post an announcement</h2>
+                <label for="announcement-content">Announcement</label>
+                <textarea id="announcement-content" placeholder="Share an update..." required></textarea>
+                <button class="primary-button" type="submit">Publish announcement</button>
+            </form>
+        </div>
+
+        <div class="content-panel">
+            <form id="question-form">
+                <h2>Set the weekly question</h2>
+                <label for="weekly-question">Question</label>
+                <input id="weekly-question" type="text" placeholder="What's one small thing that made you smile?" required>
+                <button class="primary-button" type="submit">Publish question</button>
+            </form>
+        </div>
+
+        <h2>Community announcements</h2>
+        <div id="announcements-list" class="posts-list"></div>
+
+        <h2>Weekly question</h2>
+        <div id="question-display" class="content-panel muted"></div>
+    </section>
+
+</main>
+
+
+<!-- SIGN IN / JOIN MODAL -->
+<div class="modal hidden" id="auth-modal">
+    <div class="modal-card">
+        <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+        <p class="eyebrow">WELCOME TO BEYOND</p>
+        <h2 id="modal-title">Come on in.</h2>
+        <p class="muted" id="modal-description">Let's make a little space for you.</p>
+
+        <form id="auth-form">
+            <label for="auth-name">Your name</label>
+            <input id="auth-name" type="text" placeholder="What should we call you?" required>
+
+            <label for="auth-email">Email address</label>
+            <input id="auth-email" type="email" placeholder="you@example.com" required>
+
+            <button class="primary-button full-width" type="submit" id="auth-submit">Join Beyond</button>
+        </form>
+
+        <p class="fine-print">This is a frontend demo. It does not create a real account or verify your email.</p>
+    </div>
+</div>
+
+
+<footer class="footer">
+    <a href="#" class="logo" data-page="home">beyond<span>.</span></a>
+    <p>A place to belong, beyond the labels.</p>
+    <p class="copyright">© 2026 Beyond Community. Made with care.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
