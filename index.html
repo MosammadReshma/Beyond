@@ -17,20 +17,30 @@
 
     <nav class="main-nav">
         <button class="nav-link active" data-page="home">Home</button>
-        <button class="nav-link" data-page="spaces">Our spaces</button>
+        <button class="nav-link" data-page="commons">The Commons</button>
+        <button class="nav-link" data-page="spaces">Spaces</button>
+        <button class="nav-link" data-page="calendar">Calendar</button>
+        <button class="nav-link" data-page="ripple">Ripple Wall</button>
+        <button class="nav-link" data-page="memories">Memory Museum</button>
+        <button class="nav-link" data-page="wins">Small Wins</button>
+        <button class="nav-link" data-page="recommendations">Recommendations</button>
+        <button class="nav-link" data-page="founders">Founders</button>
+        <button class="nav-link" data-page="owners">Owners Desk</button>
         <button class="nav-link" data-page="about">About</button>
     </nav>
 
     <div class="header-actions">
         <button id="theme-toggle" class="icon-button" aria-label="Toggle theme">☾</button>
-        <button id="login-button" class="outline-button">Sign in</button>
-        <button id="join-button" class="primary-button">Join us</button>
+        <button id="login-button" class="primary-button">Join us</button>
     </div>
 
     <button class="menu-button" id="menu-button" aria-label="Open menu">☰</button>
 </header>
 
 <main>
+    <div class="global-page-tools" id="global-page-tools">
+        <button class="text-button back-button" id="back-button" type="button">← Back</button>
+    </div>
 
     <!-- HOME PAGE -->
     <section class="page active" id="home-page">
@@ -46,7 +56,7 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <button class="primary-button large" data-action="join">Find your space</button>
+                    <button class="primary-button large" data-action="join">Join us</button>
                     <button class="text-button" data-page="about">Discover Beyond →</button>
                 </div>
 
@@ -93,16 +103,39 @@
             <h2>You don't have to be okay<br>to be welcome here.</h2>
             <p>That's what Beyond is about.</p>
         </section>
-
-        <section class="join-section section-padding">
-            <p class="eyebrow">YOUR SPACE IS WAITING</p>
-            <h2>Come as you are.</h2>
-            <p>Whether you want to share a story, make something, or just listen — there's a place for you.</p>
-            <button class="primary-button large" data-action="join">Become part of Beyond</button>
-        </section>
-
     </section>
 
+    <!-- THE COMMONS: COMMUNITY HUB -->
+    <section class="page" id="commons-page">
+        <section class="page-heading">
+            <p class="eyebrow">THE HEART OF BEYOND</p>
+            <h1>The Commons<span>.</span></h1>
+            <p>Announcements, the weekly question, and everyday community conversations.</p>
+        </section>
+        <div class="commons-layout">
+            <section class="commons-feature">
+                <p class="eyebrow">THIS WEEK</p>
+                <h2>Question of the Week</h2>
+                <div id="commons-question" class="weekly-question">A question will appear here when the organizers publish one.</div>
+            </section>
+            <section class="commons-feature">
+                <p class="eyebrow">A THOUGHT TO KEEP</p>
+                <h2>Community quote</h2>
+                <div id="commons-quote" class="weekly-question">A quote from the organizers will appear here.</div>
+            </section>
+            <section class="commons-feature">
+                <p class="eyebrow">COMMUNITY UPDATES</p>
+                <h2>Announcements</h2>
+                <div id="commons-announcements" class="posts-list compact-list"></div>
+            </section>
+        </div>
+        <section class="commons-conversation">
+            <div class="section-heading">
+                <div><p class="eyebrow">SAY HELLO</p><h2>Everyday conversations</h2></div>
+                <button class="primary-button" id="commons-conversation-button">Open conversation board</button>
+            </div>
+        </section>
+    </section>
 
     <!-- SPACES PAGE -->
     <section class="page" id="spaces-page">
@@ -114,7 +147,6 @@
 
         <div class="spaces-grid full-grid" id="all-spaces-grid"></div>
     </section>
-
 
     <!-- ABOUT PAGE -->
     <section class="page" id="about-page">
@@ -151,8 +183,7 @@
             </div>
         </section>
     </section>
-
-
+``````html
     <!-- MEMBER DASHBOARD -->
     <section class="page" id="dashboard-page">
         <div class="dashboard-header">
@@ -334,34 +365,107 @@
             <p>A place for community activities and upcoming moments.</p>
         </div>
 
-        <div class="content-panel">
-            <form id="event-form">
-                <label for="event-title">Event name</label>
-                <input id="event-title" type="text" placeholder="Community catch-up..." required>
-                <label for="event-date">Date</label>
-                <input id="event-date" type="date" required>
-                <label for="event-description">Description</label>
-                <textarea id="event-description" placeholder="What's happening?"></textarea>
-                <button class="primary-button" type="submit">Add event</button>
-            </form>
-        </div>
-        <div id="events-list" class="posts-list"></div>
+        <div class="calendar-note">Upcoming community gatherings and activities, scheduled by the organizers.</div>
+        <div id="events-list" class="calendar-list"></div>
     </section>
 
 
+    <!-- SMALL WINS -->
+    <section class="page" id="wins-page">
+        <section class="page-heading">
+            <p class="eyebrow">EVERY LITTLE THING COUNTS</p>
+            <h1>Small Wins<span>.</span></h1>
+            <p>Share a moment you’re proud of, however small it may feel.</p>
+        </section>
+        <div class="content-panel">
+            <form id="win-form">
+                <label for="win-content">What’s your small win?</label>
+                <textarea id="win-content" placeholder="I managed to..." required></textarea>
+                <button class="primary-button" type="submit">Share my win</button>
+            </form>
+        </div>
+        <div id="wins-list" class="wins-wall"></div>
+    </section>
+
+    <!-- COMMUNITY RECOMMENDATIONS -->
+    <section class="page" id="recommendations-page">
+        <section class="page-heading">
+            <p class="eyebrow">GOOD THINGS ARE BETTER SHARED</p>
+            <h1>Recommendations<span>.</span></h1>
+            <p>Books, anime, games, music, shows, and anything you think someone might love.</p>
+        </section>
+        <div class="content-panel">
+            <form id="recommendation-form">
+                <label for="recommendation-type">What are you recommending?</label>
+                <select id="recommendation-type" required>
+                    <option value="Book">Book</option><option value="Anime">Anime</option>
+                    <option value="Game">Game</option><option value="Show or movie">Show or movie</option>
+                    <option value="Music">Music</option><option value="Other">Other</option>
+                </select>
+                <label for="recommendation-title">Title</label>
+                <input id="recommendation-title" type="text" placeholder="Title or name" required>
+                <label for="recommendation-note">Why do you recommend it?</label>
+                <textarea id="recommendation-note" placeholder="A few words about why you love it..." required></textarea>
+                <button class="primary-button" type="submit">Share recommendation</button>
+            </form>
+        </div>
+        <div id="recommendations-list" class="recommendations-grid"></div>
+    </section>
+
+    <!-- FOUNDERS CORNER -->
+    <section class="page" id="founders-page">
+        <section class="page-heading">
+            <p class="eyebrow">THE PEOPLE BEHIND BEYOND</p>
+            <h1>Founders’ Corner<span>.</span></h1>
+            <p>Meet the founders and learn the stories that brought Beyond to life.</p>
+        </section>
+        <div class="founders-grid" id="founders-grid">
+            <article class="founder-card">
+                <span class="founder-mark">✦</span>
+                <h2>Our beginning</h2>
+                <p>The story of why Beyond was created, what the founders hoped to build, and the people they wanted this community to reach.</p>
+                <p class="muted">Founder names and personal stories can be added here when you share them.</p>
+            </article>
+        </div>
+    </section>
+
     <!-- OWNERS DESK -->
     <section class="page" id="owners-page">
-        <div class="page-heading">
-            <p class="eyebrow">COMMUNITY MANAGEMENT</p>
-            <h1>Owners Desk<span>.</span></h1>
-            <p>A demo area for community announcements and weekly questions.</p>
+        <div class="owners-dashboard-header">
+            <div>
+                <p class="eyebrow">COMMUNITY MANAGEMENT</p>
+                <h1>Welcome to your desk<span>.</span></h1>
+                <p class="muted">A home base for the people who keep Beyond running.</p>
+            </div>
+            <div class="owners-create-wrap">
+                <button class="primary-button owners-plus" id="owners-plus" aria-expanded="false" aria-controls="owners-create-menu">＋</button>
+                <div class="owners-create-menu hidden" id="owners-create-menu">
+                    <button type="button" data-owner-create="quote">Post a quote</button>
+                    <button type="button" data-owner-create="announcement">Post an announcement</button>
+                    <button type="button" data-owner-create="question">Set Question of the Week</button>
+                    <button type="button" data-owner-create="event">Schedule a calendar event</button>
+                </div>
+            </div>
+        </div>
+        <div class="notice">Frontend demo: the Owners Desk is not protected by real organizer permissions yet. Publishing here stores data in this browser only.</div>
+
+        <div class="owners-summary-grid">
+            <article class="stat-card"><p class="muted">Announcements</p><h3 id="owner-announcement-count">0</h3></article>
+            <article class="stat-card"><p class="muted">Upcoming events</p><h3 id="owner-event-count">0</h3></article>
+            <article class="stat-card"><p class="muted">Community quotes</p><h3 id="owner-quote-count">0</h3></article>
         </div>
 
-        <div class="notice">
-            Demo only: anyone using this frontend can open this page. Real access restrictions will be added with the backend.
+        <div class="content-panel owner-editor hidden" id="owner-quote-editor">
+            <form id="quote-form">
+                <h2>Share a quote</h2>
+                <label for="quote-content">Quote</label>
+                <textarea id="quote-content" placeholder="A thought worth sharing..." required></textarea>
+                <label for="quote-credit">Credit (optional)</label>
+                <input id="quote-credit" type="text" placeholder="Author or source">
+                <button class="primary-button" type="submit">Publish quote</button>
+            </form>
         </div>
-
-        <div class="content-panel">
+        <div class="content-panel owner-editor hidden" id="owner-announcement-editor">
             <form id="announcement-form">
                 <h2>Post an announcement</h2>
                 <label for="announcement-content">Announcement</label>
@@ -369,8 +473,7 @@
                 <button class="primary-button" type="submit">Publish announcement</button>
             </form>
         </div>
-
-        <div class="content-panel">
+        <div class="content-panel owner-editor hidden" id="owner-question-editor">
             <form id="question-form">
                 <h2>Set the weekly question</h2>
                 <label for="weekly-question">Question</label>
@@ -378,12 +481,27 @@
                 <button class="primary-button" type="submit">Publish question</button>
             </form>
         </div>
+        <div class="content-panel owner-editor hidden" id="owner-event-editor">
+            <form id="event-form">
+                <h2>Schedule a community event</h2>
+                <label for="event-title">Event name</label>
+                <input id="event-title" type="text" placeholder="Community catch-up..." required>
+                <label for="event-date">Date</label>
+                <input id="event-date" type="date" required>
+                <label for="event-description">Description</label>
+                <textarea id="event-description" placeholder="What's happening?"></textarea>
+                <button class="primary-button" type="submit">Add event to calendar</button>
+            </form>
+        </div>
 
-        <h2>Community announcements</h2>
-        <div id="announcements-list" class="posts-list"></div>
-
-        <h2>Weekly question</h2>
-        <div id="question-display" class="content-panel muted"></div>
+        <section class="owners-content-section">
+            <h2>Community announcements</h2>
+            <div id="announcements-list" class="posts-list"></div>
+        </section>
+        <section class="owners-content-section">
+            <h2>Question of the Week</h2>
+            <div id="question-display" class="content-panel muted"></div>
+        </section>
     </section>
 
 </main>
@@ -394,7 +512,7 @@
     <div class="modal-card">
         <button class="modal-close" id="modal-close" aria-label="Close">×</button>
         <p class="eyebrow">WELCOME TO BEYOND</p>
-        <h2 id="modal-title">Come on in.</h2>
+        <h2 id="modal-title">Join Beyond.</h2>
         <p class="muted" id="modal-description">Let's make a little space for you.</p>
 
         <form id="auth-form">
