@@ -1,3 +1,6 @@
+// --------------------------------
+// BEYOND — JAVASCRIPT
+// --------------------------------
 
 
 // 1. COMMUNITY SPACES
@@ -95,11 +98,16 @@ function saveItem(key, value) {
 let currentMember = getItem("beyondMember");
 
 let currentSpace = "commons";
+let previousPage = "home";
 
 
 // 4. PAGE NAVIGATION
 
 function showPage(pageName) {
+    const currentVisible = document.querySelector(".page.active");
+    if (currentVisible && currentVisible.id !== pageName + "-page") {
+        previousPage = currentVisible.id.replace("-page", "");
+    }
 
     // Hide every page first
     document.querySelectorAll(".page").forEach(page => {
@@ -121,8 +129,11 @@ function showPage(pageName) {
         );
     });
 
-    // Close mobile menu
+    // Close mobile menu and show the back control outside Home
     document.querySelector(".main-nav").classList.remove("open");
+    document.getElementById("global-page-tools").classList.toggle("visible", pageName !== "home");
+    document.getElementById("back-button").textContent =
+        previousPage === "space" ? "← Back to spaces" : "← Back";
 
     // Update dashboard when opened
     if (pageName === "dashboard") {
@@ -136,6 +147,9 @@ function showPage(pageName) {
     if (pageName === "memories") renderMemories();
     if (pageName === "calendar") renderEvents();
     if (pageName === "owners") renderOwnersDesk();
+    if (pageName === "commons") renderCommons();
+    if (pageName === "wins") renderWins();
+    if (pageName === "recommendations") renderRecommendations();
 
     window.scrollTo({
         top: 0,
@@ -151,11 +165,24 @@ document.addEventListener("click", function(event) {
 
     if (pageButton) {
         const page = pageButton.dataset.page;
-        showPage(page);
+        if (page === "commons") {
+            showPage("commons");
+        } else {
+            showPage(page);
+        }
     }
 
 });
 
+
+document.getElementById("back-button").addEventListener("click", function() {
+    const active = document.querySelector(".page.active");
+    if (active && active.id === "space-page") {
+        showPage("spaces");
+        return;
+    }
+    showPage(previousPage && previousPage !== active?.id.replace("-page", "") ? previousPage : "home");
+});
 
 // 5. RENDERING SPACE CARDS
 
@@ -170,8 +197,6 @@ function createSpaceCard(space) {
         </button>
     `;
 }
-
-
 function renderSpaceCards() {
 
     const homeGrid = document.getElementById("home-spaces-grid");
@@ -204,6 +229,12 @@ document.addEventListener("click", function(event) {
 
 function openSpace(spaceId) {
 
+    const directPages = { letters: "letters", ripple: "ripple", memories: "memories", calendar: "calendar" };
+    if (directPages[spaceId]) {
+        showPage(directPages[spaceId]);
+        return;
+    }
+
     currentSpace = spaceId;
 
     const space = spaces.find(item => item.id === spaceId);
@@ -217,6 +248,12 @@ function openSpace(spaceId) {
         space.name.toUpperCase();
 
     document.getElementById("post-content").value = "";
+
+    if (spaceId === "commons") {
+        showPage("commons");
+        renderCommons();
+        return;
+    }
 
     showPage("space");
 
@@ -355,12 +392,11 @@ function closeAuthModal() {
 
 }
 
-document.getElementById("join-button").addEventListener("click", openAuthModal);
-
 document.getElementById("login-button").addEventListener("click", openAuthModal);
 
 document.querySelectorAll('[data-action="join"]').forEach(button => {
     button.addEventListener("click", openAuthModal);
+});
 });
 
 document.getElementById("modal-close").addEventListener("click", closeAuthModal);
@@ -413,6 +449,9 @@ document.getElementById("logout-button").addEventListener("click", function() {
     localStorage.removeItem("beyondMember");
 
     showPage("home");
+renderCommons();
+renderWins();
+renderRecommendations();
 
 });
 
@@ -557,8 +596,7 @@ document.getElementById("letter-form").addEventListener("submit", function(event
     document.getElementById("letter-form").reset();
 
     renderLetters();
-
-});
+    });
 
 
 function renderLetters() {
@@ -743,6 +781,8 @@ document.getElementById("event-form").addEventListener("submit", function(event)
 
     event.preventDefault();
 
+    if (!currentMember) { openAuthModal(); return; }
+
     const title = document.getElementById("event-title").value.trim();
     const date = document.getElementById("event-date").value;
     const description = document.getElementById("event-description").value.trim();
@@ -756,7 +796,7 @@ document.getElementById("event-form").addEventListener("submit", function(event)
         title: title,
         date: date,
         description: description
-    });
+            });
 
     // Sort events by date
     events.sort((a, b) => a.date.localeCompare(b.date));
@@ -771,28 +811,25 @@ document.getElementById("event-form").addEventListener("submit", function(event)
 
 
 function renderEvents() {
-
     const container = document.getElementById("events-list");
     const events = getData("beyondEvents");
-
-    if (events.length === 0) {
+    if (!events.length) {
         container.innerHTML = `<p class="empty-message">No events have been added yet.</p>`;
         return;
     }
-
     container.innerHTML = events.map(item => `
-        <article class="post-card">
-            <h3>${escapeHTML(item.title)}</h3>
-            <p>${escapeHTML(item.description)}</p>
-            <div class="post-meta">${escapeHTML(item.date)}</div>
-            <button class="delete-button" data-delete-event="${item.id}">
-                Delete event
-            </button>
+        <article class="calendar-event">
+            <div class="event-date">${escapeHTML(item.date)}</div>
+            <div class="event-details">
+                <h3>${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.description || "")}</p>
+                <button class="outline-button" data-join-event="${item.id}">
+                    ${getData("beyondEventJoins").includes(item.id) ? "You're going" : "Join event"}
+                </button>
+            </div>
         </article>
     `).join("");
-
 }
-
 
 document.addEventListener("click", function(event) {
 
@@ -836,6 +873,7 @@ document.getElementById("announcement-form").addEventListener("submit", function
     document.getElementById("announcement-form").reset();
 
     renderOwnersDesk();
+    renderCommons();
 
 });
 
@@ -853,6 +891,7 @@ document.getElementById("question-form").addEventListener("submit", function(eve
     document.getElementById("question-form").reset();
 
     renderOwnersDesk();
+    renderCommons();
 
 });
 
@@ -884,6 +923,10 @@ function renderOwnersDesk() {
     document.getElementById("question-display").textContent =
         question || "No weekly question has been published yet.";
 
+    document.getElementById("owner-announcement-count").textContent = announcements.length;
+    document.getElementById("owner-event-count").textContent = getData("beyondEvents").length;
+    document.getElementById("owner-quote-count").textContent = getItem("beyondQuote") ? 1 : 0;
+    renderCommons();
 }
 
 
@@ -905,6 +948,145 @@ document.addEventListener("click", function(event) {
 
 });
 
+
+
+document.getElementById("commons-conversation-button").addEventListener("click", function() {
+    currentSpace = "commons";
+    const space = spaces.find(item => item.id === "commons");
+    document.getElementById("space-title").textContent = space.name + ".";
+    document.getElementById("space-description").textContent = space.description;
+    document.getElementById("space-eyebrow").textContent = space.name.toUpperCase();
+    showPage("space");
+    renderSpacePosts();
+});
+
+// EXTRA COMMUNITY FEATURES
+
+function renderCommons() {
+    const announcements = getData("beyondAnnouncements");
+    const announcementContainer = document.getElementById("commons-announcements");
+    announcementContainer.innerHTML = announcements.length ? announcements.map(item => `
+        <article class="post-card compact-post">
+            <p>${escapeHTML(item.content)}</p>
+            <div class="post-meta">${escapeHTML(item.date)}</div>
+            <button class="outline-button" data-join-announcement="${item.id}">
+                ${getData("beyondAnnouncementJoins").includes(item.id) ? "Joined" : "Join announcement"}
+            </button>
+        </article>
+    `).join("") : `<p class="empty-message">No announcements yet. Check back soon.</p>`;
+
+    document.getElementById("commons-question").textContent =
+        getItem("beyondQuestion") || "The organizers haven’t posted this week’s question yet.";
+    const quote = getItem("beyondQuote");
+    document.getElementById("commons-quote").textContent =
+        quote ? `“${quote.content}”${quote.credit ? " — " + quote.credit : ""}` :
+        "A quote from the organizers will appear here.";
+}
+
+function renderWins() {
+    const wins = getData("beyondWins");
+    const container = document.getElementById("wins-list");
+    container.innerHTML = wins.length ? wins.map(win => `
+        <article class="win-card">
+            <span class="win-spark">✦</span>
+            <p>${escapeHTML(win.content)}</p>
+            <div class="post-meta">Shared by ${escapeHTML(win.author)} · ${escapeHTML(win.date)}</div>
+        </article>
+    `).join("") : `<p class="empty-message">Your community’s small wins will show up here.</p>`;
+}
+
+document.getElementById("win-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+    if (!currentMember) { openAuthModal(); return; }
+    const content = document.getElementById("win-content").value.trim();
+    if (!content) return;
+    const wins = getData("beyondWins");
+    wins.unshift({ id: Date.now(), content, author: currentMember.name, date: new Date().toLocaleDateString() });
+    saveData("beyondWins", wins);
+    this.reset();
+    renderWins();
+});
+
+function renderRecommendations() {
+    const items = getData("beyondRecommendations");
+    const container = document.getElementById("recommendations-list");
+    container.innerHTML = items.length ? items.map(item => `
+        <article class="recommendation-card">
+            <span class="recommendation-type">${escapeHTML(item.type)}</span>
+            <h3>${escapeHTML(item.title)}</h3>
+            <p>${escapeHTML(item.note)}</p>
+            <div class="post-meta">Recommended by ${escapeHTML(item.author)} · ${escapeHTML(item.date)}</div>
+        </article>
+    `).join("") : `<p class="empty-message">No recommendations yet. Be the first to share something you love.</p>`;
+}
+
+document.getElementById("recommendation-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    if (!currentMember) { openAuthModal(); return; }
+    const type = document.getElementById("recommendation-type").value;
+    const title = document.getElementById("recommendation-title").value.trim();
+    const note = document.getElementById("recommendation-note").value.trim();
+    if (!title || !note) return;
+    const items = getData("beyondRecommendations");
+    items.unshift({ id: Date.now(), type, title, note, author: currentMember.name, date: new Date().toLocaleDateString() });
+    saveData("beyondRecommendations", items);
+    this.reset();
+    renderRecommendations();
+});
+
+// Owners Desk create menu: choose which editor to open
+const ownersPlus = document.getElementById("owners-plus");
+const ownersMenu = document.getElementById("owners-create-menu");
+ownersPlus.addEventListener("click", function() {
+    const isOpen = !ownersMenu.classList.contains("hidden");
+    ownersMenu.classList.toggle("hidden", isOpen);
+    ownersPlus.setAttribute("aria-expanded", String(!isOpen));
+});
+
+document.querySelectorAll("[data-owner-create]").forEach(button => {
+    button.addEventListener("click", function() {
+        document.querySelectorAll(".owner-editor").forEach(editor => editor.classList.add("hidden"));
+        const editor = document.getElementById("owner-" + this.dataset.ownerCreate + "-editor");
+        if (editor) editor.classList.remove("hidden");
+        ownersMenu.classList.add("hidden");
+        ownersPlus.setAttribute("aria-expanded", "false");
+    });
+});
+
+document.getElementById("quote-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const content = document.getElementById("quote-content").value.trim();
+    const credit = document.getElementById("quote-credit").value.trim();
+    if (!content) return;
+    saveItem("beyondQuote", { content, credit, date: new Date().toLocaleDateString() });
+    this.reset();
+    document.getElementById("owner-quote-editor").classList.add("hidden");
+    renderOwnersDesk();
+    renderCommons();
+});
+
+// Join/RSVP interactions for announcements and calendar events
+document.addEventListener("click", function(event) {
+    const announcementButton = event.target.closest("[data-join-announcement]");
+    if (announcementButton) {
+        if (!currentMember) { openAuthModal(); return; }
+        const id = Number(announcementButton.dataset.joinAnnouncement);
+        const joined = getData("beyondAnnouncementJoins");
+        if (!joined.includes(id)) joined.push(id);
+        saveData("beyondAnnouncementJoins", joined);
+        renderCommons();
+    }
+
+    const eventButton = event.target.closest("[data-join-event]");
+    if (eventButton) {
+        if (!currentMember) { openAuthModal(); return; }
+        const id = Number(eventButton.dataset.joinEvent);
+        const joined = getData("beyondEventJoins");
+        if (!joined.includes(id)) joined.push(id);
+        saveData("beyondEventJoins", joined);
+        renderEvents();
+    }
+});
 
 // 18. DARK MODE
 
@@ -953,3 +1135,6 @@ if (currentMember) {
 }
 
 showPage("home");
+renderCommons();
+renderWins();
+renderRecommendations();
