@@ -397,7 +397,6 @@ h3 {
 
 .navigation-overlay {
     position: fixed;
-    inset: 76px 0 0;
     z-index: 999;
 
     overflow-y: auto;
