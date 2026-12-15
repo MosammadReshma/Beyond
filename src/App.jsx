@@ -1,15 +1,45 @@
+import { Routes, Route, Navigate } from "react-router-dom";
 
-import { Routes, Route } from 'react-router-dom';
-import Welcome from './pages/Welcome';
-import Join from './pages/Join';
-import Community from './pages/Community';
+import Welcome from "./pages/Welcome";
+import Join from "./pages/Join";
+
+import {
+  InteriorLayout,
+  Commons,
+  GalleryPage,
+  Journal,
+  Inspiration,
+  DailyQuestions,
+  CalendarPage,
+  FoundersDesk,
+  AboutUs,
+  AroundTheGlobe,
+} from "./pages/Interior";
 
 function App() {
   return (
     <Routes>
+      {/* Existing exterior pages — unchanged */}
       <Route path="/" element={<Welcome />} />
       <Route path="/join" element={<Join />} />
-      <Route path="/community" element={<Community />} />
+
+      {/* New interior pages */}
+      <Route path="/community" element={<InteriorLayout />}>
+        <Route index element={<Commons />} />
+      </Route>
+
+      <Route element={<InteriorLayout />}>
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/journal" element={<Journal />} />
+        <Route path="/inspiration" element={<Inspiration />} />
+        <Route path="/questions" element={<DailyQuestions />} />
+        <Route path="/calendar" element={<CalendarPage />} />
+        <Route path="/founders" element={<FoundersDesk />} />
+        <Route path="/about" element={<AboutUs />} />
+        <Route path="/globe" element={<AroundTheGlobe />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
