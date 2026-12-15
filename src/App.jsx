@@ -14,6 +14,7 @@ import {
   FoundersDesk,
   AboutUs,
   AroundTheGlobe,
+  Partnership,
 } from "./pages/Interior";
 
 function App() {
@@ -36,6 +37,7 @@ function App() {
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/founders" element={<FoundersDesk />} />
         <Route path="/about" element={<AboutUs />} />
+        <Route path="/partners" element={<Partnership />} />
         <Route path="/globe" element={<AroundTheGlobe />} />
       </Route>
 

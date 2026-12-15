@@ -1,0 +1,202 @@
+.partnership-heading {
+  position: relative;
+  text-align: center;
+  max-width: 720px;
+  margin: 15px auto 38px;
+}
+
+.partnership-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.3rem);
+  font-weight: 500;
+  color: #62516f;
+  margin: 12px 0;
+}
+
+.partnership-heading h1 span {
+  color: #c28eaa;
+}
+
+.partnership-heading p {
+  color: #817889;
+  line-height: 1.8;
+  max-width: 590px;
+  margin: auto;
+}
+
+.partner-feature {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto 28px;
+  padding: 55px 45px 38px;
+  text-align: center;
+  background: #fffaf8;
+  border: 1px solid #eadfe8;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px rgba(104, 79, 105, 0.07);
+  overflow: hidden;
+}
+
+.partner-flower {
+  position: absolute;
+  top: 15px;
+  right: 24px;
+  font-size: 45px;
+  color: #d7b5c8;
+  transform: rotate(15deg);
+}
+
+.partner-icon {
+  width: 76px;
+  height: 76px;
+  margin: 23px auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eee7f5;
+  color: #78648d;
+}
+
+.partner-feature h2 {
+  color: #65516f;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.partner-intro {
+  max-width: 550px;
+  margin: 0 auto;
+  color: #82778a;
+  line-height: 1.8;
+}
+
+.partner-divider {
+  width: 75px;
+  height: 1px;
+  background: #d9bfd0;
+  margin: 30px auto;
+}
+
+.partner-story {
+  max-width: 610px;
+  margin: auto;
+  text-align: left;
+}
+
+.partner-story h3 {
+  color: #715e7b;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.partner-story p {
+  color: #817889;
+  line-height: 1.9;
+  margin: 15px 0;
+}
+
+.partner-thankyou {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #9b718c;
+  background: #f5edf3;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 30px;
+  font-size: 0.92rem;
+}
+
+.partner-review {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto 28px;
+  padding: 38px 30px;
+  border-radius: 23px;
+  background: #f0edf7;
+  text-align: center;
+  overflow: hidden;
+}
+
+.review-decoration {
+  position: absolute;
+  top: -25px;
+  left: 20px;
+  font-family: Georgia, serif;
+  font-size: 130px;
+  color: rgba(132, 108, 154, 0.12);
+}
+
+.partner-review h2 {
+  font-family: Georgia, serif;
+  color: #675775;
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin: 14px 0;
+}
+
+.review-placeholder {
+  color: #83798d;
+  line-height: 1.8;
+}
+
+.review-coming {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+  padding: 10px 17px;
+  background: rgba(255,255,255,0.7);
+  color: #816b91;
+  border-radius: 30px;
+  font-size: 0.9rem;
+}
+
+.review-attribution {
+  color: #76677f;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+
+.partnership-bottom {
+  text-align: center;
+  padding: 38px 20px 25px;
+}
+
+.partnership-bottom h2 {
+  color: #6b5878;
+  font-family: Georgia, serif;
+  font-weight: 500;
+  font-size: 1.65rem;
+}
+
+.partnership-bottom p {
+  color: #867b8d;
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 12px auto;
+}
+
+.partnership-flourish {
+  display: block;
+  margin-top: 20px;
+  color: #bd91ae;
+  letter-spacing: 8px;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .partner-feature {
+    padding: 45px 22px 28px;
+  }
+
+  .partner-thankyou {
+    flex-direction: column;
+    line-height: 1.6;
+  }
+}

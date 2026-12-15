@@ -1,0 +1,294 @@
+.gallery-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 15px auto 38px;
+}
+
+.gallery-heading h1 {
+  font-family: Georgia, serif;
+  color: #65536f;
+  font-size: clamp(2.3rem, 5vw, 3.2rem);
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.gallery-heading h1 span {
+  color: #c28eaa;
+}
+
+.gallery-heading p {
+  color: #82798a;
+  line-height: 1.8;
+}
+
+.gallery-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 27px 30px;
+  margin-bottom: 30px;
+  border-radius: 22px;
+  background: #f2edf7;
+}
+
+.gallery-intro h2 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  color: #6c5878;
+  margin: 9px 0;
+}
+
+.gallery-intro p {
+  color: #847a8b;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.gallery-upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 30px;
+  background: #826d91;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.gallery-upload-button:hover {
+  background: #705c80;
+  transform: translateY(-2px);
+}
+
+.museum-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.museum-tile {
+  padding: 10px 10px 15px;
+  background: #fffdfb;
+  border: 1px solid #eee4e9;
+  border-radius: 13px;
+  box-shadow: 0 7px 20px rgba(92, 72, 94, 0.08);
+  transition: transform 0.25s;
+}
+
+.museum-tile:hover {
+  transform: translateY(-5px) rotate(-0.5deg);
+}
+
+.museum-tile:nth-child(even) {
+  margin-top: 28px;
+}
+
+.museum-image-button {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #eee7f1;
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.museum-image-button img {
+  display: block;
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.museum-image-button:hover img {
+  transform: scale(1.04);
+}
+
+.museum-view-label {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.9);
+  color: #6e5c79;
+  font-size: 0.76rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.museum-image-button:hover .museum-view-label {
+  opacity: 1;
+}
+
+.museum-caption {
+  padding: 12px 5px 0;
+}
+
+.museum-caption h3 {
+  color: #6d5b76;
+  font-family: Georgia, serif;
+  font-weight: 500;
+  font-size: 1.08rem;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.museum-caption p {
+  color: #968b99;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.gallery-empty {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  border: 1px dashed #d9cbdc;
+  border-radius: 22px;
+  color: #8a7796;
+  background: #fcf9fc;
+  padding: 25px;
+}
+
+.gallery-empty h2 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  margin: 0;
+  color: #6e5d79;
+}
+
+.gallery-empty p {
+  color: #918698;
+}
+
+.gallery-error {
+  padding: 12px 16px;
+  background: #fff0ef;
+  color: #9b4c4c;
+  border-radius: 12px;
+}
+
+.gallery-footnote {
+  text-align: center;
+  color: #968a98;
+  font-size: 0.85rem;
+  margin: 28px 0 5px;
+}
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(37, 29, 42, 0.78);
+}
+
+.gallery-lightbox-content {
+  position: relative;
+  width: min(850px, 100%);
+  max-height: 90vh;
+  padding: 15px;
+  border-radius: 18px;
+  background: #fffaf8;
+  overflow: auto;
+}
+
+.gallery-lightbox-content > img {
+  display: block;
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #eee9ef;
+}
+
+.gallery-close {
+  position: absolute;
+  z-index: 2;
+  top: 23px;
+  right: 23px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.93);
+  color: #685774;
+  cursor: pointer;
+}
+
+.lightbox-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4px 2px;
+}
+
+.lightbox-caption h2 {
+  color: #6d5b76;
+  font-family: Georgia, serif;
+  font-weight: 500;
+  margin: 0 0 5px;
+}
+
+.lightbox-caption p {
+  color: #918698;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.gallery-delete {
+  border: 0;
+  background: #f7e9ed;
+  color: #a35d78;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .museum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .gallery-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .museum-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .museum-tile:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .museum-image-button img {
+    height: 260px;
+  }
+}

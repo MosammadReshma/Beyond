@@ -10,10 +10,14 @@ import {
   Home, Image, BookOpen, Lightbulb, CalendarDays,
   CircleHelp, Globe2, Users, UserRound, LogOut,
   Heart, Sparkles, PenLine, Film, Music, Palette,
-  ArrowRight, Plus, Send, Bookmark, Flower2, Menu, X
+  ArrowRight, Plus, Send, Bookmark, Flower2, Menu, X,
+  Handshake
 } from "lucide-react";
 
 import "./Interior.css";
+import Partnership from "./Partnership";
+import GalleryPage from "./Gallery";
+import WorldMap from "./WorldMap";
 
 const communities = [
   { name: "Reading Corner", icon: BookOpen, description: "Books, reviews, favourite authors and reading recommendations.", color: "pink" },
@@ -33,6 +37,7 @@ const navigation = [
   { label: "Daily Questions", path: "/questions", icon: CircleHelp },
   { label: "Calendar", path: "/calendar", icon: CalendarDays },
   { label: "Founders' Desk", path: "/founders", icon: Users },
+  { label: "Our Partners", path: "/partners", icon: Handshake },
   { label: "About Us", path: "/about", icon: Heart },
 ];
 
@@ -315,26 +320,7 @@ export function Commons() {
   );
 }
 
-// GALLERY PLACEHOLDER — CONNECT THIS TO YOUR EXISTING GALLERY LATER
-
-export function GalleryPage() {
-  return (
-    <div className="page">
-      <PageHeading
-        eyebrow="A WALL OF IMAGINATION"
-        title="The Gallery"
-        description="A place for all the things people create, capture and share."
-      />
-      <div className="soft-panel">
-        <h2>Your existing Gallery belongs here ♡</h2>
-        <p>
-          This is only a temporary connection page. We have not replaced
-          your existing Gallery design or content.
-        </p>
-      </div>
-    </div>
-  );
-}
+export { GalleryPage };
 
 // JOURNAL
 
@@ -950,75 +936,10 @@ export function AroundTheGlobe() {
           <span className="map-doodle">✧ 🌍 ✧</span>
         </div>
 
-        <div className="illustrated-world-map">
-          <svg
-            className="world-map-art"
-            viewBox="0 0 900 430"
-            role="img"
-            aria-label="Illustrated world map with clickable country markers"
-          >
-            <path
-              d="M85 105 L130 60 L205 48 L255 80 L290 120 L265 155 L225 160 L210 205 L175 230 L150 195 L115 180 L95 145 Z"
-              className="map-land map-americas"
-            />
-            <path
-              d="M235 235 L270 250 L290 300 L275 360 L250 390 L230 345 L220 290 Z"
-              className="map-land map-americas"
-            />
-            <path
-              d="M390 95 L430 65 L485 75 L510 110 L490 145 L455 155 L440 190 L415 175 L395 135 Z"
-              className="map-land map-europe"
-            />
-            <path
-              d="M430 175 L480 165 L530 195 L545 255 L515 330 L480 350 L450 300 L425 245 Z"
-              className="map-land map-africa"
-            />
-            <path
-              d="M505 85 L575 55 L680 65 L755 110 L790 160 L750 190 L695 175 L665 205 L620 185 L585 155 L545 150 Z"
-              className="map-land map-asia"
-            />
-            <path
-              d="M690 245 L735 235 L775 260 L760 295 L720 310 L690 280 Z"
-              className="map-land map-australia"
-            />
-            <path
-              d="M330 70 L350 55 L365 65 L355 90 Z"
-              className="map-land map-island"
-            />
-            <path
-              d="M805 330 L820 320 L830 335 L815 345 Z"
-              className="map-land map-island"
-            />
-          </svg>
-
-          <button
-            className="map-pin map-pin-uae"
-            onClick={() => setSelectedCountry("United Arab Emirates")}
-            aria-label="Explore United Arab Emirates"
-          >
-            <span>🇦🇪</span>
-            <strong>UAE</strong>
-            <small>Our home</small>
-          </button>
-
-          <button
-            className="map-pin map-pin-india"
-            onClick={() => setSelectedCountry("India")}
-            aria-label="Explore India"
-          >
-            <span>🇮🇳</span>
-            <strong>India</strong>
-          </button>
-
-          <button
-            className="map-pin map-pin-bangladesh"
-            onClick={() => setSelectedCountry("Bangladesh")}
-            aria-label="Explore Bangladesh"
-          >
-            <span>🇧🇩</span>
-            <strong>Bangladesh</strong>
-          </button>
-        </div>
+        <WorldMap
+  countries={countries}
+  onSelect={setSelectedCountry}
+/>
 
         <div className="map-legend">
           <span><i className="legend-dot featured-dot" /> Founders' featured space</span>
@@ -1082,3 +1003,4 @@ export function AroundTheGlobe() {
     </div>
   );
 }
+export { Partnership };
