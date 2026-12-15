@@ -25,7 +25,10 @@ function Welcome() {
           <a href="#purpose">Our Purpose</a>
           <a href="#community">The Community</a>
         </div>
-
+        
+        <Link to="/login" className="nav-join">
+  Log in
+</Link>
         <Link to="/join" className="nav-join">
   Join us <ArrowRight size={15} />
 </Link>
@@ -38,14 +41,14 @@ function Welcome() {
         <div className="hero-decoration star-two">✦</div>
 
         <div className="hero-text">
-          <p className="eyebrow">A LITTLE SPACE TO BE YOURSELF</p>
+          <p className="eyebrow">YOU'RE MORE THAN WHAT YOU'RE GOING THROUGH</p>
           <h1>
             Welcome to
             <span>Beyond.</span>
           </h1>
           <p className="hero-description">
-            A place for stories, little dreams, shared interests
-            and friendships that remind us we are never alone.
+             A little corner for those navigating life's challenges, finding new ways
+  to connect, create, explore and belong. ♡
           </p>
 
           <div className="hero-buttons">

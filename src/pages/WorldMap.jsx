@@ -1,95 +1,158 @@
-import { useEffect, useRef } from "react";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
+
+import { useState } from "react";
+
+import {
+  ComposableMap,
+  Geographies,
+  Geography,
+  ZoomableGroup,
+} from "react-simple-maps";
+
+import world from "world-atlas/countries-110m.json";
 import "./WorldMap.css";
 
-const countryLocations = {
-  "United Arab Emirates": {
-    coordinates: [24.4539, 54.3773],
-    flag: "🇦🇪",
-  },
-  India: {
-    coordinates: [20.5937, 78.9629],
-    flag: "🇮🇳",
-  },
-  Bangladesh: {
-    coordinates: [23.685, 90.3563],
-    flag: "🇧🇩",
-  },
-};
+export default function WorldMap({ countries = [], onSelect }) {
+  const [zoom, setZoom] = useState(1);
+  const [hoveredCountry, setHoveredCountry] = useState("");
 
-export default function WorldMap({ countries, onSelect }) {
-  const mapElement = useRef(null);
-
-  useEffect(() => {
-    if (!mapElement.current) return;
-
-    const map = L.map(mapElement.current, {
-      scrollWheelZoom: false,
-    }).setView([22, 15], 2);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      maxZoom: 18,
-    }).addTo(map);
-
-    countries.forEach((country) => {
-      const location = countryLocations[country.country];
-
-      // Only countries with known coordinates get map markers.
-      if (!location) return;
-
-      const markerIcon = L.divIcon({
-        className: "beyond-map-marker",
-        html: `
-          <span class="beyond-map-flag">${location.flag}</span>
-          <span class="beyond-map-dot"></span>
-        `,
-        iconSize: [42, 48],
-        iconAnchor: [21, 42],
-      });
-
-      const marker = L.marker(location.coordinates, {
-        icon: markerIcon,
-      }).addTo(map);
-
-      marker.bindPopup(`
-        <div class="beyond-map-popup">
-          <strong>${country.country}</strong>
-          <p>Explore this little world ♡</p>
-        </div>
-      `);
-
-      marker.on("click", () => {
-        onSelect(country.country);
-      });
-    });
-
-    // Allow the map to calculate its size after the page layout loads.
-    setTimeout(() => map.invalidateSize(), 100);
-
-    return () => {
-      map.remove();
-    };
-  }, [countries, onSelect]);
+  function hasSpace(countryName) {
+    return countries.some(
+      (country) =>
+        country.country.toLowerCase() === countryName.toLowerCase()
+    );
+  }
 
   return (
     <div className="real-map-wrapper">
+
       <div className="real-map-note">
         <span>🌍</span>
-        Explore the world. Discover its stories.
+        <div>
+          <strong>A world full of stories</strong>
+          <p>Explore the map and choose a country to discover.</p>
+        </div>
       </div>
 
-      <div
-        ref={mapElement}
-        className="real-world-map"
-        aria-label="Interactive world map"
-      />
+      <div className="world-map-canvas">
+
+        <ComposableMap
+          width={900}
+          height={480}
+          projection="geoEqualEarth"
+          projectionConfig={{
+            scale: 155,
+          }}
+          style={{
+            width: "100%",
+            height: "auto",
+            display: "block",
+          }}
+        >
+          <ZoomableGroup
+            zoom={zoom}
+            center={[0, 15]}
+            minZoom={1}
+            maxZoom={8}
+          >
+            <Geographies geography={world}>
+              {({ geographies }) =>
+                geographies.map((geo) => {
+                  const countryName = geo.properties.name;
+
+                  return (
+                    <Geography
+                      key={geo.rsmKey}
+                      geography={geo}
+
+                      onMouseEnter={() =>
+                        setHoveredCountry(countryName)
+                      }
+
+                      onMouseLeave={() =>
+                        setHoveredCountry("")
+                      }
+
+                      onClick={() => onSelect(countryName)}
+
+                      fill="#DCCCE8"
+                      stroke="#FFFFFF"
+                      strokeWidth={1.1}
+
+                      style={{
+                        default: {
+                          fill: "#DCCCE8",
+                          stroke: "#FFFFFF",
+                          strokeWidth: 1.1,
+                          outline: "none",
+                          cursor: "pointer",
+                        },
+
+                        hover: {
+                          fill: "#BFA8D2",
+                          stroke: "#FFFFFF",
+                          strokeWidth: 1.4,
+                          outline: "none",
+                          cursor: "pointer",
+                        },
+
+                        pressed: {
+                          fill: "#A990C0",
+                          stroke: "#FFFFFF",
+                          strokeWidth: 1.4,
+                          outline: "none",
+                        },
+                      }}
+                    />
+                  );
+                })
+              }
+            </Geographies>
+          </ZoomableGroup>
+        </ComposableMap>
+
+        <div className="map-zoom-controls">
+          <button
+            type="button"
+            onClick={() =>
+              setZoom((current) => Math.min(current + 0.5, 8))
+            }
+            aria-label="Zoom in"
+          >
+            +
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              setZoom((current) => Math.max(current - 0.5, 1))
+            }
+            aria-label="Zoom out"
+          >
+            −
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setZoom(1)}
+            aria-label="Reset map zoom"
+          >
+            ↺
+          </button>
+        </div>
+
+        {hoveredCountry && (
+          <div className="map-country-tooltip">
+            {hoveredCountry}
+            {hasSpace(hoveredCountry) ? " · Explore space" : ""}
+          </div>
+        )}
+
+      </div>
 
       <p className="real-map-credit">
-        Map data and tiles © OpenStreetMap contributors.
+        Select any country to visit or create its Beyond space.
       </p>
+
     </div>
   );
 }

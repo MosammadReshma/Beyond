@@ -18,6 +18,7 @@ import "./Interior.css";
 import Partnership from "./Partnership";
 import GalleryPage from "./Gallery";
 import WorldMap from "./WorldMap";
+import alSaduImage from "../assets/al-sadu.jpg";
 
 const communities = [
   { name: "Reading Corner", icon: BookOpen, description: "Books, reviews, favourite authors and reading recommendations.", color: "pink" },
@@ -181,49 +182,60 @@ function saveLocal(key, value) {
 // MAIN COMMONS PAGE
 
 export function Commons() {
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    behavior: "instant",
+  });
+}, []);
   const { profile, username } = useOutletContext();
-  const [posts] = useState(() => readLocal("beyondPosts", []));
+  const [posts, setPosts] = useState(() => readLocal("beyondPosts", []));
   const [journalEntries] = useState(() =>
-  readLocal("beyondJournal", []).filter(
-    (entry) => entry.visibility === "public"
-  )
-);
+    readLocal("beyondJournal", []).filter(
+      (entry) => entry.visibility === "public"
+    )
+  );
+  const [newPost, setNewPost] = useState("");
 
   const firstName = username === "friend" ? "there" : username;
 
-  const feed = [
-    {
-      type: "community",
-      title: "A little hello from the community",
-      text: "This is where recent community posts and shared conversations will appear.",
-      icon: Users,
-      time: "Community",
-    },
-    {
-      type: "gallery",
-      title: "Something beautiful was shared",
-      text: "A preview of the latest creations from the Gallery will appear here.",
-      icon: Image,
-      time: "Gallery",
-    },
-    {
-      type: "inspiration",
-      title: "A thought worth sharing",
-      text: "Discover recommendations, stories and creations from the Inspiration Board.",
-      icon: Lightbulb,
-      time: "Inspiration Board",
-    },
-    {
-      type: "journal",
-      title: "From Our Journal",
-      text: "A glimpse of the latest shared reflections will appear here.",
-      icon: BookOpen,
-      time: "Journal",
-    },
-  ];
+  function shareWithEveryone() {
+    if (!newPost.trim()) return;
+
+    const updated = [
+      {
+        id: Date.now(),
+        community: "Commons",
+        type: "commons",
+        author: username,
+        text: newPost.trim(),
+        date: new Date().toLocaleDateString(),
+        createdAt: Date.now(),
+      },
+      ...posts,
+    ];
+
+    setPosts(updated);
+    saveLocal("beyondPosts", updated);
+    setNewPost("");
+  }
+
+  const feedItems = [
+    ...posts.map((post) => ({
+      ...post,
+      feedType: post.type === "commons" ? "commons" : "inspiration",
+      sortDate: post.createdAt || post.id || 0,
+    })),
+    ...journalEntries.map((entry) => ({
+      ...entry,
+      feedType: "journal",
+      author: entry.author || "A Beyond member",
+      sortDate: entry.createdAt || entry.id || 0,
+    })),
+  ].sort((a, b) => b.sortDate - a.sortDate);
 
   return (
-    <div className="page">
+    <div className="page commons-page">
       <section className="welcome-banner">
         <div>
           <span className="eyebrow">YOUR SPACE, YOUR PACE</span>
@@ -240,88 +252,129 @@ export function Commons() {
         </div>
       </section>
 
-      <div className="commons-section-title">
-        <div>
-          <span className="eyebrow">A LITTLE BIT OF EVERYTHING</span>
-          <h2>What's happening in Beyond?</h2>
-        </div>
-        <Sparkles size={23} />
-      </div>
+      <section className="commons-compose">
+        <span className="eyebrow">A LITTLE SPACE FOR YOUR THOUGHTS</span>
+        <h2>Share something with everyone. ✿</h2>
+        <p>A thought, a little update, something you discovered or anything you'd like to share.</p>
 
-      <div className="feed-grid">
-        {feed.map((item) => {
-          const Icon = item.icon;
-          return (
-            <article className="feed-card" key={item.type}>
-              <div className="feed-card-top">
-                <span className={`feed-icon ${item.type}`}>
-                  <Icon size={20} />
-                </span>
-                <span className="feed-time">{item.time}</span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <Link
-                to={
-                  item.type === "community" ? "/inspiration" :
-                  item.type === "gallery" ? "/gallery" :
-                  item.type === "journal" ? "/journal" : "/inspiration"
-                }
-                className="text-link"
-              >
-                Explore <ArrowRight size={15} />
-              </Link>
-            </article>
-          );
-        })}
-      </div>
+        <textarea
+          rows={4}
+          value={newPost}
+          onChange={(e) => setNewPost(e.target.value)}
+          placeholder="What's on your mind today?"
+        />
 
-      <section className="commons-lower">
-        <div className="soft-panel">
-          <span className="eyebrow">TODAY'S LITTLE QUESTION</span>
-          <h2>If you could recommend one thing to everyone, what would it be?</h2>
-          <p>A book, a film, a song, a place or even a small life lesson.</p>
-          <Link to="/questions" className="soft-button">
-            Share your answer <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        <div className="soft-panel lavender-panel">
-          <span className="eyebrow">FIND YOUR PEOPLE</span>
-          <h2>There is a little community for every interest.</h2>
-          <p>Read, write, discover, create and share things you love.</p>
-          <Link to="/inspiration" className="soft-button">
-            Visit Inspiration Board <ArrowRight size={16} />
-          </Link>
+        <div className="commons-compose-bottom">
+          <span>Your voice belongs here. ♡</span>
+          <button
+            className="soft-button"
+            onClick={shareWithEveryone}
+            disabled={!newPost.trim()}
+          >
+            Share with everyone <Send size={16} />
+          </button>
         </div>
       </section>
 
-      {posts.length > 0 && (
-        <section className="simple-section">
-          <h2>Recently shared in Inspiration Board</h2>
-          {posts.slice(0, 3).map((post) => (
-            <div className="mini-post" key={post.id}>
-              <strong>{post.community}</strong>
-              <p>{post.text}</p>
-            </div>
-          ))}
-        </section>
-      )}
+      <div className="commons-feed-heading">
+        <div>
+          <span className="eyebrow">LITTLE MOMENTS FROM EVERYWHERE</span>
+          <h2>Happening around Beyond</h2>
+          <p>A glimpse of what everyone has been sharing.</p>
+        </div>
+        <span className="commons-heading-flower">✿</span>
+      </div>
 
-      {journalEntries.length > 0 && (
-        <section className="simple-section">
-          <h2>Your latest journal entry</h2>
-          <div className="mini-post">
-            <p>{journalEntries[0].text}</p>
+      <section className="commons-feed">
+        <article className="commons-feature-card daily-feed-card">
+          <div className="commons-feed-label">
+            <span>☼</span>
+            <span className="eyebrow">TODAY'S LITTLE QUESTION</span>
           </div>
-        </section>
-      )}
+          <h2>If you could recommend one thing to everyone, what would it be?</h2>
+          <p>A book, a film, a song, a place or even a small life lesson.</p>
+          <Link to="/questions" className="text-link">
+            Answer today's question <ArrowRight size={15} />
+          </Link>
+        </article>
+
+        <article className="commons-quote-card">
+          <span className="quote-decoration">“</span>
+          <span className="eyebrow">A LITTLE REMINDER</span>
+          <h2>You don't have to bloom at the same time as everyone else.</h2>
+          <span className="quote-flower">✿</span>
+        </article>
+
+        <div className="commons-feed-subheading">
+          <div>
+            <span className="eyebrow">FRESH FROM THE COMMUNITY</span>
+            <h2>Recent shares</h2>
+          </div>
+          <span>{feedItems.length} {feedItems.length === 1 ? "post" : "posts"}</span>
+        </div>
+
+        {feedItems.length === 0 ? (
+          <div className="commons-empty">
+            <span>♡</span>
+            <h3>It's a fresh little beginning.</h3>
+            <p>When members share thoughts, journal reflections and ideas, they'll start appearing here.</p>
+          </div>
+        ) : (
+          feedItems.map((item) => (
+            <article className="commons-feed-post" key={`${item.feedType}-${item.id}`}>
+              <div className="commons-post-top">
+                <span className={`commons-post-icon ${item.feedType}`}>
+                  {item.feedType === "journal" ? <BookOpen size={19} /> :
+                   item.feedType === "inspiration" ? <Lightbulb size={19} /> :
+                   <Users size={19} />}
+                </span>
+                <div>
+                  <strong>{item.author || "A Beyond member"}</strong>
+                  <span>
+                    {item.feedType === "journal" ? "Shared a journal reflection" :
+                     item.feedType === "inspiration" ? `Posted in ${item.community}` :
+                     "Shared with everyone"}
+                  </span>
+                </div>
+                <small>{item.date || "Recently"}</small>
+              </div>
+              <p>{item.text}</p>
+              {item.feedType === "journal" && (
+                <span className="commons-post-footer">A reflection from Our Journal ♡</span>
+              )}
+              {item.feedType === "inspiration" && (
+                <Link to="/inspiration" className="text-link">
+                  Visit Inspiration Board <ArrowRight size={14} />
+                </Link>
+              )}
+            </article>
+          ))
+        )}
+
+        <article className="commons-gallery-prompt">
+          <div>
+            <span className="eyebrow">FROM THE GALLERY</span>
+            <h2>Little things worth looking at.</h2>
+            <p>Discover photographs, artwork and moments shared in our Gallery.</p>
+            <Link to="/gallery" className="text-link">
+              Wander through the Gallery <ArrowRight size={15} />
+            </Link>
+          </div>
+          <span className="gallery-prompt-art">🎨</span>
+        </article>
+
+        <article className="commons-inspiration-prompt">
+          <span className="eyebrow">FOLLOW A LITTLE CURIOSITY</span>
+          <h2>Something new might be waiting for you.</h2>
+          <p>Find a community, explore an interest or create a space of your own.</p>
+          <Link to="/inspiration" className="soft-button">
+            Visit the Inspiration Board <ArrowRight size={16} />
+          </Link>
+        </article>
+      </section>
     </div>
   );
 }
-
-export { GalleryPage };
-
 // JOURNAL
 
 export function Journal() {
@@ -449,12 +502,58 @@ export function Journal() {
 // INSPIRATION BOARD
 
 export function Inspiration() {
+  const { username } = useOutletContext();
+
+  const [allCommunities, setAllCommunities] = useState(() =>
+    readLocal("beyondCommunities", communities)
+  );
   const [selected, setSelected] = useState(null);
   const [posts, setPosts] = useState(() => readLocal("beyondPosts", []));
-  const [text, setText] = useState("");
 
-  const currentCommunity = communities.find((c) => c.name === selected);
-  const CommunityIcon = currentCommunity?.icon;
+  const [text, setText] = useState("");
+  const [newSpaceName, setNewSpaceName] = useState("");
+  const [newSpaceDescription, setNewSpaceDescription] = useState("");
+  const [showCreateSpace, setShowCreateSpace] = useState(false);
+
+  const currentCommunity = allCommunities.find(
+    (community) => community.name === selected
+  );
+
+  const CommunityIcon = currentCommunity?.icon || Sparkles;
+
+  function createSpace() {
+    const name = newSpaceName.trim();
+    const description = newSpaceDescription.trim();
+
+    if (!name) return;
+
+    const alreadyExists = allCommunities.some(
+      (community) => community.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (alreadyExists) {
+      alert("A space with that name already exists. Try another name!");
+      return;
+    }
+
+    const colours = ["pink", "lavender", "blue", "peach", "yellow", "green"];
+    const newSpace = {
+      name,
+      description: description || "A little space for people who love this interest.",
+      color: colours[allCommunities.length % colours.length],
+      icon: Sparkles,
+      createdBy: username,
+    };
+
+    const updated = [...allCommunities, newSpace];
+
+    setAllCommunities(updated);
+    saveLocal("beyondCommunities", updated);
+    setNewSpaceName("");
+    setNewSpaceDescription("");
+    setShowCreateSpace(false);
+    setSelected(name);
+  }
 
   function addPost() {
     if (!text.trim() || !selected) return;
@@ -464,7 +563,9 @@ export function Inspiration() {
         id: Date.now(),
         community: selected,
         text: text.trim(),
+        author: username,
         date: new Date().toLocaleDateString(),
+        createdAt: Date.now(),
       },
       ...posts,
     ];
@@ -474,8 +575,12 @@ export function Inspiration() {
     setText("");
   }
 
+  const communityPosts = posts.filter(
+    (post) => post.community === selected
+  );
+
   return (
-    <div className="page">
+    <div className="page inspiration-page">
       <PageHeading
         eyebrow="FOLLOW YOUR CURIOSITY"
         title="The Inspiration Board"
@@ -486,19 +591,19 @@ export function Inspiration() {
         <>
           <div className="section-intro">
             <h2>Find a corner that feels like yours.</h2>
-            <p>Choose a community to explore its recommendations, ideas and creations.</p>
+            <p>Choose a space to explore its recommendations, ideas and creations.</p>
           </div>
 
           <div className="community-grid">
-            {communities.map((community) => {
-              const Icon = community.icon;
+            {allCommunities.map((community) => {
+              const Icon = community.icon || Sparkles;
               const count = posts.filter(
                 (post) => post.community === community.name
               ).length;
 
               return (
                 <button
-                  className={`community-card ${community.color}`}
+                  className={`community-card ${community.color || "lavender"}`}
                   key={community.name}
                   onClick={() => setSelected(community.name)}
                 >
@@ -514,83 +619,156 @@ export function Inspiration() {
             })}
           </div>
 
+          <section className="create-space-panel">
+            <div className="create-space-art">✧</div>
+            <div className="create-space-copy">
+              <span className="eyebrow">YOUR IDEAS CAN GROW HERE</span>
+              <h2>Can't find your kind of corner?</h2>
+              <p>
+                Create a space around absolutely any interest.
+                Give it a name, describe what it's about and invite others
+                to share the things they love.
+              </p>
+              <button
+                className="soft-button"
+                onClick={() => setShowCreateSpace(!showCreateSpace)}
+              >
+                {showCreateSpace ? "Close" : "Create a new space"}
+                {showCreateSpace ? <X size={16} /> : <Plus size={16} />}
+              </button>
+            </div>
+          </section>
+
+          {showCreateSpace && (
+            <section className="create-space-form">
+              <span className="eyebrow">A BRAND NEW LITTLE WORLD</span>
+              <h2>What shall we call it?</h2>
+
+              <label htmlFor="new-space-name">Space name</label>
+              <input
+                id="new-space-name"
+                value={newSpaceName}
+                onChange={(e) => setNewSpaceName(e.target.value)}
+                placeholder="e.g. The Photography Nook"
+                maxLength={45}
+              />
+
+              <label htmlFor="new-space-description">What's this space about?</label>
+              <textarea
+                id="new-space-description"
+                rows={3}
+                value={newSpaceDescription}
+                onChange={(e) => setNewSpaceDescription(e.target.value)}
+                placeholder="Tell everyone what they can share here..."
+                maxLength={180}
+              />
+
+              <div className="create-space-actions">
+                <span>Make it a welcoming place for everyone. ♡</span>
+                <button
+                  className="soft-button"
+                  onClick={createSpace}
+                  disabled={!newSpaceName.trim()}
+                >
+                  Create this space <Sparkles size={16} />
+                </button>
+              </div>
+            </section>
+          )}
+
           <div className="soft-panel board-note">
             <Flower2 size={25} />
             <div>
               <h2>And this is only the beginning...</h2>
-              <p>New communities can be added as members discover new interests.</p>
+              <p>Every new interest can have its own little world here.</p>
             </div>
           </div>
         </>
+      ) : currentCommunity ? (
+        <section className="community-detail">
+          <button className="back-link" onClick={() => setSelected(null)}>
+            ← All spaces
+          </button>
+
+          <div className={`community-detail-banner ${currentCommunity.color || "lavender"}`}>
+            <span className="community-detail-icon">
+              <CommunityIcon size={30} />
+            </span>
+
+            <span className="eyebrow">A LITTLE WORLD OF ITS OWN</span>
+            <h2>{currentCommunity.name}</h2>
+            <p>{currentCommunity.description}</p>
+
+            <span className="community-handwritten">
+              made for the things we love ♡
+            </span>
+          </div>
+
+          <div className="community-detail-intro">
+            <h3>Something on your mind?</h3>
+            <p>
+              Share a recommendation, a creation, a thought or something
+              you think someone here might enjoy.
+            </p>
+          </div>
+
+          <div className="community-post-composer">
+            <textarea
+              rows={5}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={`Share something with ${currentCommunity.name}...`}
+            />
+
+            <div className="composer-bottom">
+              <span>Every little contribution adds something special. ✿</span>
+              <button
+                className="soft-button"
+                onClick={addPost}
+                disabled={!text.trim()}
+              >
+                Share with community <Send size={16} />
+              </button>
+            </div>
+          </div>
+
+          <div className="community-posts-area">
+            <span className="eyebrow">FROM THE COMMUNITY</span>
+            <h3>Little things shared here</h3>
+
+            {communityPosts.length === 0 ? (
+              <div className="community-empty">
+                <span>✿</span>
+                <p>
+                  This corner is waiting for its first post.
+                  Perhaps yours could be the first?
+                </p>
+              </div>
+            ) : (
+              communityPosts.map((post) => (
+                <article className="community-post" key={post.id}>
+                  <div className="commons-post-top">
+                    <span className="commons-post-icon inspiration">
+                      <Sparkles size={18} />
+                    </span>
+                    <div>
+                      <strong>{post.author || "A Beyond member"}</strong>
+                      <span>{post.date}</span>
+                    </div>
+                  </div>
+                  <p>{post.text}</p>
+                </article>
+              ))
+            )}
+          </div>
+        </section>
       ) : (
-       <section className="community-detail">
-  <button className="back-link" onClick={() => setSelected(null)}>
-    ← All communities
-  </button>
-
-  <div className={`community-detail-banner ${currentCommunity.color}`}>
-    <span className="community-detail-icon">
-      {CommunityIcon && <CommunityIcon size={30} />}
-    </span>
-
-    <span className="eyebrow">A LITTLE WORLD OF ITS OWN</span>
-    <h2>{currentCommunity.name}</h2>
-    <p>{currentCommunity.description}</p>
-
-    <span className="community-handwritten">
-      made for the things we love ♡
-    </span>
-  </div>
-
-  <div className="community-detail-intro">
-    <h3>Something on your mind?</h3>
-    <p>
-      Share a recommendation, a creation, a thought or something
-      you think someone here might enjoy.
-    </p>
-  </div>
-
-  <div className="community-post-composer">
-    <textarea
-      rows={5}
-      value={text}
-      onChange={(e) => setText(e.target.value)}
-      placeholder="Write something you'd like to share..."
-    />
-
-    <div className="composer-bottom">
-      <span>Every little contribution adds something special. ✿</span>
-
-      <button className="soft-button" onClick={addPost}>
-        Share with community <Send size={16} />
-      </button>
-    </div>
-  </div>
-
-  <div className="community-posts-area">
-    <span className="eyebrow">FROM THE COMMUNITY</span>
-    <h3>Little things shared here</h3>
-
-    {posts.filter((post) => post.community === selected).length === 0 ? (
-      <div className="community-empty">
-        <span>✿</span>
-        <p>
-          This corner is waiting for its first post.
-          Perhaps yours could be the first?
-        </p>
-      </div>
-    ) : (
-      posts
-        .filter((post) => post.community === selected)
-        .map((post) => (
-          <article className="community-post" key={post.id}>
-            <span className="eyebrow">{post.date}</span>
-            <p>{post.text}</p>
-          </article>
-        ))
-    )}
-  </div>
-</section>
+        <div className="community-empty">
+          <p>This space could not be found.</p>
+          <button className="soft-button" onClick={() => setSelected(null)}>
+            Back to all spaces
+          </button>
+        </div>
       )}
     </div>
   );
@@ -673,45 +851,47 @@ export function FoundersDesk() {
         description="A little introduction to the two people who dreamed this space into being."
       />
 
-      <section className="founders-paper">
-        <span className="founders-flower">✿</span>
-        <span className="eyebrow">A LETTER FROM THE FOUNDERS</span>
-        <h2>Hello, and welcome to Beyond.</h2>
+     <section className="founders-paper">
+  <span className="founders-flower">✿</span>
+  <span className="eyebrow">A LETTER FROM THE FOUNDERS</span>
+  <h2>Hello, and welcome to Beyond.</h2>
 
-        <p>
-          We are two young people who believe that everyone deserves a place
-          where they can express themselves, discover new interests and feel
-          part of something.
+  <p>
+    We are two young people who believe that everyone deserves a place
+    where they can express themselves, discover new interests and feel
+    part of something.
+  </p>
+
+  <p>
+    Beyond began with a simple thought: what if distance, circumstances
+    or the limits of everyday life did not have to limit the connections
+    we make, the things we create or the places we explore, even when
+    our body may not always cooperate?
+  </p>
+
+  <p>
+    We wanted to build more than a website. We wanted to create a
+    welcoming little world where people can share their talents,
+    exchange ideas, discover cultures and find moments of belonging.
+  </p>
+
+  <p>
+    This space is still growing, and so are we. Every member, every
+    shared idea and every little contribution helps make Beyond what
+    we hope it can become.
+  </p>
+
+  <p className="founders-signoff">
+    With care, <br />
+    Reshma & Sivani ♡
+    <br />
+     Founders of Beyond
         </p>
-
-        <p>
-          Beyond began with a simple thought: what if distance, circumstances
-          or the limits of everyday life did not have to limit the connections
-          we make, the things we create or the places we explore?
-        </p>
-
-        <p>
-          We wanted to build more than a website. We wanted to create a
-          welcoming little world where people can share their talents,
-          exchange ideas, discover cultures and find moments of belonging.
-        </p>
-
-        <p>
-          This space is still growing, and so are we. Every member, every
-          shared idea and every little contribution helps make Beyond what
-          we hope it can become.
-        </p>
-
-        <p className="founders-signoff">With care, <br />The two founders of Beyond ♡</p>
       </section>
-
-      <p className="founders-edit-note">
-        This is a temporary introduction. You can replace it with your own
-        founder story whenever you're ready.
-      </p>
     </div>
   );
 }
+
 
 // ABOUT US
 
@@ -728,10 +908,8 @@ export function AboutUs() {
         <span className="about-doodle">♡ ✿ ♡</span>
         <h2>There is more to every person than what the world sees.</h2>
         <p>
-          Beyond is a community built around creativity, interests,
-          connection and belonging. It is a place where people can share
-          what they love, discover what others love and feel welcome to
-          be themselves.
+        BEYOND is a digital community for people around the globe living with cancer, chronic illnesses, and other long-term conditions that may limit their everyday social participation.
+We believe that a person's circumstances should never define the size of their world.
         </p>
       </section>
 
@@ -740,9 +918,7 @@ export function AboutUs() {
           <span>✧</span>
           <h2>Why we began</h2>
           <p>
-            We wanted to create a space where people could stay connected
-            to the world around them, share their interests and feel included,
-            even when being part of everyday activities is not always easy.
+          We want to create a space where people can express themselves freely, share experiences, discover interests, explore creativity, celebrate small achievements, and inspire one another beyond their conditions.
           </p>
         </article>
 
@@ -750,7 +926,7 @@ export function AboutUs() {
           <span>♡</span>
           <h2>Our vision</h2>
           <p>
-            A world where everyone can find a place to belong, express
+            A world where everyone can find a place to belong equally, express
             themselves freely and discover new possibilities through
             meaningful connections.
           </p>
@@ -772,13 +948,32 @@ export function AboutUs() {
 
 // AROUND THE GLOBE
 
+
+// AROUND THE GLOBE
+
+
+function CulturePhoto({ src, alt, label, credit }) {
+  return (
+    <article className="culture-photo-card">
+      <div className="culture-photo-frame">
+        <img src={src} alt={alt} loading="lazy" />
+        <span className="culture-photo-doodle">✧</span>
+      </div>
+      <div className="culture-photo-caption">
+        <span>{label}</span>
+        <small>{credit}</small>
+      </div>
+    </article>
+  );
+}
+
 export function AroundTheGlobe() {
   const starterCountries = [
     {
       country: "United Arab Emirates",
       code: "UAE",
       emoji: "🇦🇪",
-      detail: "Our home. Discover Al Dhafra, Liwa Festival, Emirati traditions and the stories that make this place special.",
+      detail: "Our home. A land of desert landscapes, deep-rooted heritage and stories worth sharing.",
       founderSpace: true,
       featured: true,
     },
@@ -786,7 +981,7 @@ export function AroundTheGlobe() {
       country: "India",
       code: "IND",
       emoji: "🇮🇳",
-      detail: "A founder-created space for stories, celebrations, places, traditions and everyday life.",
+      detail: "A colourful collection of regional traditions, art, celebrations and everyday stories.",
       founderSpace: true,
       featured: false,
     },
@@ -794,7 +989,7 @@ export function AroundTheGlobe() {
       country: "Bangladesh",
       code: "BGD",
       emoji: "🇧🇩",
-      detail: "A founder-created space for culture, memories, traditions and discoveries.",
+      detail: "Discover river life, Bengali art, literature, crafts and cultural memories.",
       founderSpace: true,
       featured: false,
     },
@@ -806,17 +1001,27 @@ export function AroundTheGlobe() {
 
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [newCountry, setNewCountry] = useState("");
+  const [festivalStop, setFestivalStop] = useState("village");
 
-  function addCountry() {
-    const name = newCountry.trim();
+  function addCountry(countryName = newCountry) {
+    const name = countryName.trim();
 
     if (!name) return;
 
     const alreadyExists = countries.some(
-      (place) => place.country.toLowerCase() === name.toLowerCase()
+      (place) =>
+        place.country.toLowerCase() === name.toLowerCase()
     );
 
-    if (alreadyExists) return;
+    if (alreadyExists) {
+      setSelectedCountry(
+        countries.find(
+          (place) =>
+            place.country.toLowerCase() === name.toLowerCase()
+        ).country
+      );
+      return;
+    }
 
     const updated = [
       ...countries,
@@ -824,7 +1029,8 @@ export function AroundTheGlobe() {
         country: name,
         code: "NEW",
         emoji: "🌍",
-        detail: "A community-created country space. Its stories and discoveries will grow through member contributions.",
+        detail:
+          "A new community-created space, ready to grow through stories and discoveries.",
         founderSpace: false,
         featured: false,
       },
@@ -832,85 +1038,553 @@ export function AroundTheGlobe() {
 
     setCountries(updated);
     saveLocal("beyondCountries", updated);
+    setSelectedCountry(name);
     setNewCountry("");
   }
 
   const selectedPlace = countries.find(
-    (place) => place.country === selectedCountry
+    (place) =>
+      place.country.toLowerCase() ===
+      (selectedCountry || "").toLowerCase()
   );
 
-  if (selectedPlace) {
+  function getCountryTheme(country) {
+    const name = country.toLowerCase();
+
+    if (name.includes("united arab emirates")) return "uae-theme";
+    if (name === "india") return "india-theme";
+    if (name === "bangladesh") return "bangladesh-theme";
+
+    return "new-country-theme";
+  }
+
+  const festivalAreas = {
+    village: {
+      title: "Liwa Village",
+      subtitle: "A place to experience the festival's heritage and community atmosphere.",
+      icon: "🏘️",
+      details: [
+        "Explore traditional crafts and cultural displays.",
+        "Discover local food, hospitality and festival experiences.",
+        "Learn about the people and stories behind the region.",
+      ],
+    },
+    moreeb: {
+      title: "Tal Moreeb",
+      subtitle: "Discover one of the most recognisable landmarks of the Liwa desert.",
+      icon: "🏜️",
+      details: [
+        "Learn about the famous Moreeb Dune.",
+        "Discover the desert landscape and its significance.",
+        "Explore the motorsport heritage associated with the festival.",
+      ],
+    },
+    heritage: {
+      title: "Heritage Corner",
+      subtitle: "A closer look at traditions passed down through generations.",
+      icon: "🧵",
+      details: [
+        "Discover Al Sadu weaving and traditional crafts.",
+        "Explore falconry and camel heritage.",
+        "Learn about Emirati hospitality, poetry and cultural practices.",
+      ],
+    },
+    evenings: {
+      title: "Festival Evenings",
+      subtitle: "The atmosphere, performances and shared moments of Liwa.",
+      icon: "🌙",
+      details: [
+        "Discover cultural performances and entertainment.",
+        "Explore the festival's evening atmosphere.",
+        "Share photographs and memories from festival visits.",
+      ],
+    },
+  };
+
+  if (selectedCountry && !selectedPlace) {
     return (
-      <div className="page country-page">
+      <div className="page globe-country-page">
         <button
           className="back-link"
           onClick={() => setSelectedCountry(null)}
         >
-          ← Back to the world map
+          ← Back to Around the Globe
         </button>
 
-        <section className={`country-hero ${selectedPlace.featured ? "uae-country" : ""}`}>
-          <span className="country-big-flag">{selectedPlace.emoji}</span>
-          <span className="eyebrow">
-            {selectedPlace.founderSpace
-              ? "A FOUNDERS' COUNTRY SPACE"
-              : "A COMMUNITY COUNTRY SPACE"}
-          </span>
-          <h1>{selectedPlace.country}</h1>
-          <p>{selectedPlace.detail}</p>
+        <section className="globe-new-country">
+          <span>🌍</span>
+          <span className="eyebrow">A NEW LITTLE WORLD</span>
+          <h1>{selectedCountry}</h1>
+          <p>
+            This country doesn't have a Beyond space yet.
+            Would you like to help create its first little corner?
+          </p>
+          <button
+            className="soft-button"
+            onClick={() => addCountry(selectedCountry)}
+          >
+            Create this country space <Plus size={16} />
+          </button>
         </section>
+      </div>
+    );
+  }
 
-        {selectedPlace.featured ? (
-          <section className="country-content-paper">
-            <span className="eyebrow">OUR HOME, OUR STORIES</span>
-            <h2>Welcome to the UAE ♡</h2>
-            <p>
-              This is where we will share what we know and love about
-              the United Arab Emirates: its traditions, places, people,
-              celebrations and memories.
-            </p>
+  if (selectedPlace) {
+    const theme = getCountryTheme(selectedPlace.country);
+    const isUAE = theme === "uae-theme";
+    const isIndia = theme === "india-theme";
+    const isBangladesh = theme === "bangladesh-theme";
 
-            <div className="country-topic-grid">
-              <article>
+    return (
+      <div className={`page globe-country-page ${theme}`}>
+        <button
+          className="back-link"
+          onClick={() => setSelectedCountry(null)}
+        >
+          ← Back to Around the Globe
+        </button>
+
+        {isUAE ? (
+          <>
+            <section className="uae-country-banner">
+              <div className="uae-banner-content">
+                <span className="globe-country-kicker">
+                  ✧ OUR HOME · UNITED ARAB EMIRATES
+                </span>
+                <h1>The UAE</h1>
+                <p>
+                  Between the golden dunes and the blue waters,
+                  a story of heritage, hospitality, ambition and home.
+                </p>
+                <div className="uae-banner-tags">
+                  <span>Heritage</span>
+                  <span>Al Dhafra</span>
+                  <span>Traditions</span>
+                  <span>Our stories</span>
+                </div>
+              </div>
+              <div className="uae-banner-art">
+                <span>☼</span>
                 <span>🏜️</span>
-                <h3>Al Dhafra & Liwa</h3>
-                <p>Desert landscapes, Liwa Festival and the stories of the region.</p>
-              </article>
+                <span>✧</span>
+              </div>
+            </section>
 
-              <article>
-                <span>🌿</span>
-                <h3>Traditions</h3>
-                <p>Emirati customs, heritage, hospitality and everyday culture.</p>
-              </article>
 
-              <article>
-                <span>📍</span>
-                <h3>Places to discover</h3>
-                <p>Places, experiences and special corners of the UAE.</p>
-              </article>
+<section className="culture-photo-intro uae-photo-intro">
+  <div className="culture-photo-heading">
+    <span className="globe-section-label">A GLIMPSE OF HOME</span>
+    <h2>Little moments, beautiful traditions.</h2>
+    <p>
+      Look closer. Every landscape, craft and gathering
+      has a story of its own.
+    </p>
+    <span className="culture-doodle doodle-one">✿</span>
+    <span className="culture-doodle doodle-two">☼</span>
+  </div>
 
-              <article>
-                <span>📖</span>
-                <h3>Stories & memories</h3>
-                <p>Little details and experiences that make the UAE feel like home.</p>
-              </article>
-            </div>
-          </section>
-        ) : (
-          <section className="country-content-paper">
-            <span className="eyebrow">A SPACE FOR SHARED DISCOVERY</span>
-            <h2>Stories from {selectedPlace.country}</h2>
-            <p>
-              This space is ready to grow through the people who know
-              this country. Members can contribute stories, traditions,
-              recommendations, photographs and discoveries.
-            </p>
-            <div className="country-empty-note">
-              <span>✿</span>
+  <div className="culture-photo-grid uae-photo-grid">
+    <CulturePhoto
+      src="https://www.travelsdubai.com/digital_images/large/2025-08-06/inside-ezba-where-sustainability-meets-tradition-in-abu-dhabi-s-liwa-desert-1754463167-7210.jpg"
+      alt="A traditional Emirati majlis with patterned carpets and coffee"
+      label="The warmth of a majlis"
+      credit="Photo: Travels Dubai"
+    />
+
+
+<CulturePhoto
+  src={alSaduImage}
+  alt="Traditional Emirati Al Sadu weaving"
+  label="Threads of heritage"
+  credit="Photo: add the original photographer/source"
+ />
+
+
+    <CulturePhoto
+      src="https://media.assettype.com/gulfnews/import/2016/7/28/1_16a080e6d3b.1869896_2107677495_16a080e6d3b_large.jpg?auto=format%2Ccompress&enlarge=true&fit=max&h=675&w=1200"
+      alt="Traditional palm-frond weaving at a Liwa festival"
+      label="Crafts of Liwa"
+      credit="Photo: Gulf News"
+    />
+  </div>
+</section>
+
+
+            <section className="uae-introduction">
+              <div>
+                <span className="globe-section-label">
+                  A PLACE WITH A STORY
+                </span>
+                <h2>Welcome to our home, the UAE.</h2>
+              </div>
               <p>
-                This country space is just beginning.
-                Its community can help fill it with stories.
+                This is a space to explore the United Arab Emirates
+                beyond its famous skylines: its landscapes, communities,
+                heritage, traditions, creativity and everyday life.
+                Every corner has something to teach us.
               </p>
+            </section>
+
+            <section className="uae-featured-region">
+              <div className="uae-region-art">
+                <span>🏜️</span>
+                <small>THE WESTERN REGION OF ABU DHABI</small>
+              </div>
+              <div className="uae-region-copy">
+                <span className="globe-section-label">
+                  OUR FEATURED REGION
+                </span>
+                <h2>Al Dhafra</h2>
+                <p>
+                  A region of vast desert landscapes, oases,
+                  coastal communities and deep-rooted heritage.
+                  Discover the places, people and traditions that
+                  make Al Dhafra special.
+                </p>
+                <div className="uae-mini-tags">
+                  <span>Liwa</span>
+                  <span>Madinat Zayed</span>
+                  <span>Desert heritage</span>
+                  <span>Coastal life</span>
+                </div>
+              </div>
+            </section>
+
+            <section className="uae-festival-section">
+              <div className="uae-section-heading">
+                <span className="globe-section-label">
+                  STEP INTO THE DESERT
+                </span>
+                <h2>A virtual Liwa Festival ✧</h2>
+                <p>
+                  Explore the festival through its places, heritage
+                  and experiences, wherever you are.
+                </p>
+              </div>
+
+              <div className="festival-explorer">
+                <div className="festival-tabs">
+                  <button
+                    className={festivalStop === "village" ? "active" : ""}
+                    onClick={() => setFestivalStop("village")}
+                  >
+                    🏘️ Village
+                  </button>
+                  <button
+                    className={festivalStop === "moreeb" ? "active" : ""}
+                    onClick={() => setFestivalStop("moreeb")}
+                  >
+                    🏜️ Tal Moreeb
+                  </button>
+                  <button
+                    className={festivalStop === "heritage" ? "active" : ""}
+                    onClick={() => setFestivalStop("heritage")}
+                  >
+                    🧵 Heritage
+                  </button>
+                  <button
+                    className={festivalStop === "evenings" ? "active" : ""}
+                    onClick={() => setFestivalStop("evenings")}
+                  >
+                    🌙 Evenings
+                  </button>
+                </div>
+
+                <div className="festival-stop-content">
+                  <span className="festival-stop-icon">
+                    {festivalAreas[festivalStop].icon}
+                  </span>
+                  <div>
+                    <span className="globe-section-label">
+                      YOUR FESTIVAL STOP
+                    </span>
+                    <h3>{festivalAreas[festivalStop].title}</h3>
+                    <p>{festivalAreas[festivalStop].subtitle}</p>
+                    <ul>
+                      {festivalAreas[festivalStop].details.map((detail) => (
+                        <li key={detail}>{detail}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <p className="festival-disclaimer">
+                  A cultural discovery experience inspired by Liwa Festival.
+                  This is not a live festival schedule or an official festival
+                  booking service.
+                </p>
+              </div>
+            </section>
+
+            <section className="uae-discover-section">
+              <div className="uae-section-heading">
+                <span className="globe-section-label">
+                  THE MANY SIDES OF OUR HOME
+                </span>
+                <h2>Explore Emirati heritage</h2>
+                <p>
+                  A collection of traditions, knowledge and cultural
+                  practices to discover and celebrate.
+                </p>
+              </div>
+
+              <div className="uae-heritage-grid">
+                <article>
+                  <span>☕</span>
+                  <h3>Hospitality & majlis</h3>
+                  <p>
+                    Arabic coffee, dates, welcoming guests and the
+                    traditions of gathering together.
+                  </p>
+                </article>
+                <article>
+                  <span>🧵</span>
+                  <h3>Al Sadu & Al Talli</h3>
+                  <p>
+                    Traditional weaving and embroidery, patterns,
+                    craftsmanship and skills passed between generations.
+                  </p>
+                </article>
+                <article>
+                  <span>🦅</span>
+                  <h3>Falconry</h3>
+                  <p>
+                    Discover the history and cultural significance
+                    of falconry in the UAE.
+                  </p>
+                </article>
+                <article>
+                  <span>🐪</span>
+                  <h3>Camels & desert life</h3>
+                  <p>
+                    Explore camel heritage, desert knowledge and
+                    the relationship between people and the land.
+                  </p>
+                </article>
+                <article>
+                  <span>🎶</span>
+                  <h3>Poetry & performing arts</h3>
+                  <p>
+                    Discover Nabati poetry, traditional music,
+                    dance and storytelling.
+                  </p>
+                </article>
+                <article>
+                  <span>🌊</span>
+                  <h3>Maritime heritage</h3>
+                  <p>
+                    Learn about coastal communities, fishing,
+                    pearl diving and traditional boats.
+                  </p>
+                </article>
+              </div>
+            </section>
+
+            <section className="uae-food-section">
+              <div>
+                <span className="globe-section-label">
+                  A TASTE OF HOME
+                </span>
+                <h2>Food & hospitality</h2>
+                <p>
+                  Discover Emirati food culture, traditional dishes,
+                  dates, coffee and the stories that make sharing
+                  a meal meaningful.
+                </p>
+              </div>
+              <div className="uae-food-chips">
+                <span>🍚 Machboos</span>
+                <span>🥘 Harees</span>
+                <span>🍞 Regag</span>
+                <span>☕ Gahwa</span>
+                <span>🌴 Dates</span>
+                <span>🍯 Luqaimat</span>
+              </div>
+            </section>
+
+            <section className="uae-places-section">
+              <div className="uae-section-heading">
+                <span className="globe-section-label">
+                  PLACES & LANDSCAPES
+                </span>
+                <h2>There is so much to discover.</h2>
+              </div>
+              <div className="uae-place-grid">
+                <article>
+                  <span>🏜️</span>
+                  <h3>Liwa & the Empty Quarter</h3>
+                  <p>Desert landscapes, dunes and oasis heritage.</p>
+                </article>
+                <article>
+                  <span>🌴</span>
+                  <h3>Al Ain</h3>
+                  <p>Oases, forts and the cultural landscape of the region.</p>
+                </article>
+                <article>
+                  <span>🏛️</span>
+                  <h3>Abu Dhabi</h3>
+                  <p>Heritage, architecture, art and modern life.</p>
+                </article>
+                <article>
+                  <span>🌊</span>
+                  <h3>The coast</h3>
+                  <p>Marine heritage, islands and coastal communities.</p>
+                </article>
+              </div>
+            </section>
+
+            <section className="uae-contribute-section">
+              <span className="globe-section-label">
+                THIS IS OUR SHARED SPACE
+              </span>
+              <h2>Help tell the story of the UAE.</h2>
+              <p>
+                Have a photograph from Liwa? A family recipe?
+                A tradition you want others to know about?
+                A favourite place in the Emirates?
+              </p>
+              <div className="uae-contribute-actions">
+                <Link to="/gallery" className="soft-button">
+                  Visit the Gallery <ArrowRight size={16} />
+                </Link>
+                <Link to="/inspiration" className="soft-button">
+                  Share an idea <ArrowRight size={16} />
+                </Link>
+              </div>
+            </section>
+          </>
+        ) : (
+          <section className={`globe-other-country ${theme}`}>
+            <div className="other-country-banner">
+              <span>{selectedPlace.emoji}</span>
+              <span className="globe-country-kicker">
+                {isIndia ? "A LAND OF MANY STORIES" :
+                 isBangladesh ? "RIVERS, ROOTS & STORIES" :
+                 "A COMMUNITY COUNTRY SPACE"}
+              </span>
+              <h1>{selectedPlace.country}</h1>
+              <p>{selectedPlace.detail}</p>
+            </div>
+
+<div className="culture-photo-intro other-country-photo-intro">
+  <div className="culture-photo-heading">
+    <span className="globe-section-label">
+      {isIndia ? "COLOURS OF INDIA" :
+       isBangladesh ? "LIFE ALONG THE RIVERS" :
+       "A GLIMPSE OF THIS PLACE"}
+    </span>
+
+    <h2>
+      {isIndia
+        ? "A thousand colours, a thousand stories."
+        : isBangladesh
+        ? "Where rivers carry stories."
+        : "Discover the little details."}
+    </h2>
+
+    <p>
+      {isIndia
+        ? "From lively markets to music, crafts and celebrations, discover the many different worlds within India."
+        : isBangladesh
+        ? "Explore the landscapes, craftsmanship and everyday moments that make Bangladesh special."
+        : "A little visual journey through this country's culture and everyday life."}
+    </p>
+    <span className="culture-doodle doodle-one">✿</span>
+    <span className="culture-doodle doodle-two">✧</span>
+  </div>
+
+  <div className="culture-photo-grid">
+    {isIndia ? (
+      <>
+        <CulturePhoto
+          src="https://www.orientrailjourneys.com/storage/blogs/87b2aa2b12f00142848e4086b0627ddc.jpeg"
+          alt="A colourful traditional craft market in Rajasthan"
+          label="Colours of the bazaar"
+          credit="Photo: Orient Rail Journeys"
+        />
+
+        <CulturePhoto
+          src="https://www.goldentriangletoursinindia.com/blog_images/culture-of-rajasthan.webp"
+          alt="A traditional Rajasthani cultural performance"
+          label="Music, dance and celebration"
+          credit="Photo: Golden Triangle Tours"
+        />
+      </>
+    ) : isBangladesh ? (
+      <>
+        <CulturePhoto
+          src="https://n1info.rs/media/original_images/1682625253-bangladesh-g136406b61_1920-1024x732.jpg"
+          alt="Traditional boats on a river in Bangladesh"
+          label="Life along the rivers"
+          credit="Photo: N1"
+        />
+
+        <CulturePhoto
+          src="https://bdfashionarchive.com/wp-content/uploads/2020/07/1-Nakshi-Katha-3.jpg"
+          alt="A traditional Nakshi Kantha embroidered textile"
+          label="Stories stitched into cloth"
+          credit="Photo: Bangladesh Fashion Archive"
+        />
+      </>
+    ) : null}
+  </div>
+</div>
+
+            <div className="other-country-welcome">
+              <span className="globe-section-label">
+                DISCOVER THIS LITTLE WORLD
+              </span>
+              <h2>
+                {isIndia ? "So many cultures, one incredible country." :
+                 isBangladesh ? "A country shaped by rivers and stories." :
+                 `Welcome to ${selectedPlace.country}.`}
+              </h2>
+              <p>
+                This space is ready to grow through the people who
+                know this country. Share its traditions, local places,
+                celebrations, food, art, photographs and memories.
+              </p>
+            </div>
+
+            <div className="other-country-topics">
+              {(isIndia
+                ? [
+                    ["🎨", "Arts & textiles", "Discover regional art, textiles, crafts and creative traditions."],
+                    ["🎉", "Festivals", "Explore celebrations and the many ways communities come together."],
+                    ["🍲", "Food & flavours", "Discover regional dishes, ingredients and food stories."],
+                    ["🏛️", "Places & history", "Explore landscapes, architecture and historical places."],
+                  ]
+                : isBangladesh
+                ? [
+                    ["🌊", "Rivers & landscapes", "Discover the rivers, countryside and natural beauty."],
+                    ["🧵", "Arts & crafts", "Explore Nakshi Kantha, textiles and traditional crafts."],
+                    ["📚", "Language & literature", "Discover Bengali literature, poetry and language heritage."],
+                    ["🎉", "Festivals & traditions", "Explore celebrations, music, food and community traditions."],
+                  ]
+                : [
+                    ["🎨", "Arts & crafts", "Discover creative traditions and local crafts."],
+                    ["🎉", "Celebrations", "Explore festivals and community gatherings."],
+                    ["🍲", "Food & culture", "Share dishes, recipes and food memories."],
+                    ["📍", "Places & stories", "Discover local places and personal experiences."],
+                  ]
+              ).map(([icon, title, description]) => (
+                <article key={title}>
+                  <span>{icon}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="other-country-bottom">
+              <h2>Every story adds something.</h2>
+              <p>
+                Help this country space grow with your own memories,
+                discoveries, photographs and recommendations.
+              </p>
+              <Link to="/gallery" className="soft-button">
+                Explore the Gallery <ArrowRight size={16} />
+              </Link>
             </div>
           </section>
         )}
@@ -937,17 +1611,12 @@ export function AroundTheGlobe() {
         </div>
 
         <WorldMap
-  countries={countries}
-  onSelect={setSelectedCountry}
-/>
-
-        <div className="map-legend">
-          <span><i className="legend-dot featured-dot" /> Founders' featured space</span>
-          <span><i className="legend-dot community-dot" /> Community spaces</span>
-        </div>
+          countries={countries}
+          onSelect={setSelectedCountry}
+        />
       </section>
 
-      <section className="country-list-section">
+      <section className="country-list-section globe-country-list">
         <div className="country-list-heading">
           <div>
             <span className="eyebrow">LITTLE WORLDS TO EXPLORE</span>
@@ -956,26 +1625,30 @@ export function AroundTheGlobe() {
           <span className="country-count">{countries.length} spaces</span>
         </div>
 
-        <div className="place-grid">
-          {countries.map((place) => (
-            <button
-              className={`place-card country-card ${place.featured ? "featured-country-card" : ""}`}
-              key={place.country}
-              onClick={() => setSelectedCountry(place.country)}
-            >
-              <span className="place-emoji">{place.emoji}</span>
+        <div className="globe-country-cards">
+          {countries.map((place) => {
+            const theme = getCountryTheme(place.country);
 
-              {place.featured && (
-                <span className="featured-country-label">OUR HOME ✧</span>
-              )}
-
-              <h3>{place.country}</h3>
-              <p>{place.detail}</p>
-              <span className="place-coming">
-                EXPLORE SPACE <ArrowRight size={14} />
-              </span>
-            </button>
-          ))}
+            return (
+              <button
+                className={`globe-country-card ${theme} ${
+                  place.featured ? "globe-featured-country-card" : ""
+                }`}
+                key={place.country}
+                onClick={() => setSelectedCountry(place.country)}
+              >
+                <span className="globe-card-emoji">{place.emoji}</span>
+                {place.featured && (
+                  <span className="globe-card-label">✧ OUR HOME</span>
+                )}
+                <h3>{place.country}</h3>
+                <p>{place.detail}</p>
+                <span className="globe-card-link">
+                  EXPLORE THIS SPACE <ArrowRight size={14} />
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -994,8 +1667,7 @@ export function AroundTheGlobe() {
             placeholder="Enter a country name..."
             aria-label="Country name"
           />
-
-          <button className="soft-button" onClick={addCountry}>
+          <button className="soft-button" onClick={() => addCountry()}>
             Add a country <Plus size={16} />
           </button>
         </div>
@@ -1003,4 +1675,6 @@ export function AroundTheGlobe() {
     </div>
   );
 }
+
 export { Partnership };
+export { GalleryPage };

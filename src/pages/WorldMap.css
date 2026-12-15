@@ -1,83 +1,110 @@
+
 .real-map-wrapper {
-  padding: 16px;
-  background: #f4eff7;
-  border: 1px solid #e8dce9;
-  border-radius: 22px;
+  padding: 20px;
+  background: #F8F4FA;
+  border: 1px solid #E9DDED;
+  border-radius: 24px;
   overflow: hidden;
 }
 
 .real-map-note {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #766482;
-  font-family: Georgia, serif;
-  font-size: 1.1rem;
+  gap: 14px;
   padding: 5px 5px 15px;
+  color: #766482;
 }
 
-.real-map-note span {
-  font-size: 1.5rem;
+.real-map-note > span {
+  font-size: 2rem;
 }
 
-.real-world-map {
+.real-map-note strong {
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.real-map-note p {
+  margin: 5px 0 0;
+  color: #95869C;
+  font-size: 0.88rem;
+}
+
+.world-map-canvas {
+  position: relative;
   width: 100%;
-  height: 450px;
-  border-radius: 15px;
-  z-index: 1;
-  background: #e6edf0;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #F1EAF5;
+}
+
+.world-map-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+.world-map-canvas svg path {
+  fill: #DCCCE8;
+  stroke: #FFFFFF;
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+  outline: none;
+}
+
+.map-zoom-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-zoom-controls button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #E3D8E8;
+  border-radius: 10px;
+  background: #FFFCFF;
+  color: #765B8B;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(80, 60, 90, 0.1);
+}
+
+.map-zoom-controls button:hover {
+  background: #EEE5F2;
+}
+
+.map-country-tooltip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 9px 14px;
+  border: 1px solid #E5D9E9;
+  border-radius: 12px;
+  background: rgba(255, 253, 255, 0.96);
+  color: #705B7B;
+  font-size: 0.85rem;
+  pointer-events: none;
 }
 
 .real-map-credit {
-  color: #96899a;
-  font-size: 0.75rem;
+  margin: 12px 3px 0;
   text-align: right;
-  margin: 10px 3px 0;
-}
-
-.beyond-map-marker {
-  background: transparent;
-  border: none;
-  text-align: center;
-}
-
-.beyond-map-flag {
-  display: block;
-  font-size: 27px;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
-}
-
-.beyond-map-dot {
-  display: block;
-  width: 8px;
-  height: 8px;
-  margin: -1px auto 0;
-  border-radius: 50%;
-  background: #9575a8;
-  border: 2px solid white;
-}
-
-.beyond-map-popup {
-  font-family: Arial, sans-serif;
-  color: #6e5c79;
-}
-
-.beyond-map-popup p {
-  margin: 5px 0 0;
-  color: #93849a;
-  font-size: 12px;
-}
-
-.leaflet-container {
-  font-family: inherit;
+  color: #96899A;
+  font-size: 0.75rem;
 }
 
 @media (max-width: 600px) {
-  .real-world-map {
-    height: 350px;
-  }
-
   .real-map-wrapper {
     padding: 10px;
+  }
+
+  .map-zoom-controls {
+    right: 8px;
+    bottom: 8px;
   }
 }

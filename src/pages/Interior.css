@@ -1738,3 +1738,1330 @@
     padding: 22px 17px;
   }
 }
+
+/* =========================================
+   AROUND THE GLOBE - COUNTRY IDENTITIES
+========================================= */
+
+.globe-country-page {
+  padding-bottom: 45px;
+}
+
+.globe-country-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.globe-country-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 245px;
+  padding: 27px;
+  border: 1px solid transparent;
+  border-radius: 23px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.globe-country-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(70, 50, 70, 0.10);
+}
+
+.globe-country-card h3 {
+  margin: 15px 0 8px;
+  font-family: Georgia, serif;
+  font-size: 1.55rem;
+}
+
+.globe-country-card p {
+  max-width: 420px;
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+
+.globe-card-emoji {
+  font-size: 2rem;
+}
+
+.globe-card-label,
+.globe-country-kicker,
+.globe-section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+}
+
+.globe-card-label {
+  margin-top: 12px;
+}
+
+.globe-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.globe-featured-country-card {
+  grid-column: 1 / -1;
+  min-height: 270px;
+  padding: 34px 38px;
+  overflow: hidden;
+}
+
+.globe-featured-country-card::after {
+  content: "✧";
+  position: absolute;
+  right: 8%;
+  top: 12%;
+  font-size: 8rem;
+  opacity: 0.17;
+  pointer-events: none;
+}
+
+/* UAE palette */
+
+.uae-theme {
+  background: #F1E4D1;
+  color: #72503A;
+  border-color: #E5D1B7;
+}
+
+.uae-theme h1,
+.uae-theme h2,
+.uae-theme h3 {
+  color: #68462F;
+}
+
+.uae-theme p {
+  color: #84654F;
+}
+
+/* India palette */
+
+.india-theme {
+  background: #F3E2D2;
+  color: #80543A;
+  border-color: #E9CBB0;
+}
+
+.india-theme h1,
+.india-theme h2,
+.india-theme h3 {
+  color: #884B2E;
+}
+
+.india-theme p {
+  color: #936C54;
+}
+
+/* Bangladesh palette */
+
+.bangladesh-theme {
+  background: #DDEBE2;
+  color: #456B58;
+  border-color: #C6DDCF;
+}
+
+.bangladesh-theme h1,
+.bangladesh-theme h2,
+.bangladesh-theme h3 {
+  color: #345D4B;
+}
+
+.bangladesh-theme p {
+  color: #5E806C;
+}
+
+/* Future country palette */
+
+.new-country-theme {
+  background: #E9E0EF;
+  color: #705D7C;
+  border-color: #DCCFE5;
+}
+
+/* UAE large country page */
+
+.uae-country-banner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 350px;
+  padding: 55px;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 28%, rgba(255,255,255,0.35), transparent 25%),
+    linear-gradient(115deg, #EAD7B9, #D8B990 60%, #B68A68);
+  color: #65442E;
+}
+
+.uae-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.uae-country-banner h1 {
+  margin: 18px 0 12px;
+  font-family: Georgia, serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 500;
+  color: #65442E;
+}
+
+.uae-country-banner p {
+  max-width: 530px;
+  color: #76563F;
+  line-height: 1.8;
+  font-size: 1.02rem;
+}
+
+.uae-banner-tags,
+.uae-mini-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 23px;
+}
+
+.uae-banner-tags span,
+.uae-mini-tags span {
+  padding: 8px 13px;
+  border: 1px solid rgba(105, 72, 46, 0.22);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.25);
+  color: #68482F;
+  font-size: 0.78rem;
+}
+
+.uae-banner-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  font-size: 5rem;
+}
+
+.uae-banner-art span:first-child {
+  font-size: 3rem;
+}
+
+.uae-banner-art span:last-child {
+  font-size: 2rem;
+}
+
+.uae-introduction {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 35px;
+  align-items: center;
+  padding: 55px 10px 45px;
+}
+
+.uae-introduction h2,
+.uae-section-heading h2,
+.uae-region-copy h2,
+.uae-food-section h2,
+.uae-contribute-section h2 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 500;
+  color: #694B37;
+}
+
+.uae-introduction > p,
+.uae-section-heading > p,
+.uae-region-copy > p,
+.uae-food-section p,
+.uae-contribute-section p {
+  color: #806A5A;
+  line-height: 1.85;
+}
+
+.globe-section-label {
+  color: #A17B5B;
+}
+
+/* Al Dhafra feature */
+
+.uae-featured-region {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 280px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #F4EBDD;
+  border: 1px solid #E8D9C5;
+}
+
+.uae-region-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 260px;
+  background:
+    radial-gradient(ellipse at 50% 100%, #B98B62 0 23%, transparent 24%),
+    linear-gradient(165deg, #E6CBA8, #C79E76);
+  color: #704A31;
+}
+
+.uae-region-art span {
+  font-size: 5rem;
+}
+
+.uae-region-art small {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
+
+.uae-region-copy {
+  padding: 38px;
+  align-self: center;
+}
+
+/* Liwa festival experience */
+
+.uae-festival-section,
+.uae-discover-section,
+.uae-places-section {
+  padding-top: 60px;
+}
+
+.uae-section-heading {
+  margin-bottom: 25px;
+}
+
+.festival-explorer {
+  padding: 25px;
+  border-radius: 24px;
+  background: #F5E9D9;
+  border: 1px solid #E8D5BD;
+}
+
+.festival-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.festival-tabs button {
+  padding: 11px 16px;
+  border: 1px solid #DCC6AA;
+  border-radius: 30px;
+  background: #FBF5EC;
+  color: #76573F;
+  cursor: pointer;
+}
+
+.festival-tabs button.active {
+  background: #825B40;
+  color: white;
+  border-color: #825B40;
+}
+
+.festival-stop-content {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 25px;
+  align-items: start;
+  padding: 28px;
+  border-radius: 18px;
+  background: #FFF9F1;
+}
+
+.festival-stop-icon {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #F0DFC9;
+  font-size: 3rem;
+}
+
+.festival-stop-content h3 {
+  margin: 8px 0;
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+  color: #765239;
+}
+
+.festival-stop-content p,
+.festival-stop-content li {
+  color: #806A59;
+  line-height: 1.7;
+}
+
+.festival-stop-content ul {
+  padding-left: 20px;
+}
+
+.festival-stop-content li {
+  margin: 7px 0;
+}
+
+.festival-disclaimer {
+  margin: 18px 2px 0;
+  color: #927A67;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+/* UAE heritage */
+
+.uae-heritage-grid,
+.uae-place-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.uae-heritage-grid article,
+.uae-place-grid article {
+  padding: 24px;
+  border: 1px solid #E8D9C7;
+  border-radius: 19px;
+  background: #F8F0E5;
+}
+
+.uae-heritage-grid article > span,
+.uae-place-grid article > span {
+  font-size: 2rem;
+}
+
+.uae-heritage-grid h3,
+.uae-place-grid h3 {
+  margin: 13px 0 8px;
+  color: #755139;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.uae-heritage-grid p,
+.uae-place-grid p {
+  color: #89715D;
+  font-size: 0.87rem;
+  line-height: 1.7;
+}
+
+/* Food */
+
+.uae-food-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-top: 55px;
+  padding: 35px;
+  border-radius: 23px;
+  background: #E9D8C1;
+}
+
+.uae-food-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.uae-food-chips span {
+  padding: 13px 17px;
+  border-radius: 30px;
+  background: #FBF3E8;
+  color: #765239;
+  font-size: 0.88rem;
+}
+
+/* Contribution section */
+
+.uae-contribute-section {
+  margin-top: 55px;
+  padding: 42px;
+  border-radius: 24px;
+  background: #F1E6D7;
+  text-align: center;
+}
+
+.uae-contribute-section p {
+  max-width: 650px;
+  margin: 12px auto 22px;
+}
+
+.uae-contribute-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* India, Bangladesh and other country pages */
+
+.globe-other-country {
+  border-radius: 25px;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.other-country-banner {
+  padding: 55px 45px;
+  min-height: 300px;
+}
+
+.other-country-banner > span:first-child {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 3rem;
+}
+
+.other-country-banner h1 {
+  margin: 12px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 500;
+}
+
+.other-country-banner p {
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+.other-country-welcome {
+  padding: 35px 38px 20px;
+}
+
+.other-country-welcome h2,
+.other-country-bottom h2 {
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.other-country-welcome p,
+.other-country-bottom p {
+  max-width: 700px;
+  line-height: 1.8;
+}
+
+.other-country-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 20px 38px 35px;
+}
+
+.other-country-topics article {
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.45);
+  border: 1px solid rgba(120,100,90,0.12);
+}
+
+.other-country-topics article > span {
+  font-size: 2rem;
+}
+
+.other-country-topics h3 {
+  margin: 12px 0 7px;
+  font-family: Georgia, serif;
+}
+
+.other-country-topics p {
+  line-height: 1.7;
+  font-size: 0.88rem;
+}
+
+.other-country-bottom {
+  margin: 0 25px 25px;
+  padding: 30px;
+  border-radius: 19px;
+  background: rgba(255,255,255,0.4);
+}
+
+/* Unknown country creation page */
+
+.globe-new-country {
+  padding: 65px 25px;
+  text-align: center;
+  border-radius: 25px;
+  background: #EEE6F2;
+  color: #6D5A79;
+}
+
+.globe-new-country > span:first-child {
+  display: block;
+  margin-bottom: 20px;
+  font-size: 3rem;
+}
+
+.globe-new-country h1 {
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 500;
+}
+
+.globe-new-country p {
+  max-width: 520px;
+  margin: 12px auto 25px;
+  line-height: 1.8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+  .globe-country-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .globe-featured-country-card {
+    grid-column: auto;
+  }
+
+  .uae-country-banner {
+    padding: 32px 25px;
+    min-height: 300px;
+  }
+
+  .uae-banner-art {
+    min-width: 80px;
+    font-size: 3rem;
+  }
+
+  .uae-introduction,
+  .uae-featured-region,
+  .uae-food-section {
+    grid-template-columns: 1fr;
+  }
+
+  .uae-introduction {
+    gap: 12px;
+    padding: 35px 5px;
+  }
+
+  .uae-region-copy {
+    padding: 25px;
+  }
+
+  .uae-heritage-grid,
+  .uae-place-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .festival-stop-content {
+    grid-template-columns: 1fr;
+  }
+
+  .festival-stop-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 2.3rem;
+  }
+
+  .other-country-topics {
+    padding: 15px 20px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .uae-heritage-grid,
+  .uae-place-grid,
+  .other-country-topics {
+    grid-template-columns: 1fr;
+  }
+
+  .uae-country-banner {
+    padding: 28px 20px;
+  }
+
+  .uae-banner-art {
+    display: none;
+  }
+
+  .uae-contribute-section {
+    padding: 28px 18px;
+  }
+
+  .other-country-banner {
+    padding: 35px 24px;
+  }
+}
+
+/* =========================================
+   AROUND THE GLOBE — CULTURAL PHOTO JOURNEYS
+========================================= */
+
+.culture-photo-intro {
+  position: relative;
+  margin: 42px 0;
+  padding: 34px;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.uae-photo-intro {
+  background: #f5ead8;
+  border: 1px solid #e8d7bd;
+}
+
+.other-country-photo-intro {
+  background: #f8edf0;
+  border: 1px solid #ead8df;
+}
+
+.culture-photo-heading {
+  position: relative;
+  max-width: 650px;
+  margin-bottom: 28px;
+}
+
+.culture-photo-heading h2 {
+  margin: 9px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 4vw, 39px);
+  line-height: 1.15;
+  color: #493c43;
+}
+
+.culture-photo-heading p {
+  max-width: 540px;
+  color: #75666b;
+  line-height: 1.8;
+}
+
+.culture-doodle {
+  position: absolute;
+  color: #bd8d78;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.doodle-one {
+  right: 18px;
+  top: 2px;
+  font-size: 35px;
+  transform: rotate(-15deg);
+}
+
+.doodle-two {
+  right: 75px;
+  bottom: -5px;
+  font-size: 27px;
+  transform: rotate(15deg);
+}
+
+.culture-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.uae-photo-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.culture-photo-card {
+  min-width: 0;
+  padding: 10px 10px 14px;
+  background: #fffdf8;
+  border-radius: 8px 8px 17px 8px;
+  box-shadow: 0 7px 22px rgba(75, 53, 42, 0.12);
+  transform: rotate(-1deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.culture-photo-card:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.culture-photo-card:hover {
+  transform: translateY(-5px) rotate(0deg);
+  box-shadow: 0 12px 28px rgba(75, 53, 42, 0.16);
+}
+
+.culture-photo-frame {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e9dfd4;
+}
+
+.culture-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.culture-photo-card:hover img {
+  transform: scale(1.045);
+}
+
+.culture-photo-doodle {
+  position: absolute;
+  right: 10px;
+  top: 5px;
+  color: white;
+  font-size: 29px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.culture-photo-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 5px 2px;
+}
+
+.culture-photo-caption span {
+  color: #51434a;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.culture-photo-caption small {
+  color: #94838a;
+  font-size: 10px;
+}
+
+/* UAE photo colours */
+
+.uae-photo-grid .culture-photo-card {
+  border-bottom: 4px solid #c49a69;
+}
+
+/* India photo colours */
+
+.india-theme .other-country-photo-intro {
+  background: #fff0dc;
+  border-color: #f0d5b4;
+}
+
+.india-theme .culture-photo-card {
+  border-bottom: 4px solid #d58a56;
+}
+
+/* Bangladesh photo colours */
+
+.bangladesh-theme .other-country-photo-intro {
+  background: #eaf3e8;
+  border-color: #d0e1ce;
+}
+
+.bangladesh-theme .culture-photo-card {
+  border-bottom: 4px solid #6e9b7b;
+}
+
+/* Responsive layout */
+
+@media (max-width: 760px) {
+  .culture-photo-intro {
+    padding: 22px 16px;
+  }
+
+  .uae-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .culture-photo-frame {
+    height: 190px;
+  }
+}
+
+@media (max-width: 500px) {
+  .culture-photo-grid,
+  .uae-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .culture-photo-frame {
+    height: 230px;
+  }
+
+  .culture-photo-card {
+    transform: none;
+  }
+
+  .culture-doodle {
+    display: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ================================
+   COMMONS - COMMUNITY FEED
+================================ */
+
+.commons-compose,
+.commons-feed-post,
+.commons-empty,
+.commons-gallery-prompt,
+.commons-inspiration-prompt,
+.commons-feature-card,
+.commons-quote-card,
+.create-space-panel,
+.create-space-form {
+  border-radius: 22px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.commons-compose {
+  background: #fbf7fc;
+  border: 1px solid #eee3f2;
+}
+
+.commons-compose h2,
+.commons-feed-heading h2 {
+  color: #59476b;
+  margin: 10px 0;
+}
+
+.commons-compose p,
+.commons-feed-heading p {
+  color: #82758c;
+}
+
+.commons-compose textarea,
+.create-space-form textarea,
+.create-space-form input {
+  width: 100%;
+  border: 1px solid #e5d9eb;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 12px;
+  background: #fff;
+  color: #51465c;
+  font: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.commons-compose-bottom,
+.create-space-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.commons-compose-bottom > span,
+.create-space-actions > span {
+  color: #95869e;
+  font-size: 0.85rem;
+}
+
+.commons-feed-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 35px 0 20px;
+}
+
+.commons-heading-flower {
+  font-size: 2rem;
+  color: #b99acb;
+}
+
+.commons-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.commons-feature-card {
+  background: #f5effa;
+  border: 1px solid #e9def1;
+}
+
+.commons-feed-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #806393;
+}
+
+.commons-feed-label > span:first-child {
+  font-size: 1.5rem;
+}
+
+.commons-feature-card h2 {
+  color: #584568;
+  max-width: 650px;
+  line-height: 1.4;
+  margin: 15px 0 8px;
+}
+
+.commons-feature-card p,
+.commons-quote-card p {
+  color: #82758c;
+}
+
+.commons-quote-card {
+  position: relative;
+  overflow: hidden;
+  background: #fff4f5;
+  border: 1px solid #f2e1e5;
+  min-height: 145px;
+}
+
+.commons-quote-card h2 {
+  color: #795467;
+  max-width: 650px;
+  line-height: 1.5;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.quote-decoration {
+  display: block;
+  color: #d6a9bb;
+  font-family: Georgia, serif;
+  font-size: 4rem;
+  height: 35px;
+}
+
+.quote-flower {
+  position: absolute;
+  right: 25px;
+  bottom: 12px;
+  font-size: 2rem;
+  color: #d6a9bb;
+}
+
+.commons-feed-subheading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 15px 0 0;
+}
+
+.commons-feed-subheading h2 {
+  color: #59476b;
+  margin: 7px 0;
+}
+
+.commons-feed-subheading > span {
+  color: #9989a2;
+  font-size: 0.85rem;
+}
+
+.commons-feed-post {
+  background: #fff;
+  border: 1px solid #eee6f0;
+  box-shadow: 0 5px 20px rgba(91, 68, 105, 0.04);
+}
+
+.commons-post-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.commons-post-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f1eaf7;
+  color: #896ba0;
+  flex-shrink: 0;
+}
+
+.commons-post-icon.journal {
+  background: #fceef1;
+  color: #b77791;
+}
+
+.commons-post-icon.inspiration {
+  background: #edf1fb;
+  color: #7186b0;
+}
+
+.commons-post-top > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.commons-post-top strong {
+  color: #5e506b;
+  font-size: 0.95rem;
+}
+
+.commons-post-top span,
+.commons-post-top small {
+  color: #9a8da2;
+  font-size: 0.78rem;
+}
+
+.commons-feed-post > p,
+.community-post > p {
+  color: #665b70;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.commons-post-footer {
+  color: #a18cac;
+  font-size: 0.82rem;
+}
+
+.commons-empty {
+  text-align: center;
+  background: #fbf8fc;
+  border: 1px dashed #d9c9e2;
+  color: #82758c;
+}
+
+.commons-empty > span {
+  font-size: 2rem;
+  color: #b99acb;
+}
+
+.commons-empty h3 {
+  color: #665374;
+}
+
+.commons-gallery-prompt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #f0f5fa;
+  border: 1px solid #e0eaf3;
+}
+
+.commons-gallery-prompt h2,
+.commons-inspiration-prompt h2 {
+  color: #5d536d;
+}
+
+.commons-gallery-prompt p,
+.commons-inspiration-prompt p {
+  color: #827b8d;
+}
+
+.gallery-prompt-art {
+  font-size: 3.5rem;
+}
+
+.commons-inspiration-prompt {
+  background: #f8f1f8;
+  border: 1px solid #eee1ef;
+}
+
+/* ================================
+   INSPIRATION BOARD - NEW SPACES
+================================ */
+
+.create-space-panel {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #f8f1fa;
+  border: 1px solid #ebdff0;
+  margin-top: 30px;
+}
+
+.create-space-art {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eee2f4;
+  color: #9879ad;
+  font-size: 2.3rem;
+}
+
+.create-space-copy h2,
+.create-space-form h2 {
+  color: #624f73;
+  margin: 8px 0;
+}
+
+.create-space-copy p {
+  color: #82758c;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.create-space-form {
+  background: #fff;
+  border: 1px solid #e9dfed;
+  box-shadow: 0 7px 22px rgba(91, 68, 105, 0.05);
+}
+
+.create-space-form label {
+  display: block;
+  margin-top: 15px;
+  color: #6d5b7c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.create-space-form input:focus,
+.create-space-form textarea:focus,
+.commons-compose textarea:focus {
+  outline: 2px solid #cdb6dc;
+  border-color: #b99acb;
+}
+
+.community-post {
+  background: #fff;
+  border: 1px solid #eee6f0;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+.community-post .commons-post-top {
+  margin-bottom: 10px;
+}
+
+.soft-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .commons-compose,
+  .commons-feed-post,
+  .commons-empty,
+  .commons-gallery-prompt,
+  .commons-inspiration-prompt,
+  .commons-feature-card,
+  .commons-quote-card,
+  .create-space-panel,
+  .create-space-form {
+    padding: 19px;
+    border-radius: 17px;
+  }
+
+  .commons-gallery-prompt,
+  .create-space-panel {
+    align-items: flex-start;
+  }
+
+  .commons-post-top small {
+    display: none;
+  }
+}
+
+/* COMMONS - COLLAGE / DASHBOARD LAYOUT */
+
+.commons-feed {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  grid-auto-rows: minmax(125px, auto);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.commons-feature-card {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 270px;
+}
+
+.commons-quote-card {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 270px;
+}
+
+.commons-feed-subheading {
+  grid-column: 1 / -1;
+}
+
+.commons-feed-post {
+  grid-column: span 2;
+  min-height: 160px;
+  margin-bottom: 0;
+}
+
+.commons-empty {
+  grid-column: 1 / -1;
+}
+
+.commons-gallery-prompt,
+.commons-inspiration-prompt {
+  grid-column: span 2;
+  min-height: 160px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 750px) {
+  .commons-feed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .commons-feature-card,
+  .commons-quote-card {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 220px;
+  }
+
+  .commons-feed-post,
+  .commons-gallery-prompt,
+  .commons-inspiration-prompt {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 450px) {
+  .commons-feed {
+    grid-template-columns: 1fr;
+  }
+
+  .commons-feature-card,
+  .commons-quote-card,
+  .commons-feed-post,
+  .commons-gallery-prompt,
+  .commons-inspiration-prompt {
+    grid-column: span 1;
+  }
+}
+/* Space between the greeting and the composer */
+.commons-compose {
+  margin-top: 28px !important;
+}

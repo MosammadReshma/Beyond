@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import Welcome from "./pages/Welcome";
 import Join from "./pages/Join";
+import Login from "./pages/Join";
 
 import {
   InteriorLayout,
@@ -20,11 +21,10 @@ import {
 function App() {
   return (
     <Routes>
-      {/* Existing exterior pages — unchanged */}
       <Route path="/" element={<Welcome />} />
       <Route path="/join" element={<Join />} />
+      <Route path="/login" element={<Login />} />
 
-      {/* New interior pages */}
       <Route path="/community" element={<InteriorLayout />}>
         <Route index element={<Commons />} />
       </Route>

@@ -1,10 +1,31 @@
+
 import { useEffect, useState } from "react";
 import { useOutletContext } from "react-router-dom";
-import { ImagePlus, X, Trash2, Images } from "lucide-react";
+import {
+  ImagePlus,
+  X,
+  Trash2,
+  Images,
+  Camera,
+  Palette,
+  Flower2,
+  Sparkles,
+  Upload,
+  ArrowUpRight,
+} from "lucide-react";
 import "./Gallery.css";
 
 const DB_NAME = "BeyondGallery";
 const STORE_NAME = "photos";
+
+const galleryCategories = [
+  { name: "All", icon: Sparkles },
+  { name: "Photography", icon: Camera },
+  { name: "Art", icon: Palette },
+  { name: "Nature", icon: Flower2 },
+  { name: "Memories", icon: Images },
+  { name: "Other", icon: ImagePlus },
+];
 
 function openGalleryDB() {
   return new Promise((resolve, reject) => {
@@ -12,7 +33,6 @@ function openGalleryDB() {
 
     request.onupgradeneeded = () => {
       const db = request.result;
-
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME, { keyPath: "id" });
       }
@@ -32,7 +52,6 @@ async function getPhotos() {
 
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
-
     transaction.oncomplete = () => db.close();
   });
 }
@@ -77,11 +96,20 @@ async function removePhoto(id) {
 
 export default function GalleryPage() {
   const { username } = useOutletContext();
+
   const [photos, setPhotos] = useState([]);
   const [selected, setSelected] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
+
+  const [showUpload, setShowUpload] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("Photography");
+  const [description, setDescription] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -98,13 +126,14 @@ export default function GalleryPage() {
           .map((photo) => {
             const url = URL.createObjectURL(photo.blob);
             createdUrls.push(url);
-
             return { ...photo, url };
           });
 
         setPhotos(prepared);
       } catch {
-        setError("The Gallery could not be loaded. Please try again.");
+        if (active) {
+          setError("The Gallery could not be loaded. Please try again.");
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -118,36 +147,70 @@ export default function GalleryPage() {
     };
   }, [refresh]);
 
-  async function handleUpload(event) {
-    const files = Array.from(event.target.files || []);
-    const imageFiles = files.filter((file) =>
-      file.type.startsWith("image/")
-    );
+  const filteredPhotos =
+    activeCategory === "All"
+      ? photos
+      : photos.filter(
+          (photo) => (photo.category || "Other") === activeCategory
+        );
 
-    if (!imageFiles.length) {
-      setError("Please choose an image file.");
+  const featuredPhoto = filteredPhotos[0];
+  const remainingPhotos = filteredPhotos.slice(1);
+
+  function openUpload() {
+    setError("");
+    setShowUpload(true);
+  }
+
+  function closeUpload() {
+    if (saving) return;
+    setShowUpload(false);
+    setSelectedFile(null);
+    setTitle("");
+    setDescription("");
+    setCategory("Photography");
+  }
+
+  async function handleUpload(event) {
+    event.preventDefault();
+
+    if (!selectedFile) {
+      setError("Please choose an image to add to the Gallery.");
+      return;
+    }
+
+    if (!selectedFile.type.startsWith("image/")) {
+      setError("Please choose a valid image file.");
       return;
     }
 
     try {
+      setSaving(true);
       setError("");
 
-      for (const file of imageFiles) {
-        await savePhoto({
-          id: crypto.randomUUID(),
-          title: file.name.replace(/\.[^/.]+$/, ""),
-          contributor: username || "Beyond member",
-          createdAt: Date.now(),
-          blob: file,
-        });
-      }
+      await savePhoto({
+        id: crypto.randomUUID(),
+        title: title.trim() || "A little creation",
+        description: description.trim(),
+        category,
+        contributor: username || "Beyond member",
+        createdAt: Date.now(),
+        blob: selectedFile,
+      });
 
+      setActiveCategory("All");
+      setShowUpload(false);
+      setSelectedFile(null);
+      setTitle("");
+      setDescription("");
+      setCategory("Photography");
+      setLoading(true);
       setRefresh((value) => value + 1);
     } catch {
       setError("The image could not be saved. Try a smaller image.");
+    } finally {
+      setSaving(false);
     }
-
-    event.target.value = "";
   }
 
   async function handleDelete(id) {
@@ -160,6 +223,7 @@ export default function GalleryPage() {
     try {
       await removePhoto(id);
       setSelected(null);
+      setLoading(true);
       setRefresh((value) => value + 1);
     } catch {
       setError("The picture could not be removed.");
@@ -168,72 +232,256 @@ export default function GalleryPage() {
 
   return (
     <div className="page gallery-page">
-      <section className="gallery-heading">
-        <span className="eyebrow">A WALL OF LITTLE MOMENTS</span>
-        <h1>The Gallery <span>✿</span></h1>
+      <header className="gallery-heading">
+        <span className="eyebrow">A LITTLE SPACE FOR BIG IMAGINATIONS</span>
+        <h1>The Beyond Gallery <span>✳</span></h1>
         <p>
-          Photographs, creations, memories and little pieces
-          of the world, collected in one place.
+          A collection of things we've made, places we've seen,
+          moments we've loved and stories we've captured.
         </p>
-      </section>
+        <span className="gallery-heading-note">Collected with a little love ♡</span>
+      </header>
 
-      <section className="gallery-intro">
-        <div>
-          <span className="eyebrow">THE BEYOND COLLECTION</span>
-          <h2>Every picture has a story.</h2>
+      <section className="gallery-welcome">
+        <div className="gallery-welcome-copy">
+          <span className="eyebrow">THE COMMUNITY EXHIBITION</span>
+          <h2>Every creation deserves a little corner.</h2>
           <p>
-            Share something you've made, captured or simply
-            want to remember.
+            A photograph, a painting, a tiny detail you noticed,
+            or a moment you want to keep. There's room for it here.
           </p>
         </div>
 
-        <label className="gallery-upload-button">
+        <button className="gallery-upload-button" onClick={openUpload}>
           <ImagePlus size={18} />
-          Add to the Gallery
-          <input
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={handleUpload}
-            hidden
-          />
-        </label>
+          Add your creation
+        </button>
+
+        <span className="gallery-welcome-flower flower-one">✿</span>
+        <span className="gallery-welcome-flower flower-two">✳</span>
       </section>
+
+      <div className="gallery-section-heading">
+        <div>
+          <span className="eyebrow">WANDER THROUGH</span>
+          <h2>The collection</h2>
+        </div>
+        <span className="gallery-count">
+          {photos.length} {photos.length === 1 ? "piece" : "pieces"}
+        </span>
+      </div>
+
+      <nav className="gallery-categories" aria-label="Gallery categories">
+        {galleryCategories.map((item) => {
+          const Icon = item.icon;
+
+          return (
+            <button
+              key={item.name}
+              className={`gallery-category ${
+                activeCategory === item.name ? "active" : ""
+              }`}
+              onClick={() => setActiveCategory(item.name)}
+            >
+              <Icon size={16} />
+              {item.name}
+            </button>
+          );
+        })}
+      </nav>
 
       {error && <p className="gallery-error">{error}</p>}
 
       {loading ? (
-        <p className="gallery-empty">Opening the little museum...</p>
-      ) : photos.length === 0 ? (
+        <div className="gallery-empty">
+          <Images size={38} />
+          <h2>Preparing the exhibition...</h2>
+          <p>Just a little moment.</p>
+        </div>
+      ) : filteredPhotos.length === 0 ? (
         <div className="gallery-empty">
           <Images size={42} />
-          <h2>The walls are waiting.</h2>
+          <h2>
+            {photos.length === 0
+              ? "The walls are waiting."
+              : "Nothing on this wall just yet."}
+          </h2>
           <p>
-            Be the first to add a picture to this little collection.
+            {photos.length === 0
+              ? "Be the first to add something to this little collection."
+              : "Try another category, or add a creation of your own."}
           </p>
+          <button className="gallery-empty-button" onClick={openUpload}>
+            <ImagePlus size={17} />
+            Add something here
+          </button>
         </div>
       ) : (
-        <div className="museum-grid">
-          {photos.map((photo, index) => (
-            <article
-              className={`museum-tile tile-${index % 5}`}
-              key={photo.id}
-            >
+        <>
+          {featuredPhoto && (
+            <section className="gallery-featured">
               <button
-                className="museum-image-button"
-                onClick={() => setSelected(photo)}
-                aria-label={`View ${photo.title}`}
+                className="gallery-featured-image"
+                onClick={() => setSelected(featuredPhoto)}
+                aria-label={`View ${featuredPhoto.title}`}
               >
-                <img src={photo.url} alt={photo.title} />
-                <span className="museum-view-label">View picture ↗</span>
+                <img src={featuredPhoto.url} alt={featuredPhoto.title} />
+                <span className="gallery-featured-tag">FRESH FROM THE WALL</span>
+                <span className="gallery-featured-open">
+                  Take a closer look <ArrowUpRight size={16} />
+                </span>
               </button>
 
-              <div className="museum-caption">
-                <h3>{photo.title}</h3>
-                <p>Shared by {photo.contributor}</p>
+              <div className="gallery-featured-caption">
+                <div>
+                  <span className="eyebrow">A FEATURED LITTLE MOMENT</span>
+                  <h3>{featuredPhoto.title}</h3>
+                  <p>
+                    {featuredPhoto.description ||
+                      "A little piece of someone's world."}
+                  </p>
+                  <span className="gallery-contributor">
+                    Shared by {featuredPhoto.contributor}
+                  </span>
+                </div>
+                <span className="gallery-featured-flower">✿</span>
               </div>
-            </article>
-          ))}
+            </section>
+          )}
+
+          {remainingPhotos.length > 0 && (
+            <section className="museum-grid">
+              {remainingPhotos.map((photo, index) => (
+                <article
+                  className={`museum-tile tile-${index % 5}`}
+                  key={photo.id}
+                >
+                  <button
+                    className="museum-image-button"
+                    onClick={() => setSelected(photo)}
+                    aria-label={`View ${photo.title}`}
+                  >
+                    <img src={photo.url} alt={photo.title} />
+                    <span className="museum-view-label">
+                      View creation ↗
+                    </span>
+                  </button>
+
+                  <div className="museum-caption">
+                    <span className="museum-category">
+                      {photo.category || "Other"}
+                    </span>
+                    <h3>{photo.title}</h3>
+                    {photo.description && <p>{photo.description}</p>}
+                    <span className="museum-contributor">
+                      by {photo.contributor}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </section>
+          )}
+        </>
+      )}
+
+      <div className="gallery-bottom-note">
+        <span>✿</span>
+        <p>
+          There's no right way to create. We're happy you're sharing
+          a little piece of your world.
+        </p>
+        <span>✿</span>
+      </div>
+
+      <p className="gallery-footnote">
+        Please only share pictures and creations you have permission to share.
+        Your uploads are currently saved in this browser, not shared with other
+        members. ♡
+      </p>
+
+      {showUpload && (
+        <div className="gallery-modal-backdrop" onClick={closeUpload}>
+          <form
+            className="gallery-upload-modal"
+            onSubmit={handleUpload}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="gallery-modal-close"
+              onClick={closeUpload}
+              aria-label="Close upload form"
+            >
+              <X size={21} />
+            </button>
+
+            <span className="eyebrow">ADD TO THE COLLECTION</span>
+            <h2>Share a little creation.</h2>
+            <p className="gallery-modal-description">
+              Give your picture a title and tell us a little about it.
+            </p>
+
+            <label className="gallery-file-picker">
+              <Upload size={22} />
+              <strong>
+                {selectedFile ? selectedFile.name : "Choose an image"}
+              </strong>
+              <span>JPG, PNG, WEBP and other image formats</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(event) =>
+                  setSelectedFile(event.target.files?.[0] || null)
+                }
+              />
+            </label>
+
+            <label className="gallery-form-label">
+              Title
+              <input
+                type="text"
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+                placeholder="Give your creation a name..."
+                maxLength={80}
+              />
+            </label>
+
+            <label className="gallery-form-label">
+              Category
+              <select
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+              >
+                {galleryCategories
+                  .filter((item) => item.name !== "All")
+                  .map((item) => (
+                    <option key={item.name} value={item.name}>
+                      {item.name}
+                    </option>
+                  ))}
+              </select>
+            </label>
+
+            <label className="gallery-form-label">
+              A little description <span>(optional)</span>
+              <textarea
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+                placeholder="What's the story behind it?"
+                rows={3}
+                maxLength={300}
+              />
+            </label>
+
+            <button
+              className="gallery-submit-button"
+              type="submit"
+              disabled={saving}
+            >
+              {saving ? "Adding to the Gallery..." : "Add to the Gallery ♡"}
+            </button>
+          </form>
         </div>
       )}
 
@@ -259,7 +507,11 @@ export default function GalleryPage() {
 
             <div className="lightbox-caption">
               <div>
+                <span className="eyebrow">
+                  {selected.category || "A LITTLE CREATION"}
+                </span>
                 <h2>{selected.title}</h2>
+                {selected.description && <p>{selected.description}</p>}
                 <p>Shared by {selected.contributor}</p>
               </div>
 
@@ -274,10 +526,6 @@ export default function GalleryPage() {
           </div>
         </div>
       )}
-
-      <p className="gallery-footnote">
-        A little reminder: only share pictures you have permission to share. ♡
-      </p>
     </div>
   );
 }
