@@ -468,6 +468,7 @@ export function Inspiration() {
   const [text, setText] = useState("");
 
   const currentCommunity = communities.find((c) => c.name === selected);
+  const CommunityIcon = currentCommunity?.icon;
 
   function addPost() {
     if (!text.trim() || !selected) return;
@@ -536,43 +537,74 @@ export function Inspiration() {
           </div>
         </>
       ) : (
-        <section className="community-detail">
-          <button className="back-link" onClick={() => setSelected(null)}>
-            ← All communities
-          </button>
+       <section className="community-detail">
+  <button className="back-link" onClick={() => setSelected(null)}>
+    ← All communities
+  </button>
 
-          <span className="eyebrow">YOUR INTEREST, YOUR COMMUNITY</span>
-          <h2>{currentCommunity.name}</h2>
-          <p>{currentCommunity.description}</p>
+  <div className={`community-detail-banner ${currentCommunity.color}`}>
+    <span className="community-detail-icon">
+      {CommunityIcon && <CommunityIcon size={30} />}
+    </span>
 
-          <div className="journal-paper">
-            <h3>Share something with this community</h3>
-            <textarea
-              rows={4}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="A recommendation, a thought, your own creation..."
-            />
-            <button className="soft-button" onClick={addPost}>
-              Share with community <Send size={16} />
-            </button>
-          </div>
+    <span className="eyebrow">A LITTLE WORLD OF ITS OWN</span>
+    <h2>{currentCommunity.name}</h2>
+    <p>{currentCommunity.description}</p>
 
-          <h3 className="posts-heading">Shared in this community</h3>
+    <span className="community-handwritten">
+      made for the things we love ♡
+    </span>
+  </div>
 
-          {posts.filter((post) => post.community === selected).length === 0 ? (
-            <p className="empty-message">Nothing here just yet. You could start the first conversation!</p>
-          ) : (
-            posts
-              .filter((post) => post.community === selected)
-              .map((post) => (
-                <article className="mini-post" key={post.id}>
-                  <span className="eyebrow">{post.date}</span>
-                  <p>{post.text}</p>
-                </article>
-              ))
-          )}
-        </section>
+  <div className="community-detail-intro">
+    <h3>Something on your mind?</h3>
+    <p>
+      Share a recommendation, a creation, a thought or something
+      you think someone here might enjoy.
+    </p>
+  </div>
+
+  <div className="community-post-composer">
+    <textarea
+      rows={5}
+      value={text}
+      onChange={(e) => setText(e.target.value)}
+      placeholder="Write something you'd like to share..."
+    />
+
+    <div className="composer-bottom">
+      <span>Every little contribution adds something special. ✿</span>
+
+      <button className="soft-button" onClick={addPost}>
+        Share with community <Send size={16} />
+      </button>
+    </div>
+  </div>
+
+  <div className="community-posts-area">
+    <span className="eyebrow">FROM THE COMMUNITY</span>
+    <h3>Little things shared here</h3>
+
+    {posts.filter((post) => post.community === selected).length === 0 ? (
+      <div className="community-empty">
+        <span>✿</span>
+        <p>
+          This corner is waiting for its first post.
+          Perhaps yours could be the first?
+        </p>
+      </div>
+    ) : (
+      posts
+        .filter((post) => post.community === selected)
+        .map((post) => (
+          <article className="community-post" key={post.id}>
+            <span className="eyebrow">{post.date}</span>
+            <p>{post.text}</p>
+          </article>
+        ))
+    )}
+  </div>
+</section>
       )}
     </div>
   );
@@ -755,43 +787,298 @@ export function AboutUs() {
 // AROUND THE GLOBE
 
 export function AroundTheGlobe() {
-  const places = [
-    { country: "United Arab Emirates", detail: "Al Dhafra, Liwa Festival and Emirati traditions", emoji: "🇦🇪" },
-    { country: "Japan", detail: "Art, traditions, food and everyday life", emoji: "🇯🇵" },
-    { country: "India", detail: "Stories, celebrations, places and creativity", emoji: "🇮🇳" },
-    { country: "Explore more", detail: "More country spaces can be added over time", emoji: "🌍" },
+  const starterCountries = [
+    {
+      country: "United Arab Emirates",
+      code: "UAE",
+      emoji: "🇦🇪",
+      detail: "Our home. Discover Al Dhafra, Liwa Festival, Emirati traditions and the stories that make this place special.",
+      founderSpace: true,
+      featured: true,
+    },
+    {
+      country: "India",
+      code: "IND",
+      emoji: "🇮🇳",
+      detail: "A founder-created space for stories, celebrations, places, traditions and everyday life.",
+      founderSpace: true,
+      featured: false,
+    },
+    {
+      country: "Bangladesh",
+      code: "BGD",
+      emoji: "🇧🇩",
+      detail: "A founder-created space for culture, memories, traditions and discoveries.",
+      founderSpace: true,
+      featured: false,
+    },
   ];
 
+  const [countries, setCountries] = useState(() =>
+    readLocal("beyondCountries", starterCountries)
+  );
+
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const [newCountry, setNewCountry] = useState("");
+
+  function addCountry() {
+    const name = newCountry.trim();
+
+    if (!name) return;
+
+    const alreadyExists = countries.some(
+      (place) => place.country.toLowerCase() === name.toLowerCase()
+    );
+
+    if (alreadyExists) return;
+
+    const updated = [
+      ...countries,
+      {
+        country: name,
+        code: "NEW",
+        emoji: "🌍",
+        detail: "A community-created country space. Its stories and discoveries will grow through member contributions.",
+        founderSpace: false,
+        featured: false,
+      },
+    ];
+
+    setCountries(updated);
+    saveLocal("beyondCountries", updated);
+    setNewCountry("");
+  }
+
+  const selectedPlace = countries.find(
+    (place) => place.country === selectedCountry
+  );
+
+  if (selectedPlace) {
+    return (
+      <div className="page country-page">
+        <button
+          className="back-link"
+          onClick={() => setSelectedCountry(null)}
+        >
+          ← Back to the world map
+        </button>
+
+        <section className={`country-hero ${selectedPlace.featured ? "uae-country" : ""}`}>
+          <span className="country-big-flag">{selectedPlace.emoji}</span>
+          <span className="eyebrow">
+            {selectedPlace.founderSpace
+              ? "A FOUNDERS' COUNTRY SPACE"
+              : "A COMMUNITY COUNTRY SPACE"}
+          </span>
+          <h1>{selectedPlace.country}</h1>
+          <p>{selectedPlace.detail}</p>
+        </section>
+
+        {selectedPlace.featured ? (
+          <section className="country-content-paper">
+            <span className="eyebrow">OUR HOME, OUR STORIES</span>
+            <h2>Welcome to the UAE ♡</h2>
+            <p>
+              This is where we will share what we know and love about
+              the United Arab Emirates: its traditions, places, people,
+              celebrations and memories.
+            </p>
+
+            <div className="country-topic-grid">
+              <article>
+                <span>🏜️</span>
+                <h3>Al Dhafra & Liwa</h3>
+                <p>Desert landscapes, Liwa Festival and the stories of the region.</p>
+              </article>
+
+              <article>
+                <span>🌿</span>
+                <h3>Traditions</h3>
+                <p>Emirati customs, heritage, hospitality and everyday culture.</p>
+              </article>
+
+              <article>
+                <span>📍</span>
+                <h3>Places to discover</h3>
+                <p>Places, experiences and special corners of the UAE.</p>
+              </article>
+
+              <article>
+                <span>📖</span>
+                <h3>Stories & memories</h3>
+                <p>Little details and experiences that make the UAE feel like home.</p>
+              </article>
+            </div>
+          </section>
+        ) : (
+          <section className="country-content-paper">
+            <span className="eyebrow">A SPACE FOR SHARED DISCOVERY</span>
+            <h2>Stories from {selectedPlace.country}</h2>
+            <p>
+              This space is ready to grow through the people who know
+              this country. Members can contribute stories, traditions,
+              recommendations, photographs and discoveries.
+            </p>
+            <div className="country-empty-note">
+              <span>✿</span>
+              <p>
+                This country space is just beginning.
+                Its community can help fill it with stories.
+              </p>
+            </div>
+          </section>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <div className="page">
+    <div className="page globe-page">
       <PageHeading
         eyebrow="LET CURIOSITY TAKE YOU PLACES"
         title="Around the Globe"
-        description="Explore the places, traditions and stories that make our world special."
+        description="Every place has a story. Explore the world through the people, traditions and memories that make it special."
       />
 
-      <section className="globe-banner">
-        <div className="globe-illustration">🌍</div>
-        <div>
-          <span className="eyebrow">A WORLD OF STORIES</span>
-          <h2>Let the memories take you places.</h2>
-          <p>
-            Discover cultures, explore traditions and learn about places
-            through the eyes of the people who know them.
-          </p>
+      <section className="world-map-section">
+        <div className="world-map-heading">
+          <div>
+            <span className="eyebrow">YOUR PASSPORT TO THE WORLD</span>
+            <h2>Where shall we go today?</h2>
+            <p>Choose a country on the map to step into its little world.</p>
+          </div>
+          <span className="map-doodle">✧ 🌍 ✧</span>
+        </div>
+
+        <div className="illustrated-world-map">
+          <svg
+            className="world-map-art"
+            viewBox="0 0 900 430"
+            role="img"
+            aria-label="Illustrated world map with clickable country markers"
+          >
+            <path
+              d="M85 105 L130 60 L205 48 L255 80 L290 120 L265 155 L225 160 L210 205 L175 230 L150 195 L115 180 L95 145 Z"
+              className="map-land map-americas"
+            />
+            <path
+              d="M235 235 L270 250 L290 300 L275 360 L250 390 L230 345 L220 290 Z"
+              className="map-land map-americas"
+            />
+            <path
+              d="M390 95 L430 65 L485 75 L510 110 L490 145 L455 155 L440 190 L415 175 L395 135 Z"
+              className="map-land map-europe"
+            />
+            <path
+              d="M430 175 L480 165 L530 195 L545 255 L515 330 L480 350 L450 300 L425 245 Z"
+              className="map-land map-africa"
+            />
+            <path
+              d="M505 85 L575 55 L680 65 L755 110 L790 160 L750 190 L695 175 L665 205 L620 185 L585 155 L545 150 Z"
+              className="map-land map-asia"
+            />
+            <path
+              d="M690 245 L735 235 L775 260 L760 295 L720 310 L690 280 Z"
+              className="map-land map-australia"
+            />
+            <path
+              d="M330 70 L350 55 L365 65 L355 90 Z"
+              className="map-land map-island"
+            />
+            <path
+              d="M805 330 L820 320 L830 335 L815 345 Z"
+              className="map-land map-island"
+            />
+          </svg>
+
+          <button
+            className="map-pin map-pin-uae"
+            onClick={() => setSelectedCountry("United Arab Emirates")}
+            aria-label="Explore United Arab Emirates"
+          >
+            <span>🇦🇪</span>
+            <strong>UAE</strong>
+            <small>Our home</small>
+          </button>
+
+          <button
+            className="map-pin map-pin-india"
+            onClick={() => setSelectedCountry("India")}
+            aria-label="Explore India"
+          >
+            <span>🇮🇳</span>
+            <strong>India</strong>
+          </button>
+
+          <button
+            className="map-pin map-pin-bangladesh"
+            onClick={() => setSelectedCountry("Bangladesh")}
+            aria-label="Explore Bangladesh"
+          >
+            <span>🇧🇩</span>
+            <strong>Bangladesh</strong>
+          </button>
+        </div>
+
+        <div className="map-legend">
+          <span><i className="legend-dot featured-dot" /> Founders' featured space</span>
+          <span><i className="legend-dot community-dot" /> Community spaces</span>
         </div>
       </section>
 
-      <div className="place-grid">
-        {places.map((place) => (
-          <article className="place-card" key={place.country}>
-            <span className="place-emoji">{place.emoji}</span>
-            <h3>{place.country}</h3>
-            <p>{place.detail}</p>
-            <span className="place-coming">COUNTRY SPACE</span>
-          </article>
-        ))}
-      </div>
+      <section className="country-list-section">
+        <div className="country-list-heading">
+          <div>
+            <span className="eyebrow">LITTLE WORLDS TO EXPLORE</span>
+            <h2>Country spaces</h2>
+          </div>
+          <span className="country-count">{countries.length} spaces</span>
+        </div>
+
+        <div className="place-grid">
+          {countries.map((place) => (
+            <button
+              className={`place-card country-card ${place.featured ? "featured-country-card" : ""}`}
+              key={place.country}
+              onClick={() => setSelectedCountry(place.country)}
+            >
+              <span className="place-emoji">{place.emoji}</span>
+
+              {place.featured && (
+                <span className="featured-country-label">OUR HOME ✧</span>
+              )}
+
+              <h3>{place.country}</h3>
+              <p>{place.detail}</p>
+              <span className="place-coming">
+                EXPLORE SPACE <ArrowRight size={14} />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="suggest-country-panel">
+        <span className="eyebrow">THE WORLD IS BIGGER THAN THIS</span>
+        <h2>Want to bring another country to Beyond?</h2>
+        <p>
+          Add a country space and let its people fill it with stories,
+          traditions, recommendations and discoveries.
+        </p>
+
+        <div className="suggest-country-form">
+          <input
+            value={newCountry}
+            onChange={(e) => setNewCountry(e.target.value)}
+            placeholder="Enter a country name..."
+            aria-label="Country name"
+          />
+
+          <button className="soft-button" onClick={addCountry}>
+            Add a country <Plus size={16} />
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
