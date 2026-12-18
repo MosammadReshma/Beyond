@@ -91,7 +91,7 @@ export default function Partnership() {
 
         <div className="partner-location">
           <MapPin size={16} />
-          Al Ain, United Arab Emirates
+          Abu Dhabi, United Arab Emirates
         </div>
 
         <p className="partner-intro">
@@ -109,7 +109,7 @@ export default function Partnership() {
           <p>
             Beyond is built on the belief that connection, creativity
             and belonging should have room to grow. We hope to create
-            a community where people can discover interests, share
+            a community where people who feel disconnected fromt he world can discover interests, share
             experiences and feel a sense of connection.
           </p>
           <p>
@@ -237,13 +237,19 @@ export default function Partnership() {
         <h2>Words from TheraSpace</h2>
 
         <p className="review-placeholder">
-          We look forward to sharing TheraSpace's thoughts on
-          Beyond here once their platform review is complete.
+   
+         I would like to congratulate both the founders of BEYOND on developing such a thoughtful and meaningful initiative. I was particularly impressed by the philosophy behind the platform. I love how it focuses on the person beyond their illness, allowing individuals to express themselves through their interests, creativity, thoughts, and experiences.
+The four main values of belonging, expression, exploration, and connection provide a wonderful foundation for the platform. 
+
+I believe it has meaningful potential. Having previously worked with pediatric oncology patients, I recognise the importance of supporting individuals not only during their treatment but also as they navigate life beyond illness.
+Sometimes, what people need is simply a space where they can feel included, express themselves freely, and be recognised for who they are rather than what they have been through.
+BEYOND has the potential to become such a space.
+
         </p>
 
         <div className="review-coming">
+          - Noura Al Ameri
           <Sparkles size={17} />
-          Partner feedback coming soon
         </div>
 
         <p className="review-attribution">

@@ -1,3 +1,5 @@
+import alDhafraImage from "../assets/al-dhafra.jpeg";
+import beyondLogo from "../assets/logo.png";
 import { useEffect, useState } from "react";
 import {
   Link,
@@ -52,6 +54,7 @@ function getSavedProfile(locationState) {
   }
 }
 
+
 export function InteriorLayout() {
   const location = useLocation();
   const profile = getSavedProfile(location.state);
@@ -72,18 +75,31 @@ export function InteriorLayout() {
     <div className="interior">
       <aside className={`interior-sidebar ${menuOpen ? "open" : ""}`}>
         <div className="sidebar-brand">
-          <span className="brand-flower">✿</span>
-          <span>beyond</span>
-          <button className="close-menu" onClick={() => setMenuOpen(false)}>
-            <X size={19} />
-          </button>
-        </div>
+  <Link to="/community" className="sidebar-brand-link">
+    <img
+      src={beyondLogo}
+      alt=""
+      className="sidebar-butterfly"
+    />
+    <span>eyond</span>
+  </Link>
 
-        <p className="sidebar-caption">YOUR LITTLE CORNER</p>
+  <button
+    className="close-menu"
+    onClick={() => setMenuOpen(false)}
+  >
+    <X size={19} />
+  </button>
+</div>
+
+        <p className="sidebar-caption">
+          YOUR LITTLE CORNER
+        </p>
 
         <nav className="sidebar-nav">
           {navigation.map((item) => {
             const Icon = item.icon;
+
             return (
               <NavLink
                 key={item.path}
@@ -102,9 +118,11 @@ export function InteriorLayout() {
         </nav>
 
         <div className="sidebar-note">
-          <span>✧ a little reminder ✧</span>
-          <p>You belong here, just as you are.</p>
-        </div>
+  <p>
+    You are more than any one chapter of your story.
+    There is still so much of the world waiting to be discovered.
+  </p>
+</div>
 
         <Link to="/" className="sidebar-logout">
           <LogOut size={17} />
@@ -130,10 +148,13 @@ export function InteriorLayout() {
             <Menu size={21} />
           </button>
 
-          <span className="topbar-message">a space to simply be ✿</span>
+          <span className="topbar-message">
+            a little room for all that you are ♡
+          </span>
 
           <div className="topbar-profile">
             <span>{username}</span>
+
             <div className="tiny-avatar">
               {profile.photo ? (
                 <img src={profile.photo} alt="Profile" />
@@ -149,7 +170,7 @@ export function InteriorLayout() {
         </div>
 
         <footer className="interior-footer">
-          made with care, for a little more belonging ♡
+          Your story is still unfolding. Keep discovering, creating and being you. ♡
         </footer>
       </main>
     </div>
@@ -857,35 +878,47 @@ export function FoundersDesk() {
   <h2>Hello, and welcome to Beyond.</h2>
 
   <p>
-    We are two young people who believe that everyone deserves a place
-    where they can express themselves, discover new interests and feel
-    part of something.
+    Dear you,
+  <p>
+    We are Reshma and Sivani, two teenagers who started BEYOND with a simple thought — what if circumstances didn't have to mean missing out? What if, sharing your thoughts doesn't always mean being defined by your diagnosis? What if, even on the days when going out, exploring or being part of the world feels a little harder, there was still somewhere you could go?
+  </p>
+    Somewhere you could share a little piece of your day, discover a country you've never visited, write something that's been sitting in your heart, find a new interest, or simply spend a few moments feeling part of something.
   </p>
 
   <p>
-    Beyond began with a simple thought: what if distance, circumstances
-    or the limits of everyday life did not have to limit the connections
-    we make, the things we create or the places we explore, even when
-    our body may not always cooperate?
+   That thought became BEYOND.
   </p>
 
   <p>
-    We wanted to build more than a website. We wanted to create a
-    welcoming little world where people can share their talents,
-    exchange ideas, discover cultures and find moments of belonging.
+   We know that everyone's story is different. Some chapters are lighter, some are more complicated, and some look nothing like we imagined they would. We don't want to define anyone by those chapters. We don't want this to be a place where you are known only by what you are going through.
   </p>
 
   <p>
-    This space is still growing, and so are we. Every member, every
-    shared idea and every little contribution helps make Beyond what
-    we hope it can become.
+  We want it to be a place where you can be curious, creative, silly, thoughtful, adventurous, quiet, expressive — or simply yourself.
   </p>
+
+  <p>
+    Here, you don't have to have an extraordinary story to share. A photograph of your afternoon, a song you can't stop listening to, a memory, a little doodle, or even a hello is enough. The smallest things can become the beginning of a connection.
+  </p>
+
+  <p>
+  And while we may not have all the answers, we hope we can keep creating little opportunities to make the world feel a little closer. Because we believe there is still so much to discover, so much to experience, and so many wonderful people we have yet to meet.
+  </p>
+
+  <p>
+    Thank you for finding your way here. Whether you stay for a moment or become part of our little corner of the world, we're glad this path brought you to BEYOND.
+  </p>
+
+  <p>
+    Here's to the places we'll discover, the stories we'll share, the friendships we'll make, all the things that make life bigger than any one chapter, and 
+  </p>
+
 
   <p className="founders-signoff">
-    With care, <br />
+    With warmth, <br />
     Reshma & Sivani ♡
     <br />
-     Founders of Beyond
+     The ones who go BEYOND
         </p>
       </section>
     </div>
@@ -1227,10 +1260,17 @@ export function AroundTheGlobe() {
             </section>
 
             <section className="uae-featured-region">
-              <div className="uae-region-art">
-                <span>🏜️</span>
-                <small>THE WESTERN REGION OF ABU DHABI</small>
-              </div>
+            <div className="uae-region-art">
+  <img
+    src={alDhafraImage}
+    alt="The historic oasis and desert landscape of Liwa, Al Dhafra"
+  />
+  <small className="uae-photo-credit">
+    Photo: <a href="SOURCE_URL" target="_blank" rel="noreferrer">
+      Image source
+    </a>
+  </small>
+</div>
               <div className="uae-region-copy">
                 <span className="globe-section-label">
                   OUR FEATURED REGION
@@ -1592,15 +1632,60 @@ export function AroundTheGlobe() {
     );
   }
 
-  return (
-    <div className="page globe-page">
-      <PageHeading
-        eyebrow="LET CURIOSITY TAKE YOU PLACES"
-        title="Around the Globe"
-        description="Every place has a story. Explore the world through the people, traditions and memories that make it special."
-      />
+  
+return (
+  <div className="page globe-page">
 
-      <section className="world-map-section">
+    <PageHeading
+      eyebrow="LET CURIOSITY TAKE YOU PLACES"
+      title="Around the Globe"
+      description="Every place has a story. Explore the world through the people, traditions and memories that make it special."
+    />
+
+    {/* INTRODUCTION BOX */}
+    <section className="around-globe-intro">
+
+      <div className="around-globe-quote">
+        “If you can't go out into the world, let the world come to you.”
+      </div>
+
+      <h2>A world beyond distance</h2>
+
+      <p>
+        Around the Globe is a little window into the world, created
+        for those whose journeys may not always take them far from
+        home. Through cultures, traditions, celebrations, places
+        and stories shared by people across the globe, it brings
+        the world closer, one discovery at a time.
+      </p>
+
+      <p>
+        We wanted to find a way to share a little piece of our home,
+        the UAE, with you, especially knowing that some of you may
+        not always have the opportunity to visit in person. This
+        became our way of bringing our home to you, while creating
+        a space for you to introduce your homes to us too. Through
+        your stories, traditions and everyday experiences, we can
+        discover the world through one another.
+      </p>
+
+      <p>
+        Whether it's exploring a festival in another country,
+        learning about a tradition, discovering a beautiful place
+        or experiencing someone's everyday life, there's always
+        something new to discover.
+      </p>
+
+      <p className="around-globe-closing">
+        Because exploration isn't only about how far you travel.
+        It's about how much of the world you get to experience.
+      </p>
+
+    </section>
+
+    {/* SEPARATE MAP SECTION */}
+    <section className="world-map-section">
+
         <div className="world-map-heading">
           <div>
             <span className="eyebrow">YOUR PASSPORT TO THE WORLD</span>
