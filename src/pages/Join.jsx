@@ -1,622 +1,343 @@
 
-import { useEffect, useState } from "react";
-import { useOutletContext } from "react-router-dom";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
-  ImagePlus,
-  X,
-  Trash2,
-  Images,
+  ArrowLeft,
+  ArrowRight,
   Camera,
-  Palette,
-  Flower2,
+  Heart,
   Sparkles,
-  Upload,
-  ArrowUpRight,
-} from "lucide-react";
-import { supabase } from "../lib/supabase";
-import "./Gallery.css";
+  Check,
+} from 'lucide-react';
+import '../App.css';
 
-const BUCKET = "beyond-gallery";
-
-const galleryCategories = [
-  { name: "All", icon: Sparkles },
-  { name: "Photography", icon: Camera },
-  { name: "Art", icon: Palette },
-  { name: "Nature", icon: Flower2 },
-  { name: "Memories", icon: Images },
-  { name: "Other", icon: ImagePlus },
+const interestOptions = [
+  { emoji: '🎨', name: 'Art & Drawing' },
+  { emoji: '📚', name: 'Reading' },
+  { emoji: '🎵', name: 'Music' },
+  { emoji: '📸', name: 'Photography' },
+  { emoji: '✍️', name: 'Writing' },
+  { emoji: '🌍', name: 'Travel & Culture' },
+  { emoji: '🌱', name: 'Nature' },
+  { emoji: '🎬', name: 'Movies & Shows' },
+  { emoji: '🧶', name: 'Crafts & DIY' },
+  { emoji: '🍳', name: 'Cooking & Baking' },
+  { emoji: '🎮', name: 'Games' },
+  { emoji: '💻', name: 'Technology' },
+  { emoji: '🐾', name: 'Animals' },
+  { emoji: '🌌', name: 'Space & Science' },
+  { emoji: '💃', name: 'Dance' },
+  { emoji: '🌸', name: 'Fashion & Style' },
 ];
 
-export default function GalleryPage() {
-  const { username } = useOutletContext();
+const purposeOptions = [
+  { emoji: '🤍', name: 'To feel part of a community' },
+  { emoji: '💬', name: 'To meet people and make connections' },
+  { emoji: '🎨', name: 'To share my creativity and talents' },
+  { emoji: '🌱', name: 'To discover new interests' },
+  { emoji: '📖', name: 'To share stories and experiences' },
+  { emoji: '🌍', name: 'To explore places and cultures' },
+  { emoji: '✨', name: 'To find inspiration and motivation' },
+  { emoji: '🫶', name: 'To give and receive encouragement' },
+  { emoji: '☁️', name: 'To have a space where I can be myself' },
+  { emoji: '🌷', name: 'Just to explore and see what I find' },
+];
 
-  const [photos, setPhotos] = useState([]);
-  const [selected, setSelected] = useState(null);
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+function Join() {
+  const navigate = useNavigate();
 
-  const [showUpload, setShowUpload] = useState(false);
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("Photography");
-  const [description, setDescription] = useState("");
-  const [saving, setSaving] = useState(false);
+  const [step, setStep] = useState(1);
+  const [pseudonym, setPseudonym] = useState('');
+  const [bio, setBio] = useState('');
+  const [photo, setPhoto] = useState('');
+  const [interests, setInterests] = useState([]);
+  const [otherInterest, setOtherInterest] = useState('');
+  const [purposes, setPurposes] = useState([]);
+  const [otherPurpose, setOtherPurpose] = useState('');
+  const [error, setError] = useState('');
 
-  const [currentUserId, setCurrentUserId] = useState(null);
+  const toggleChoice = (value, list, setter) => {
+    setter(
+      list.includes(value)
+        ? list.filter((item) => item !== value)
+        : [...list, value]
+    );
+  };
 
-  // Get the currently authenticated Supabase user
-  useEffect(() => {
-    async function getCurrentUser() {
-      const { data, error } = await supabase.auth.getUser();
+  const handlePhoto = (event) => {
+    const file = event.target.files?.[0];
 
-      if (error || !data.user) {
-        setError("Please join Beyond again to access the Gallery.");
-        setLoading(false);
-        return;
-      }
+    if (!file) return;
 
-      setCurrentUserId(data.user.id);
+    if (!file.type.startsWith('image/')) {
+      setError('Please choose an image file.');
+      return;
     }
 
-    getCurrentUser();
-  }, []);
-
-  // Load all community Gallery posts
-  useEffect(() => {
-    if (!currentUserId) return;
-
-    let active = true;
-
-    async function loadPhotos() {
-      try {
-        setLoading(true);
-        setError("");
-
-        const { data, error } = await supabase
-          .from("gallery_posts")
-          .select("*")
-          .order("created_at", { ascending: false });
-
-        if (error) throw error;
-
-        const prepared = await Promise.all(
-          (data || []).map(async (photo) => {
-            if (!photo.image_auth) {
-              return {
-                ...photo,
-                url: "",
-                contributor: photo.author || "Beyond member",
-              };
-            }
-
-            const { data: imageData, error: imageError } =
-              await supabase.storage
-                .from(BUCKET)
-                .createSignedUrl(photo.image_auth, 3600);
-
-            if (imageError) {
-              console.error("Image loading error:", imageError);
-            }
-
-            return {
-              ...photo,
-              url: imageData?.signedUrl || "",
-              contributor: photo.author || "Beyond member",
-              createdAt: new Date(photo.created_at).getTime(),
-            };
-          })
-        );
-
-        if (active) {
-          setPhotos(prepared.filter((photo) => photo.url));
-        }
-      } catch (err) {
-        console.error("Gallery loading error:", err);
-
-        if (active) {
-          setError("The Gallery could not be loaded. Please try again.");
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Please choose an image smaller than 5 MB.');
+      return;
     }
 
-    loadPhotos();
+    setError('');
+    setPhoto(URL.createObjectURL(file));
+  };
 
-    return () => {
-      active = false;
+  const nextStep = () => {
+    if (step === 1 && !pseudonym.trim()) {
+      setError('Please choose a pseudonym before continuing.');
+      return;
+    }
+
+    setError('');
+    setStep((current) => Math.min(current + 1, 3));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const previousStep = () => {
+    setError('');
+    setStep((current) => Math.max(current - 1, 1));
+  };
+
+  const finishJoining = () => {
+    const profile = {
+      pseudonym: pseudonym.trim(),
+      bio: bio.trim(),
+      photo,
+      interests: [
+        ...interests,
+        ...(otherInterest.trim() ? [otherInterest.trim()] : []),
+      ],
+      purposes: [
+        ...purposes,
+        ...(otherPurpose.trim() ? [otherPurpose.trim()] : []),
+      ],
     };
-  }, [currentUserId]);
 
-  const filteredPhotos =
-    activeCategory === "All"
-      ? photos
-      : photos.filter(
-          (photo) => (photo.category || "Other") === activeCategory
-        );
-
-  const featuredPhoto = filteredPhotos[0];
-  const remainingPhotos = filteredPhotos.slice(1);
-
-  function openUpload() {
-    setError("");
-    setShowUpload(true);
-  }
-
-  function closeUpload() {
-    if (saving) return;
-
-    setShowUpload(false);
-    setSelectedFile(null);
-    setTitle("");
-    setDescription("");
-    setCategory("Photography");
-  }
-
-  async function handleUpload(event) {
-    event.preventDefault();
-
-    if (!selectedFile) {
-      setError("Please choose an image to add to the Gallery.");
-      return;
-    }
-
-    if (!selectedFile.type.startsWith("image/")) {
-      setError("Please choose a valid image file.");
-      return;
-    }
-
-    if (!currentUserId) {
-      setError("Please sign in again before uploading.");
-      return;
-    }
-
-    let imagePath = null;
-
-    try {
-      setSaving(true);
-      setError("");
-
-      const fileExtension =
-        selectedFile.name.split(".").pop()?.toLowerCase() || "jpg";
-
-      imagePath = `${currentUserId}/${crypto.randomUUID()}.${fileExtension}`;
-
-      // Upload image to Supabase Storage
-      const { error: uploadError } = await supabase.storage
-        .from(BUCKET)
-        .upload(imagePath, selectedFile, {
-          contentType: selectedFile.type,
-          upsert: false,
-        });
-
-      if (uploadError) throw uploadError;
-
-      // Save the image details in the Gallery database
-      const { error: insertError } = await supabase
-        .from("gallery_posts")
-        .insert({
-          user_id: currentUserId,
-          author: username || "Beyond member",
-          caption: description.trim(),
-          image_auth: imagePath,
-          title: title.trim() || "A little creation",
-          category,
-          description: description.trim(),
-        });
-
-      if (insertError) {
-        // Remove uploaded image if database insertion fails
-        await supabase.storage.from(BUCKET).remove([imagePath]);
-        throw insertError;
-      }
-
-      setActiveCategory("All");
-      setShowUpload(false);
-      setSelectedFile(null);
-      setTitle("");
-      setDescription("");
-      setCategory("Photography");
-
-      await refreshGallery();
-    } catch (err) {
-      console.error("Gallery upload error:", err);
-      setError(
-        err.message || "The image could not be uploaded. Please try again."
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function refreshGallery() {
-    setLoading(true);
-
-    const { data, error } = await supabase
-      .from("gallery_posts")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      console.error(error);
-      setError("The Gallery could not be refreshed.");
-      setLoading(false);
-      return;
-    }
-
-    const prepared = await Promise.all(
-      (data || []).map(async (photo) => {
-        const { data: imageData, error: imageError } =
-          await supabase.storage
-            .from(BUCKET)
-            .createSignedUrl(photo.image_auth, 3600);
-
-        if (imageError) console.error(imageError);
-
-        return {
-          ...photo,
-          url: imageData?.signedUrl || "",
-          contributor: photo.author || "Beyond member",
-        };
-      })
-    );
-
-    setPhotos(prepared.filter((photo) => photo.url));
-    setLoading(false);
-  }
-
-  async function handleDelete(photo) {
-    if (photo.user_id !== currentUserId) {
-      setError("You can only remove your own creations.");
-      return;
-    }
-
-    const confirmed = window.confirm(
-      "Remove this picture from the Beyond Gallery?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-      setError("");
-
-      // Delete the database record belonging to the current user
-      const { data, error: deleteError } = await supabase
-        .from("gallery_posts")
-        .delete()
-        .eq("id", photo.id)
-        .eq("user_id", currentUserId)
-        .select("id")
-        .maybeSingle();
-
-      if (deleteError) throw deleteError;
-
-      if (!data) {
-        throw new Error("You cannot delete this Gallery post.");
-      }
-
-      // Remove the associated image from Storage
-      const { error: storageError } = await supabase.storage
-        .from(BUCKET)
-        .remove([photo.image_auth]);
-
-      if (storageError) {
-        console.error("Storage cleanup error:", storageError);
-        setError("Post removed, but its image could not be fully cleaned up.");
-      }
-
-      setSelected(null);
-      await refreshGallery();
-    } catch (err) {
-      console.error("Gallery deletion error:", err);
-      setError(err.message || "The picture could not be removed.");
-    }
-  }
+    navigate('/community', { state: { profile } });
+  };
 
   return (
-    <div className="page gallery-page">
-      <header className="gallery-heading">
-        <span className="eyebrow">A LITTLE SPACE FOR BIG IMAGINATIONS</span>
-        <h1>The Beyond Gallery <span>✳</span></h1>
-        <p>
-          A collection of things we've made, places we've seen,
-          moments we've loved and stories we've captured.
-        </p>
-        <span className="gallery-heading-note">
-          Collected with a little love ♡
-        </span>
-      </header>
-
-      <section className="gallery-welcome">
-        <div className="gallery-welcome-copy">
-          <span className="eyebrow">THE COMMUNITY EXHIBITION</span>
-          <h2>Every creation deserves a little corner.</h2>
-          <p>
-            A photograph, a painting, a tiny detail you noticed,
-            or a moment you want to keep. There's room for it here.
-          </p>
-        </div>
-
-        <button className="gallery-upload-button" onClick={openUpload}>
-          <ImagePlus size={18} />
-          Add your creation
+    <main className="join-page">
+      <header className="join-header">
+        <button className="join-brand" onClick={() => navigate('/')}>
+          <span>✿</span> beyond
         </button>
 
-        <span className="gallery-welcome-flower flower-one">✿</span>
-        <span className="gallery-welcome-flower flower-two">✳</span>
-      </section>
+        <p className="join-header-note">
+          A little space to belong <span>♡</span>
+        </p>
+      </header>
 
-      <div className="gallery-section-heading">
-        <div>
-          <span className="eyebrow">WANDER THROUGH</span>
-          <h2>The collection</h2>
-        </div>
-        <span className="gallery-count">
-          {photos.length} {photos.length === 1 ? "piece" : "pieces"}
-        </span>
-      </div>
-
-      <nav className="gallery-categories" aria-label="Gallery categories">
-        {galleryCategories.map((item) => {
-          const Icon = item.icon;
-
-          return (
-            <button
-              key={item.name}
-              className={`gallery-category ${
-                activeCategory === item.name ? "active" : ""
-              }`}
-              onClick={() => setActiveCategory(item.name)}
-            >
-              <Icon size={16} />
-              {item.name}
-            </button>
-          );
-        })}
-      </nav>
-
-      {error && <p className="gallery-error">{error}</p>}
-
-      {loading ? (
-        <div className="gallery-empty">
-          <Images size={38} />
-          <h2>Preparing the exhibition...</h2>
-          <p>Just a little moment.</p>
-        </div>
-      ) : filteredPhotos.length === 0 ? (
-        <div className="gallery-empty">
-          <Images size={42} />
-          <h2>
-            {photos.length === 0
-              ? "The walls are waiting."
-              : "Nothing on this wall just yet."}
-          </h2>
+      <div className="join-main">
+        <div className="join-intro">
+          <span className="eyebrow">YOUR BEYOND JOURNEY BEGINS</span>
+          <h1>Let's get to know <span>you.</span></h1>
           <p>
-            {photos.length === 0
-              ? "Be the first to add something to this little collection."
-              : "Try another category, or add a creation of your own."}
+            No pressure, no perfect answers. Just a few little things
+            to help us make your space feel like yours.
           </p>
-          <button className="gallery-empty-button" onClick={openUpload}>
-            <ImagePlus size={17} />
-            Add something here
-          </button>
         </div>
-      ) : (
-        <>
-          {featuredPhoto && (
-            <section className="gallery-featured">
-              <button
-                className="gallery-featured-image"
-                onClick={() => setSelected(featuredPhoto)}
-                aria-label={`View ${featuredPhoto.title}`}
-              >
-                <img src={featuredPhoto.url} alt={featuredPhoto.title} />
-                <span className="gallery-featured-tag">
-                  FRESH FROM THE WALL
-                </span>
-                <span className="gallery-featured-open">
-                  Take a closer look <ArrowUpRight size={16} />
-                </span>
-              </button>
 
-              <div className="gallery-featured-caption">
-                <div>
-                  <span className="eyebrow">
-                    A FEATURED LITTLE MOMENT
-                  </span>
-                  <h3>{featuredPhoto.title}</h3>
-                  <p>
-                    {featuredPhoto.description ||
-                      "A little piece of someone's world."}
-                  </p>
-                  <span className="gallery-contributor">
-                    Shared by {featuredPhoto.contributor}
-                  </span>
-                </div>
-                <span className="gallery-featured-flower">✿</span>
+        <div className="join-progress">
+          {[1, 2, 3].map((number) => (
+            <div className="progress-step" key={number}>
+              <div className={`progress-circle ${step >= number ? 'active' : ''}`}>
+                {step > number ? <Check size={17} /> : number}
               </div>
-            </section>
+              <span className={step === number ? 'current-label' : ''}>
+                {number === 1 ? 'About you' : number === 2 ? 'Your interests' : 'Your reason'}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <section className="join-card">
+          {step === 1 && (
+            <div className="step-content">
+              <div className="step-heading">
+                <span className="step-doodle">♡</span>
+                <span className="eyebrow">STEP ONE · THE INTRODUCTION</span>
+                <h2>A little about you</h2>
+                <p>What would you like us to call you?</p>
+              </div>
+
+              <div className="photo-upload-area">
+                <label className="photo-upload" htmlFor="profile-photo">
+                  {photo ? (
+                    <img src={photo} alt="Your chosen profile" />
+                  ) : (
+                    <>
+                      <Camera size={27} />
+                      <span>+</span>
+                    </>
+                  )}
+                </label>
+
+                <input
+                  id="profile-photo"
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhoto}
+                  hidden
+                />
+
+                <div>
+                  <label htmlFor="profile-photo" className="upload-link">
+                    Add a profile picture
+                  </label>
+                  <p>Choose a picture that feels like you.</p>
+                  <p className="small-note">Optional · Maximum 5 MB</p>
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="pseudonym">Your pseudonym <span>*</span></label>
+                <input
+                  id="pseudonym"
+                  type="text"
+                  placeholder="What should we call you?"
+                  value={pseudonym}
+                  maxLength={30}
+                  onChange={(e) => setPseudonym(e.target.value)}
+                />
+                <p className="field-hint">
+                  You can use a nickname instead of your real name.
+                </p>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="bio">A little bio about yourself</label>
+                <textarea
+                  id="bio"
+                  placeholder="A few words about who you are, what you love, or anything you'd like to share..."
+                  value={bio}
+                  maxLength={180}
+                  rows={4}
+                  onChange={(e) => setBio(e.target.value)}
+                />
+                <p className="field-hint">{bio.length}/180 characters</p>
+              </div>
+            </div>
           )}
 
-          {remainingPhotos.length > 0 && (
-            <section className="museum-grid">
-              {remainingPhotos.map((photo, index) => (
-                <article
-                  className={`museum-tile tile-${index % 5}`}
-                  key={photo.id}
-                >
+          {step === 2 && (
+            <div className="step-content">
+              <div className="step-heading">
+                <span className="step-doodle">✿</span>
+                <span className="eyebrow">STEP TWO · THE LITTLE THINGS</span>
+                <h2>What do you love?</h2>
+                <p>
+                  Pick anything that catches your eye. Choose as many as
+                  you like — there are no limits!
+                </p>
+              </div>
+
+              <div className="choice-grid">
+                {interestOptions.map((item) => (
                   <button
-                    className="museum-image-button"
-                    onClick={() => setSelected(photo)}
-                    aria-label={`View ${photo.title}`}
+                    type="button"
+                    key={item.name}
+                    className={`choice-chip ${interests.includes(item.name) ? 'selected' : ''}`}
+                    onClick={() => toggleChoice(item.name, interests, setInterests)}
                   >
-                    <img src={photo.url} alt={photo.title} />
-                    <span className="museum-view-label">
-                      View creation ↗
+                    <span>{item.emoji}</span>
+                    {item.name}
+                    {interests.includes(item.name) && <Check size={15} />}
+                  </button>
+                ))}
+              </div>
+
+              <div className="other-field">
+                <label htmlFor="other-interest">Have another interest?</label>
+                <input
+                  id="other-interest"
+                  type="text"
+                  placeholder="Tell us about it..."
+                  value={otherInterest}
+                  onChange={(e) => setOtherInterest(e.target.value)}
+                  maxLength={70}
+                />
+              </div>
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="step-content">
+              <div className="step-heading">
+                <span className="step-doodle">✧</span>
+                <span className="eyebrow">STEP THREE · YOUR JOURNEY</span>
+                <h2>What brings you here?</h2>
+                <p>
+                  Everyone has their own reason for finding Beyond.
+                  What are you hoping to discover here?
+                </p>
+              </div>
+
+              <div className="purpose-list">
+                {purposeOptions.map((item) => (
+                  <button
+                    type="button"
+                    key={item.name}
+                    className={`purpose-choice ${purposes.includes(item.name) ? 'selected' : ''}`}
+                    onClick={() => toggleChoice(item.name, purposes, setPurposes)}
+                  >
+                    <span className="purpose-emoji">{item.emoji}</span>
+                    <span>{item.name}</span>
+                    <span className="choice-check">
+                      {purposes.includes(item.name) && <Check size={15} />}
                     </span>
                   </button>
-
-                  <div className="museum-caption">
-                    <span className="museum-category">
-                      {photo.category || "Other"}
-                    </span>
-                    <h3>{photo.title}</h3>
-                    {photo.description && <p>{photo.description}</p>}
-                    <span className="museum-contributor">
-                      by {photo.contributor}
-                    </span>
-                  </div>
-                </article>
-              ))}
-            </section>
-          )}
-        </>
-      )}
-
-      <div className="gallery-bottom-note">
-        <span>✿</span>
-        <p>
-          There's no right way to create. We're happy you're sharing
-          a little piece of your world.
-        </p>
-        <span>✿</span>
-      </div>
-
-      <p className="gallery-footnote">
-        Please only share pictures and creations you have permission to share.
-        Your creations are shared with the Beyond community. ♡
-      </p>
-
-      {showUpload && (
-        <div className="gallery-modal-backdrop" onClick={closeUpload}>
-          <form
-            className="gallery-upload-modal"
-            onSubmit={handleUpload}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="gallery-modal-close"
-              onClick={closeUpload}
-              aria-label="Close upload form"
-            >
-              <X size={21} />
-            </button>
-
-            <span className="eyebrow">ADD TO THE COLLECTION</span>
-            <h2>Share a little creation.</h2>
-            <p className="gallery-modal-description">
-              Give your picture a title and tell us a little about it.
-            </p>
-
-            <label className="gallery-file-picker">
-              <Upload size={22} />
-              <strong>
-                {selectedFile ? selectedFile.name : "Choose an image"}
-              </strong>
-              <span>JPG, PNG, WEBP and other image formats</span>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(event) =>
-                  setSelectedFile(event.target.files?.[0] || null)
-                }
-              />
-            </label>
-
-            <label className="gallery-form-label">
-              Title
-              <input
-                type="text"
-                value={title}
-                onChange={(event) => setTitle(event.target.value)}
-                placeholder="Give your creation a name..."
-                maxLength={80}
-              />
-            </label>
-
-            <label className="gallery-form-label">
-              Category
-              <select
-                value={category}
-                onChange={(event) => setCategory(event.target.value)}
-              >
-                {galleryCategories
-                  .filter((item) => item.name !== "All")
-                  .map((item) => (
-                    <option key={item.name} value={item.name}>
-                      {item.name}
-                    </option>
-                  ))}
-              </select>
-            </label>
-
-            <label className="gallery-form-label">
-              A little description <span>(optional)</span>
-              <textarea
-                value={description}
-                onChange={(event) => setDescription(event.target.value)}
-                placeholder="What's the story behind it?"
-                rows={3}
-                maxLength={300}
-              />
-            </label>
-
-            <button
-              className="gallery-submit-button"
-              type="submit"
-              disabled={saving}
-            >
-              {saving ? "Adding to the Gallery..." : "Add to the Gallery ♡"}
-            </button>
-          </form>
-        </div>
-      )}
-
-      {selected && (
-        <div
-          className="gallery-lightbox"
-          onClick={() => setSelected(null)}
-          role="presentation"
-        >
-          <div
-            className="gallery-lightbox-content"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              className="gallery-close"
-              onClick={() => setSelected(null)}
-              aria-label="Close preview"
-            >
-              <X size={22} />
-            </button>
-
-            <img src={selected.url} alt={selected.title} />
-
-            <div className="lightbox-caption">
-              <div>
-                <span className="eyebrow">
-                  {selected.category || "A LITTLE CREATION"}
-                </span>
-                <h2>{selected.title}</h2>
-                {selected.description && <p>{selected.description}</p>}
-                <p>Shared by {selected.contributor}</p>
+                ))}
               </div>
 
-              {selected.user_id === currentUserId && (
-                <button
-                  className="gallery-delete"
-                  onClick={() => handleDelete(selected)}
-                  aria-label="Delete picture"
-                >
-                  <Trash2 size={17} />
-                </button>
-              )}
+              <div className="other-field">
+                <label htmlFor="other-purpose">Something else on your mind?</label>
+                <input
+                  id="other-purpose"
+                  type="text"
+                  placeholder="You can tell us in your own words..."
+                  value={otherPurpose}
+                  onChange={(e) => setOtherPurpose(e.target.value)}
+                  maxLength={100}
+                />
+              </div>
             </div>
+          )}
+
+          {error && <p className="join-error">{error}</p>}
+
+          <div className="join-card-footer">
+            {step > 1 ? (
+              <button className="back-button" onClick={previousStep}>
+                <ArrowLeft size={17} /> Back
+              </button>
+            ) : (
+              <span className="optional-note">Take your time ♡</span>
+            )}
+
+            {step < 3 ? (
+              <button className="next-button" onClick={nextStep}>
+                Next <ArrowRight size={17} />
+              </button>
+            ) : (
+              <button className="next-button" onClick={finishJoining}>
+                Enter Beyond <Heart size={17} />
+              </button>
+            )}
           </div>
-        </div>
-      )}
-    </div>
+        </section>
+
+        <p className="join-bottom-note">
+          <Sparkles size={15} /> Your space, your pace, your Beyond.
+        </p>
+      </div>
+
+      <footer className="join-footer">
+        Made with care, for everyone who finds their way here. ♡
+      </footer>
+    </main>
   );
 }
+
+export default Join;
