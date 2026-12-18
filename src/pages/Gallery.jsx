@@ -4,7 +4,6 @@ import { useOutletContext } from "react-router-dom";
 import {
   ImagePlus,
   X,
-  Trash2,
   Images,
   Camera,
   Palette,
@@ -13,10 +12,10 @@ import {
   Upload,
   ArrowUpRight,
 } from "lucide-react";
+import { supabase } from "../lib/supabase";
 import "./Gallery.css";
 
-const DB_NAME = "BeyondGallery";
-const STORE_NAME = "photos";
+const BUCKET_NAME = "beyond-gallery";
 
 const galleryCategories = [
   { name: "All", icon: Sparkles },
@@ -27,73 +26,6 @@ const galleryCategories = [
   { name: "Other", icon: ImagePlus },
 ];
 
-function openGalleryDB() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
-
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: "id" });
-      }
-    };
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function getPhotos() {
-  const db = await openGalleryDB();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, "readonly");
-    const request = transaction.objectStore(STORE_NAME).getAll();
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-    transaction.oncomplete = () => db.close();
-  });
-}
-
-async function savePhoto(photo) {
-  const db = await openGalleryDB();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, "readwrite");
-    transaction.objectStore(STORE_NAME).put(photo);
-
-    transaction.oncomplete = () => {
-      db.close();
-      resolve();
-    };
-
-    transaction.onerror = () => {
-      db.close();
-      reject(transaction.error);
-    };
-  });
-}
-
-async function removePhoto(id) {
-  const db = await openGalleryDB();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, "readwrite");
-    transaction.objectStore(STORE_NAME).delete(id);
-
-    transaction.oncomplete = () => {
-      db.close();
-      resolve();
-    };
-
-    transaction.onerror = () => {
-      db.close();
-      reject(transaction.error);
-    };
-  });
-}
-
 export default function GalleryPage() {
   const { username } = useOutletContext();
 
@@ -102,7 +34,6 @@ export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [refresh, setRefresh] = useState(0);
 
   const [showUpload, setShowUpload] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -113,26 +44,35 @@ export default function GalleryPage() {
 
   useEffect(() => {
     let active = true;
-    let createdUrls = [];
 
     async function loadPhotos() {
       try {
-        const saved = await getPhotos();
+        setLoading(true);
+        setError("");
 
-        if (!active) return;
+        const { data, error: fetchError } = await supabase
+          .from("gallery_posts")
+          .select("*")
+          .order("created_at", { ascending: false });
 
-        const prepared = saved
-          .sort((a, b) => b.createdAt - a.createdAt)
-          .map((photo) => {
-            const url = URL.createObjectURL(photo.blob);
-            createdUrls.push(url);
-            return { ...photo, url };
-          });
+        if (fetchError) throw fetchError;
 
-        setPhotos(prepared);
-      } catch {
         if (active) {
-          setError("The Gallery could not be loaded. Please try again.");
+          setPhotos(
+            (data || []).map((photo) => ({
+              ...photo,
+              url: photo.photo_url,
+              contributor: photo.pseudonym || "Beyond member",
+            }))
+          );
+        }
+      } catch (err) {
+        console.error("Gallery loading error:", err);
+
+        if (active) {
+          setError(
+            "The Gallery could not be loaded. Please try again."
+          );
         }
       } finally {
         if (active) setLoading(false);
@@ -143,9 +83,8 @@ export default function GalleryPage() {
 
     return () => {
       active = false;
-      createdUrls.forEach((url) => URL.revokeObjectURL(url));
     };
-  }, [refresh]);
+  }, []);
 
   const filteredPhotos =
     activeCategory === "All"
@@ -164,6 +103,7 @@ export default function GalleryPage() {
 
   function closeUpload() {
     if (saving) return;
+
     setShowUpload(false);
     setSelectedFile(null);
     setTitle("");
@@ -184,49 +124,79 @@ export default function GalleryPage() {
       return;
     }
 
+    let uploadedPath = null;
+
     try {
       setSaving(true);
       setError("");
 
-      await savePhoto({
-        id: crypto.randomUUID(),
-        title: title.trim() || "A little creation",
-        description: description.trim(),
-        category,
-        contributor: username || "Beyond member",
-        createdAt: Date.now(),
-        blob: selectedFile,
-      });
+      const fileExtension =
+        selectedFile.name.split(".").pop()?.toLowerCase() || "jpg";
 
+      const filePath = `${crypto.randomUUID()}.${fileExtension}`;
+
+      const { data: uploadData, error: uploadError } =
+        await supabase.storage
+          .from(BUCKET_NAME)
+          .upload(filePath, selectedFile, {
+            cacheControl: "3600",
+            upsert: false,
+          });
+
+      if (uploadError) throw uploadError;
+
+      uploadedPath = uploadData.path;
+
+      const { data: publicUrlData } = supabase.storage
+        .from(BUCKET_NAME)
+        .getPublicUrl(uploadedPath);
+
+      const imageUrl = publicUrlData.publicUrl;
+const { data: newPost, error: insertError } = await supabase
+  .from("gallery_posts")
+  .insert({
+    id: crypto.randomUUID(),
+    author: username || "Beyond member",
+    pseudonym: username || "Beyond member",
+    image_path: uploadedPath,
+    photo_url: imageUrl,
+    title: title.trim() || "A little creation",
+    description: description.trim(),
+    category,
+  })
+  .select()
+  .single();
+      if (insertError) throw insertError;
+
+      const preparedPhoto = {
+        ...newPost,
+        url: imageUrl,
+        contributor: newPost.pseudonym || "Beyond member",
+      };
+
+      setPhotos((previous) => [preparedPhoto, ...previous]);
       setActiveCategory("All");
+
       setShowUpload(false);
       setSelectedFile(null);
       setTitle("");
       setDescription("");
       setCategory("Photography");
-      setLoading(true);
-      setRefresh((value) => value + 1);
-    } catch {
-      setError("The image could not be saved. Try a smaller image.");
+    } catch (err) {
+      console.error("Gallery upload error:", err);
+
+      if (uploadedPath) {
+        await supabase.storage
+          .from(BUCKET_NAME)
+          .remove([uploadedPath]);
+      }
+
+      setError(
+        err.message ||
+          "The image could not be uploaded. Please try again."
+      );
     } finally {
       setSaving(false);
-    }
-  }
-
-  async function handleDelete(id) {
-    const confirmed = window.confirm(
-      "Remove this picture from this browser's Gallery?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-      await removePhoto(id);
-      setSelected(null);
-      setLoading(true);
-      setRefresh((value) => value + 1);
-    } catch {
-      setError("The picture could not be removed.");
     }
   }
 
@@ -239,7 +209,9 @@ export default function GalleryPage() {
           A collection of things we've made, places we've seen,
           moments we've loved and stories we've captured.
         </p>
-        <span className="gallery-heading-note">Collected with a little love ♡</span>
+        <span className="gallery-heading-note">
+          Collected with a little love ♡
+        </span>
       </header>
 
       <section className="gallery-welcome">
@@ -266,6 +238,7 @@ export default function GalleryPage() {
           <span className="eyebrow">WANDER THROUGH</span>
           <h2>The collection</h2>
         </div>
+
         <span className="gallery-count">
           {photos.length} {photos.length === 1 ? "piece" : "pieces"}
         </span>
@@ -326,7 +299,9 @@ export default function GalleryPage() {
                 aria-label={`View ${featuredPhoto.title}`}
               >
                 <img src={featuredPhoto.url} alt={featuredPhoto.title} />
-                <span className="gallery-featured-tag">FRESH FROM THE WALL</span>
+                <span className="gallery-featured-tag">
+                  FRESH FROM THE WALL
+                </span>
                 <span className="gallery-featured-open">
                   Take a closer look <ArrowUpRight size={16} />
                 </span>
@@ -334,7 +309,9 @@ export default function GalleryPage() {
 
               <div className="gallery-featured-caption">
                 <div>
-                  <span className="eyebrow">A FEATURED LITTLE MOMENT</span>
+                  <span className="eyebrow">
+                    A FEATURED LITTLE MOMENT
+                  </span>
                   <h3>{featuredPhoto.title}</h3>
                   <p>
                     {featuredPhoto.description ||
@@ -394,9 +371,8 @@ export default function GalleryPage() {
       </div>
 
       <p className="gallery-footnote">
-        Please only share pictures and creations you have permission to share.
-        Your uploads are currently saved in this browser, not shared with other
-        members. ♡
+        Pictures shared here are visible to the Beyond community.
+        Please only share pictures and creations you have permission to share. ♡
       </p>
 
       {showUpload && (
@@ -514,14 +490,6 @@ export default function GalleryPage() {
                 {selected.description && <p>{selected.description}</p>}
                 <p>Shared by {selected.contributor}</p>
               </div>
-
-              <button
-                className="gallery-delete"
-                onClick={() => handleDelete(selected.id)}
-                aria-label="Delete picture"
-              >
-                <Trash2 size={17} />
-              </button>
             </div>
           </div>
         </div>

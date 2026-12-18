@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
+import { supabase } from "./lib/supabase";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Welcome from "./pages/Welcome";
 import Join from "./pages/Join";
-import Login from "./pages/Join";
 
 import {
   InteriorLayout,
@@ -19,17 +20,52 @@ import {
 } from "./pages/Interior";
 
 function App() {
+  const [session, setSession] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setLoading(false);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  if (loading) return <div>Loading Beyond...</div>;
+
   return (
     <Routes>
-      <Route path="/" element={<Welcome />} />
-      <Route path="/join" element={<Join />} />
-      <Route path="/login" element={<Login />} />
+      <Route
+        path="/join"
+        element={session ? <Navigate to="/community" replace /> : <Join />}
+      />
+      
+      <Route
+  path="/"
+  element={session ? <Navigate to="/community" replace /> : <Welcome />}
+/>
 
-      <Route path="/community" element={<InteriorLayout />}>
+      <Route
+  path="/community"
+  element={
+    session ? <InteriorLayout /> : <Navigate to="/join" replace />
+  }
+>
         <Route index element={<Commons />} />
       </Route>
 
-      <Route element={<InteriorLayout />}>
+      <Route
+  element={
+    session ? <InteriorLayout /> : <Navigate to="/join" replace />
+  }
+>
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/journal" element={<Journal />} />
         <Route path="/inspiration" element={<Inspiration />} />
