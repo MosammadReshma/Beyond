@@ -4,6 +4,7 @@ name: Deploy Beyond to GitHub Pages
 on:
   push:
     branches:
+      - recovered-beyond
       - restore-original
   workflow_dispatch:
 
