@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CodeOfConduct from "./pages/CodeOfConduct";
 import { supabase } from "./lib/supabase";
 import { Routes, Route, Navigate } from "react-router-dom";
 
@@ -74,6 +75,7 @@ function App() {
         <Route path="/founders" element={<FoundersDesk />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/partners" element={<Partnership />} />
+        <Route path="/code-of-conduct" element={<CodeOfConduct />} />
         <Route path="/globe" element={<AroundTheGlobe />} />
       </Route>
 
