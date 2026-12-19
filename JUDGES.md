@@ -24,7 +24,7 @@ BEYOND is demonstrated through a functional web application. The following links
 
 ### 1.3 Feature Demonstrations
 
-| Feature | Evidence |
+| Feature 
 |---|---|
 | Joining & Profile Creation
 | Commons
