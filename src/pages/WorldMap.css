@@ -1,0 +1,381 @@
+
+.real-map-wrapper {
+  padding: 20px;
+  background: #F8F4FA;
+  border: 1px solid #E9DDED;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.real-map-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 5px 15px;
+  color: #766482;
+}
+
+.real-map-note > span {
+  font-size: 2rem;
+}
+
+.real-map-note strong {
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.real-map-note p {
+  margin: 5px 0 0;
+  color: #95869C;
+  font-size: 0.88rem;
+}
+
+.world-map-canvas {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #F1EAF5;
+}
+
+.world-map-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+.world-map-canvas svg path {
+  fill: #DCCCE8;
+  stroke: #FFFFFF;
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+  outline: none;
+}
+
+.map-zoom-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-zoom-controls button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #E3D8E8;
+  border-radius: 10px;
+  background: #FFFCFF;
+  color: #765B8B;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(80, 60, 90, 0.1);
+}
+
+.map-zoom-controls button:hover {
+  background: #EEE5F2;
+}
+
+.map-country-tooltip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 9px 14px;
+  border: 1px solid #E5D9E9;
+  border-radius: 12px;
+  background: rgba(255, 253, 255, 0.96);
+  color: #705B7B;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.real-map-credit {
+  margin: 12px 3px 0;
+  text-align: right;
+  color: #96899A;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .real-map-wrapper {
+    padding: 10px;
+  }
+
+  .map-zoom-controls {
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
+
+/* =========================================
+   BEYOND INTRODUCTION
+========================================= */
+
+.beyond-introduction {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 85px 35px 100px;
+  text-align: center;
+  color: #65566e;
+}
+
+/* Opening quote */
+
+.beyond-opening {
+  max-width: 900px;
+  margin: 0 auto 65px;
+  animation: beyondFadeUp 1s ease both;
+}
+
+.opening-quote-mark {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 100px;
+  line-height: 0.8;
+  color: #c6a9d5;
+  opacity: 0.8;
+  margin-bottom: 18px;
+}
+
+.beyond-opening h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4.2vw, 51px);
+  line-height: 1.42;
+  font-weight: 400;
+  letter-spacing: -1.1px;
+  color: #786387;
+  margin: 0;
+}
+
+.opening-highlight {
+  color: #a17bb9;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.opening-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin-top: 35px;
+}
+
+.opening-divider span:not(.divider-flower) {
+  width: 75px;
+  height: 1px;
+  background: #d9c8e0;
+}
+
+.divider-flower {
+  color: #b392c7;
+  font-size: 18px;
+}
+
+/* Community introduction */
+
+.beyond-community-intro {
+  max-width: 820px;
+  margin: 0 auto 55px;
+  animation: beyondFadeUp 1s ease 0.2s both;
+}
+
+.community-for {
+  font-family: Georgia, serif;
+  font-size: clamp(21px, 2.5vw, 29px);
+  line-height: 1.65;
+  color: #796887;
+  font-weight: 400;
+  margin: 0 auto 20px;
+}
+
+.community-for span {
+  color: #a17bb9;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.beyond-community-intro h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 43px);
+  font-style: italic;
+  font-weight: 400;
+  color: #ad8bc0;
+  margin: 15px 0 0;
+}
+
+/* Main description */
+
+.beyond-description {
+  max-width: 790px;
+  margin: 0 auto;
+  animation: beyondFadeUp 1s ease 0.4s both;
+}
+
+.beyond-description p {
+  font-size: 17px;
+  line-height: 2;
+  font-weight: 400;
+  letter-spacing: 0.15px;
+  color: #746c76;
+  margin: 0 0 25px;
+}
+
+/* Closing message */
+
+.beyond-closing {
+  max-width: 800px;
+  margin: 65px auto 0;
+  padding: 30px 20px;
+  animation: beyondFadeUp 1s ease 0.6s both;
+}
+
+.beyond-closing h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.65;
+  font-weight: 400;
+  color: #886f9b;
+  margin: 12px 0;
+}
+
+.beyond-closing h2 span {
+  color: #a17bb9;
+  font-style: italic;
+}
+
+.closing-decoration {
+  display: block;
+  font-size: 23px;
+  color: #c4a4d5;
+}
+
+/* Gentle entrance animation */
+
+@keyframes beyondFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .beyond-introduction {
+    padding: 65px 22px 75px;
+  }
+
+  .beyond-opening {
+    margin-bottom: 48px;
+  }
+
+  .opening-quote-mark {
+    font-size: 75px;
+  }
+
+  .beyond-opening h1 {
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+  }
+
+  .opening-highlight {
+    white-space: normal;
+  }
+
+  .beyond-community-intro {
+    margin-bottom: 40px;
+  }
+
+  .community-for {
+    line-height: 1.55;
+  }
+
+  .beyond-description p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+  }
+
+  .beyond-closing {
+    margin-top: 42px;
+    padding: 20px 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beyond-introduction *,
+  .beyond-introduction *::before,
+  .beyond-introduction *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.around-globe-intro {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px 30px;
+  margin-bottom: 28px;
+  background: #F5EFF8;
+  border: 1px solid #E9DFEF;
+  border-radius: 16px;
+}
+
+.around-globe-quote {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  color: #806A96;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.around-globe-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #A18DAD;
+  margin-bottom: 7px;
+}
+
+.around-globe-intro h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: #765D8B;
+  margin: 0 0 12px;
+}
+
+.around-globe-intro p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #716779;
+  margin: 0 0 11px;
+}
+
+.around-globe-intro .around-globe-closing {
+  font-style: italic;
+  color: #806A96;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .around-globe-intro {
+    padding: 20px 17px;
+  }
+
+  .around-globe-quote {
+    font-size: 18px;
+  }
+}
