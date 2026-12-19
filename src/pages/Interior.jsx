@@ -878,11 +878,13 @@ export function FoundersDesk() {
   <span className="eyebrow">A LETTER FROM THE FOUNDERS</span>
   <h2>Hello, and welcome to Beyond.</h2>
 
-  <p>
-    Dear you,
+    <p>Dear you,</p>
+
   <p>
     We are Reshma and Sivani, two teenagers who started BEYOND with a simple thought — what if circumstances didn't have to mean missing out? What if, sharing your thoughts doesn't always mean being defined by your diagnosis? What if, even on the days when going out, exploring or being part of the world feels a little harder, there was still somewhere you could go?
   </p>
+
+  <p>
     Somewhere you could share a little piece of your day, discover a country you've never visited, write something that's been sitting in your heart, find a new interest, or simply spend a few moments feeling part of something.
   </p>
 
@@ -1001,7 +1003,7 @@ function CulturePhoto({ src, alt, label, credit }) {
   );
 }
 
-function CountryContributions({ country, username }) {
+function CountryContributions({ country, username, selectedCategory = "" }) {
   const [posts, setPosts] = useState([]);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Places");
@@ -1011,10 +1013,16 @@ function CountryContributions({ country, username }) {
   const [message, setMessage] = useState("");
 
   async function loadPosts() {
-    const { data, error } = await supabase
+    let query = supabase
       .from("globe_posts")
       .select("*")
-      .eq("country", country)
+      .eq("country", country);
+
+    if (selectedCategory) {
+      query = query.eq("category", selectedCategory);
+    }
+
+    const { data, error } = await query
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -1201,6 +1209,8 @@ function CountryContributions({ country, username }) {
 }
 
 export function AroundTheGlobe() {
+  const { username } = useOutletContext();
+
   const starterCountries = [
     {
       country: "United Arab Emirates",
