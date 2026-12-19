@@ -3,8 +3,8 @@
 > **Project:** BEYOND  
 > **Track:** Track 2 — Community  
 > **Competition:** Tatweer Hackathon — Edition 2  
-> **Repository:** [View Source Code](ADD_GITHUB_REPOSITORY_LINK)  
-> **Live Website:** [Visit BEYOND](ADD_LIVE_WEBSITE_LINK)
+> **Repository:** [View Source Code](https://github.com/MosammadReshma/Beyond)  
+> **Live Website:** [Visit BEYOND](https://mosammadreshma.github.io/Beyond/)
 
 ---
 
@@ -14,7 +14,7 @@ BEYOND is demonstrated through a functional web application. The following links
 
 ### 1.1 Live Website
 
-**Website:** [Open BEYOND](ADD_LIVE_WEBSITE_LINK)
+**Website:** [Open BEYOND](https://mosammadreshma.github.io/Beyond/)
 
 ### 1.2 Full MVP Demonstration
 
@@ -26,42 +26,14 @@ BEYOND is demonstrated through a functional web application. The following links
 
 | Feature | Evidence |
 |---|---|
-| Joining & Profile Creation | [Watch / View](ADD_LINK) |
-| Commons | [Watch / View](ADD_LINK) |
-| Our Journal | [Watch / View](ADD_LINK) |
-| Inspiration Board | [Watch / View](ADD_LINK) |
-| Gallery | [Watch / View](ADD_LINK) |
-| Around the Globe | [Watch / View](ADD_LINK) |
+| Joining & Profile Creation
+| Commons
+| Our Journal
+| Inspiration Board
+| Gallery 
+| Around the Globe
 
-### 1.4 Screenshots
 
-Screenshots of the working application can be found below.
-
-**Welcome & Joining Experience**
-
-![BEYOND Welcome Page](screenshots/welcome.png)
-
-**Community — Commons**
-
-![BEYOND Commons](screenshots/commons.png)
-
-**Our Journal**
-
-![BEYOND Journal](screenshots/journal.png)
-
-**Inspiration Board**
-
-![BEYOND Inspiration Board](screenshots/inspiration.png)
-
-**Gallery**
-
-![BEYOND Gallery](screenshots/gallery.png)
-
-**Around the Globe**
-
-![BEYOND Around the Globe](screenshots/around-the-globe.png)
-
----
 
 # 2. System Architecture & Data Flow
 
@@ -291,13 +263,3 @@ The platform is built around one central principle:
 
 **BEYOND — A place to belong, express, explore and connect.**
 
----
-
-# 7. Additional Resources
-
-| Resource | Link |
-|---|---|
-| Source Code | [GitHub Repository](ADD_GITHUB_REPOSITORY_LINK) |
-| Live Application | [BEYOND Website](ADD_LIVE_WEBSITE_LINK) |
-| Full Demo | [Watch Demonstration](ADD_DEMO_VIDEO_LINK) |
-| Additional Screenshots | [View Evidence Folder](ADD_SCREENSHOTS_FOLDER_LINK) |
