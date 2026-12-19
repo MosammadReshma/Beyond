@@ -1370,9 +1370,8 @@ const contributorName =
 
       if (insertError) throw insertError;
 
-      setTitle("");
-      setCategory("Places");
-      setDescription("");
+     setTitle("");
+setDescription("");
       setPhoto(null);
       setMessage("Your contribution has been shared!");
 
