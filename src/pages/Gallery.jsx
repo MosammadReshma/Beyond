@@ -129,6 +129,14 @@ export default function GalleryPage() {
     try {
       setSaving(true);
       setError("");
+      const { data: { user }, error: userError } =
+  await supabase.auth.getUser();
+
+if (userError) throw userError;
+
+if (!user) {
+  throw new Error("Please sign in before uploading.");
+}
 
       const fileExtension =
         selectedFile.name.split(".").pop()?.toLowerCase() || "jpg";
@@ -155,6 +163,7 @@ export default function GalleryPage() {
 const { data: newPost, error: insertError } = await supabase
   .from("gallery_posts")
   .insert({
+    user_id: user.id,
     id: crypto.randomUUID(),
     author: username || "Beyond member",
     pseudonym: username || "Beyond member",
