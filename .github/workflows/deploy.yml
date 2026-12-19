@@ -4,7 +4,7 @@ name: Deploy Beyond to GitHub Pages
 on:
   push:
     branches:
-      - testing
+      - restore-original
   workflow_dispatch:
 
 permissions:

@@ -18,9 +18,9 @@
   font-family: 'Playfair Display', serif;
   font-size: 29px;
   color: #756080;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0;
 }
 
 .brand-flower {
@@ -1418,4 +1418,697 @@
     top: 230px;
     font-size: 30px;
   }
+}
+.welcome-illustration {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* BEYOND POLAROID */
+
+.polaroid {
+  background: #fffdf9;
+  padding: 13px 13px 0;
+  padding-bottom: 18px;
+  width: 85%;
+  max-width: 390px;
+  box-shadow: 0 12px 35px rgba(91, 67, 112, 0.16);
+  transform: rotate(3deg);
+  border-radius: 3px;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f2eaf5;
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption {
+  text-align: center;
+  padding: 17px 5px 3px;
+  font-size: 19px;
+  color: #9674a9;
+  line-height: 1.4;
+}
+
+.hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .polaroid {
+    width: 75%;
+    max-width: 320px;
+  }
+}
+/* BEYOND BUTTERFLY BRANDING */
+
+.brand-butterfly {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: -5px;
+}
+
+/* BEYOND BUTTERFLY BRANDING */
+
+.brand-butterfly {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: -18px;
+  transform: translateY(-8px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.footer-brand .brand-butterfly {
+  width: 60px;
+  height: 60px;
+  margin-right: -18px;
+  transform: translateY(-4px);
+}
+
+.footer-brand p {
+  flex-basis: 100%;
+}
+
+
+/* ==========================================
+   BEYOND WELCOME HERO - REFINED SIZING
+========================================== */
+
+/* Main two-column layout */
+
+.hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+  align-items: center !important;
+  column-gap: clamp(25px, 4vw, 65px);
+  padding: 65px 7% 85px;
+  min-height: 680px;
+}
+
+/* Left text column */
+
+.hero .beyond-hero-text {
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+  z-index: 2;
+}
+
+/* Opening quote */
+
+.beyond-opening {
+  max-width: 600px;
+  margin: 0 0 27px;
+  animation: beyondFadeUp 0.8s ease both;
+}
+
+.beyond-opening h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 2.65vw, 36px);
+  line-height: 1.42;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: #786387;
+  margin: 0;
+}
+
+.opening-highlight {
+  color: #A17BB9;
+  font-style: italic;
+  white-space: normal;
+}
+
+.opening-divider {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.opening-divider span:not(.divider-flower) {
+  width: 43px;
+  height: 1px;
+  background: #D9C8E0;
+}
+
+.divider-flower {
+  font-size: 15px;
+  color: #B392C7;
+}
+
+/* For the dreamers */
+
+.beyond-community-intro {
+  max-width: 570px;
+  margin: 0 0 22px;
+  animation: beyondFadeUp 0.8s ease 0.15s both;
+}
+
+.community-for {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 400;
+  color: #796887;
+  margin: 0 0 8px;
+}
+
+.community-for span {
+  color: #A17BB9;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.beyond-community-intro h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 400;
+  color: #AD8BC0;
+  margin: 5px 0 0;
+}
+
+/* Community description */
+
+.beyond-description {
+  max-width: 590px;
+  margin: 0;
+  animation: beyondFadeUp 0.8s ease 0.25s both;
+}
+
+.beyond-description p {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.1px;
+  color: #746C76;
+  margin: 0 0 13px;
+}
+
+/* Closing sentence */
+
+.beyond-closing {
+  max-width: 570px;
+  margin: 20px 0 18px;
+  padding: 0;
+  animation: beyondFadeUp 0.8s ease 0.35s both;
+}
+
+.beyond-closing h2 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #886F9B;
+  margin: 5px 0;
+}
+
+.beyond-closing h2 span {
+  color: #A17BB9;
+  font-style: italic;
+}
+
+.closing-decoration {
+  display: inline-block;
+  font-size: 13px;
+  color: #C4A4D5;
+}
+
+/* Buttons */
+
+.beyond-hero-text .hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 16px;
+}
+
+/* Right illustration column */
+
+.hero .hero-art {
+  width: 100%;
+  max-width: 430px;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+  z-index: 1;
+}
+
+.hero .polaroid {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.hero .polaroid-photo {
+  width: 100%;
+}
+
+.hero .welcome-illustration {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Handwritten note */
+
+.hero .hero-note {
+  font-size: 13px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 55px 7% 85px;
+    row-gap: 40px;
+  }
+
+  .hero .beyond-hero-text {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .beyond-opening h1 {
+    font-size: clamp(27px, 5vw, 34px);
+  }
+
+  .hero .hero-art {
+    max-width: 360px;
+    width: 85%;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 45px 23px 75px;
+    row-gap: 30px;
+  }
+
+  .beyond-opening {
+    margin-bottom: 22px;
+  }
+
+  .beyond-opening h1 {
+    font-size: 27px;
+    line-height: 1.45;
+  }
+
+  .beyond-community-intro {
+    margin-bottom: 20px;
+  }
+
+  .community-for {
+    font-size: 16px;
+  }
+
+  .beyond-community-intro h2 {
+    font-size: 22px;
+  }
+
+  .beyond-description p {
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .beyond-closing {
+    margin: 18px 0;
+  }
+
+  .beyond-closing h2 {
+    font-size: 17px;
+  }
+
+  .hero .hero-art {
+    width: 90%;
+    max-width: 320px;
+  }
+}
+/* BEYOND HERO — COMPACT LAPTOP LAYOUT */
+
+.welcome-page .hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  column-gap: 35px;
+  min-height: 100vh;
+  padding: 90px 6% 55px;
+}
+
+.welcome-page .beyond-hero-text {
+  max-width: 650px;
+}
+
+.welcome-page .beyond-opening {
+  margin-bottom: 14px;
+}
+
+.welcome-page .beyond-opening h1 {
+  font-size: clamp(25px, 2.3vw, 32px);
+  line-height: 1.3;
+}
+
+.welcome-page .opening-divider {
+  margin-top: 10px;
+}
+
+.welcome-page .beyond-community-intro {
+  margin-bottom: 13px;
+}
+
+.welcome-page .community-for {
+  font-size: 15px;
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+.welcome-page .beyond-community-intro h2 {
+  font-size: 21px;
+  margin-top: 3px;
+}
+
+.welcome-page .beyond-description p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.welcome-page .beyond-closing {
+  margin: 10px 0 12px;
+}
+
+.welcome-page .beyond-closing h2 {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 2px 0;
+}
+
+.welcome-page .beyond-closing .closing-decoration {
+  font-size: 11px;
+}
+
+.welcome-page .beyond-hero-text .hero-buttons {
+  margin-top: 10px;
+  gap: 18px;
+}
+
+.welcome-page .hero-art {
+  max-width: 390px;
+}
+
+.welcome-page .polaroid {
+  max-width: 350px;
+}
+
+/* Laptop screens with less vertical space */
+@media (min-width: 851px) and (max-height: 800px) {
+  .welcome-page .hero {
+    min-height: 100vh;
+    padding-top: 78px;
+    padding-bottom: 35px;
+  }
+
+  .welcome-page .beyond-opening h1 {
+    font-size: 27px;
+  }
+
+  .welcome-page .beyond-description p {
+    font-size: 13px;
+    line-height: 1.48;
+  }
+
+  .welcome-page .hero-art {
+    max-width: 350px;
+  }
+}
+
+/* Mobile layout remains stacked */
+@media (max-width: 850px) {
+  .welcome-page .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 55px 7% 75px;
+    row-gap: 28px;
+  }
+
+  .welcome-page .beyond-opening {
+    margin-bottom: 16px;
+  }
+
+  .welcome-page .beyond-community-intro {
+    margin-bottom: 16px;
+  }
+
+  .welcome-page .beyond-closing {
+    margin: 14px 0;
+  }
+}
+/* TIGHTEN HERO CONTENT SPACING */
+
+.welcome-page .beyond-opening {
+  margin-bottom: 5px !important;
+}
+
+.welcome-page .opening-divider {
+  margin-top: 5px !important;
+}
+
+.welcome-page .beyond-community-intro {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+.welcome-page .community-for {
+  margin-bottom: 2px !important;
+}
+
+.welcome-page .beyond-community-intro h2 {
+  margin-top: 0 !important;
+}
+
+.welcome-page .beyond-description p {
+  margin-bottom: 5px !important;
+}
+
+.welcome-page .beyond-closing {
+  margin-top: 5px !important;
+  margin-bottom: 6px !important;
+}
+
+.welcome-page .beyond-closing h2 {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.welcome-page .beyond-hero-text .hero-buttons {
+  margin-top: 6px !important;
+}
+/* Subtle divider below the quote */
+.welcome-page .opening-divider {
+  justify-content: flex-start;
+  gap: 7px;
+  margin-top: 5px !important;
+  margin-bottom: 5px;
+}
+
+.welcome-page .opening-divider span:not(.divider-flower) {
+  width: 25px;
+}
+
+.welcome-page .divider-flower {
+  font-size: 11px;
+}
+/* Match the introduction typography */
+.welcome-page .beyond-community-intro h2 {
+  font-family: Georgia, serif;
+  font-size: 15px !important;
+  font-style: normal;
+  font-weight: 400;
+  margin-top: 0 !important;
+  margin-bottom: 7px;
+}
+.welcome-page .beyond-opening {
+  margin-bottom: 5px !important;
+}
+
+.welcome-page .beyond-community-intro {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+.welcome-page .community-for {
+  margin-bottom: 3px !important;
+}
+.welcome-page .beyond-community-intro h2 {
+  margin-bottom: 14px !important;
+}
+/* Move the entire welcome hero upwards */
+.welcome-page .hero {
+  padding-top: 10px !important;
+}
+.welcome-page .beyond-opening h1 {
+  font-family: "Segoe Script", "URW Chancery L", cursive;
+  font-style: italic;
+  font-weight: 400;
+}
+.welcome-page .beyond-closing h2,
+.welcome-page .beyond-closing h2 span {
+  color: #886F9B !important;
+}
+/* Warm calligraphy-style opening quote */
+.welcome-page .beyond-opening {
+  position: relative;
+  margin-bottom: 27px !important;
+  padding-top: 12px;
+}
+
+.welcome-page .beyond-opening h1 {
+  position: relative;
+  z-index: 1;
+  font-family: "URW Chancery L", "Apple Chancery",
+               "Segoe Script", cursive;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Oversized decorative quotation marks */
+.welcome-page .beyond-opening::before {
+  content: "“";
+  position: absolute;
+  top: -30px;
+  left: -12px;
+  z-index: 0;
+  font-family: Georgia, serif;
+  font-size: 105px;
+  line-height: 1;
+  color: rgba(161, 123, 185, 0.16);
+  pointer-events: none;
+}
+/* Oversized decorative closing quotation mark */
+.welcome-page .beyond-opening::after {
+  content: "”";
+  position: absolute;
+  right: 5px;
+  bottom: -42px;
+  z-index: 0;
+  font-family: Georgia, serif;
+  font-size: 105px;
+  line-height: 1;
+  color: rgba(161, 123, 185, 0.16);
+  pointer-events: none;
+}
+/* Center-align the opening quote */
+.welcome-page .beyond-opening {
+  text-align: center;
+}
+
+.welcome-page .beyond-opening h1 {
+  text-align: center;
+}
+
+.welcome-page .beyond-opening::before {
+  left: -35px;
+}
+
+.welcome-page .beyond-opening::after {
+  right: 8px;
+}
+/* Slightly enlarge all hero text */
+.welcome-page .beyond-opening h1 {
+  font-size: clamp(27px, 2.5vw, 34px);
+}
+
+.welcome-page .community-for {
+  font-size: 16px;
+}
+
+.welcome-page .beyond-community-intro h2 {
+  font-size: 16px !important;
+}
+
+.welcome-page .beyond-description p {
+  font-size: 14.5px;
+}
+
+.welcome-page .beyond-closing h2 {
+  font-size: 17px;
+}
+
+.welcome-page .hero-buttons {
+  font-size: 15px;
+}
+.welcome-page .beyond-opening::after {
+  content: "”";
+  position: absolute;
+  right: -28px;
+  bottom: -42px;
+  z-index: 0;
+  font-family: Georgia, serif;
+  font-size: 105px;
+  line-height: 1;
+  color: rgba(161, 123, 185, 0.16);
+  pointer-events: none;
+}
+.welcome-page .star-two {
+  left: auto !important;
+  right: 39%;
+  top: 14%;
+}
+.welcome-page .star-one {
+  left: auto !important;
+  right: 35%;
+  top: 9%;
+}
+.welcome-page .beyond-closing h2,
+.welcome-page .beyond-closing h2 span {
+  font-style: normal !important;
+  font-weight: 400;
+  color: #886F9B !important;
 }

@@ -25,14 +25,6 @@ export default function WorldMap({ countries = [], onSelect }) {
   return (
     <div className="real-map-wrapper">
 
-      <div className="real-map-note">
-        <span>🌍</span>
-        <div>
-          <strong>A world full of stories</strong>
-          <p>Explore the map and choose a country to discover.</p>
-        </div>
-      </div>
-
       <div className="world-map-canvas">
 
         <ComposableMap
@@ -63,21 +55,16 @@ export default function WorldMap({ countries = [], onSelect }) {
                     <Geography
                       key={geo.rsmKey}
                       geography={geo}
-
                       onMouseEnter={() =>
                         setHoveredCountry(countryName)
                       }
-
                       onMouseLeave={() =>
                         setHoveredCountry("")
                       }
-
                       onClick={() => onSelect(countryName)}
-
                       fill="#DCCCE8"
                       stroke="#FFFFFF"
                       strokeWidth={1.1}
-
                       style={{
                         default: {
                           fill: "#DCCCE8",
@@ -86,7 +73,6 @@ export default function WorldMap({ countries = [], onSelect }) {
                           outline: "none",
                           cursor: "pointer",
                         },
-
                         hover: {
                           fill: "#BFA8D2",
                           stroke: "#FFFFFF",
@@ -94,7 +80,6 @@ export default function WorldMap({ countries = [], onSelect }) {
                           outline: "none",
                           cursor: "pointer",
                         },
-
                         pressed: {
                           fill: "#A990C0",
                           stroke: "#FFFFFF",
