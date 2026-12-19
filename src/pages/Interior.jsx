@@ -819,1159 +819,1159 @@ export function DailyQuestions() {
       />
 
       <section className="question-card">
-        <span className="question-sparkle">✧</span>
-        <span className="eyebrow">TODAY'S QUESTION</span>
-        <h2>{question}</h2>
-        <p>It could be something big, or something very, very small.</p>
-        <textarea
-          rows={5}
-          value={answer}
-          onChange={(e) => {
-            setAnswer(e.target.value);
-            setSaved(false);
-          }}
-          placeholder="Your answer..."
-        />
-        <button className="soft-button" onClick={saveAnswer}>
-          Save my answer <Heart size={16} />
-        </button>
-        {saved && <p className="success-note">Your answer has been saved on this device. ♡</p>}
-      </section>
-    </div>
-  );
-}
-
-// CALENDAR
-
-export function CalendarPage() {
-  return (
-    <div className="page">
-      <PageHeading
-        eyebrow="THINGS TO LOOK FORWARD TO"
-        title="Our Calendar"
-        description="A little space for upcoming events, activities and moments together."
-      />
-
-      <div className="calendar-placeholder">
-        <CalendarDays size={42} />
-        <h2>Something lovely is coming.</h2>
-        <p>Community events and important dates will appear here.</p>
-        <span>EVENTS • ACTIVITIES • MEET-UPS</span>
-      </div>
-    </div>
-  );
-}
-
-// FOUNDERS' DESK
-
-export function FoundersDesk() {
-  return (
-    <div className="page">
-      <PageHeading
-        eyebrow="A NOTE FROM THE PEOPLE BEHIND BEYOND"
-        title="The Founders' Desk"
-        description="A little introduction to the two people who dreamed this space into being."
-      />
-
-     <section className="founders-paper">
-  <span className="founders-flower">✿</span>
-  <span className="eyebrow">A LETTER FROM THE FOUNDERS</span>
-  <h2>Hello, and welcome to Beyond.</h2>
-
-    <p>Dear you,</p>
-
-  <p>
-    We are Reshma and Sivani, two teenagers who started BEYOND with a simple thought — what if circumstances didn't have to mean missing out? What if, sharing your thoughts doesn't always mean being defined by your diagnosis? What if, even on the days when going out, exploring or being part of the world feels a little harder, there was still somewhere you could go?
-  </p>
-
-  <p>
-    Somewhere you could share a little piece of your day, discover a country you've never visited, write something that's been sitting in your heart, find a new interest, or simply spend a few moments feeling part of something.
-  </p>
-
-  <p>
-   That thought became BEYOND.
-  </p>
-
-  <p>
-   We know that everyone's story is different. Some chapters are lighter, some are more complicated, and some look nothing like we imagined they would. We don't want to define anyone by those chapters. We don't want this to be a place where you are known only by what you are going through.
-  </p>
-
-  <p>
-  We want it to be a place where you can be curious, creative, silly, thoughtful, adventurous, quiet, expressive — or simply yourself.
-  </p>
-
-  <p>
-    Here, you don't have to have an extraordinary story to share. A photograph of your afternoon, a song you can't stop listening to, a memory, a little doodle, or even a hello is enough. The smallest things can become the beginning of a connection.
-  </p>
-
-  <p>
-  And while we may not have all the answers, we hope we can keep creating little opportunities to make the world feel a little closer. Because we believe there is still so much to discover, so much to experience, and so many wonderful people we have yet to meet.
-  </p>
-
-  <p>
-    Thank you for finding your way here. Whether you stay for a moment or become part of our little corner of the world, we're glad this path brought you to BEYOND.
-  </p>
-
-  <p>
-    Here's to the places we'll discover, the stories we'll share, the friendships we'll make, all the things that make life bigger than any one chapter, and 
-  </p>
-
-
-  <p className="founders-signoff">
-    With warmth, <br />
-    Reshma & Sivani ♡
-    <br />
-     The ones who go BEYOND
-        </p>
-      </section>
-    </div>
-  );
-}
-
-
-// ABOUT US
-
-export function AboutUs() {
-  return (
-    <div className="page">
-      <PageHeading
-        eyebrow="THE THOUGHT BEHIND THIS SPACE"
-        title="About Beyond"
-        description="A place to discover, express, connect and go a little beyond."
-      />
-
-      <section className="about-hero">
-        <span className="about-doodle">♡ ✿ ♡</span>
-        <h2>There is more to every person than what the world sees.</h2>
-        <p>
-        BEYOND is a digital community for people around the globe living with cancer, chronic illnesses, and other long-term conditions that may limit their everyday social participation.
-We believe that a person's circumstances should never define the size of their world.
-        </p>
-      </section>
-
-      <div className="about-grid">
-        <article className="about-card">
-          <span>✧</span>
-          <h2>Why we began</h2>
-          <p>
-          We want to create a space where people can express themselves freely, share experiences, discover interests, explore creativity, celebrate small achievements, and inspire one another beyond their conditions.
-          </p>
-        </article>
-
-        <article className="about-card">
-          <span>♡</span>
-          <h2>Our vision</h2>
-          <p>
-            A world where everyone can find a place to belong equally, express
-            themselves freely and discover new possibilities through
-            meaningful connections.
-          </p>
-        </article>
-
-        <article className="about-card">
-          <span>✿</span>
-          <h2>Our mission</h2>
-          <p>
-            To create a welcoming community that brings people together
-            through creativity, shared interests, cultural discovery and
-            everyday moments of inspiration.
-          </p>
-        </article>
-      </div>
-    </div>
-  );
-}
-
-// AROUND THE GLOBE
-
-
-// AROUND THE GLOBE
-
-
-function CulturePhoto({ src, alt, label, credit }) {
-  return (
-    <article className="culture-photo-card">
-      <div className="culture-photo-frame">
-        <img src={src} alt={alt} loading="lazy" />
-        <span className="culture-photo-doodle">✧</span>
-      </div>
-      <div className="culture-photo-caption">
-        <span>{label}</span>
-        <small>{credit}</small>
-      </div>
-    </article>
-  );
-}
-
-function CountryContributions({ country, username, selectedCategory = "" }) {
-  const [posts, setPosts] = useState([]);
-  const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("Places");
-  const [description, setDescription] = useState("");
-  const [photo, setPhoto] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-
-  async function loadPosts() {
-    let query = supabase
-      .from("globe_posts")
-      .select("*")
-      .eq("country", country);
-
-    if (selectedCategory) {
-      query = query.eq("category", selectedCategory);
-    }
-
-    const { data, error } = await query
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      setMessage("We couldn't load contributions just now.");
-      console.error("Globe posts:", error);
-      return;
-    }
-
-    setPosts(data || []);
-  }
-
-  useEffect(() => {
-    if (country) loadPosts();
-  }, [country]);
-
-  async function submitContribution(event) {
-    event.preventDefault();
-
-    if (!title.trim()) {
-      setMessage("Please add a title.");
-      return;
-    }
-
-    if (!username?.trim()) {
-      setMessage("Please sign in to share a contribution.");
-      return;
-    }
-
-    setLoading(true);
-    setMessage("");
-
-    let photoUrl = null;
-
-    try {
-      if (photo) {
-        if (!photo.type.startsWith("image/")) {
-          throw new Error("Please choose an image file.");
-        }
-
-        if (photo.size > 5 * 1024 * 1024) {
-          throw new Error("Please choose an image smaller than 5 MB.");
-        }
-
-        const safeName = photo.name.replace(/[^a-zA-Z0-9._-]/g, "-");
-        const filePath = `around-the-globe/${Date.now()}-${safeName}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from("beyond-gallery")
-          .upload(filePath, photo, {
-            contentType: photo.type,
-            upsert: false,
-          });
-
-        if (uploadError) throw uploadError;
-
-        const { data: urlData } = supabase.storage
-          .from("beyond-gallery")
-          .getPublicUrl(filePath);
-
-        photoUrl = urlData.publicUrl;
-      }
-
-      const { error: insertError } = await supabase
-        .from("globe_posts")
-        .insert({
-          country,
-          category,
-          title: title.trim(),
-          description: description.trim() || null,
-          photo_url: photoUrl,
-          pseudonym: username.trim(),
-          created_at: new Date().toISOString(),
-        });
-
-      if (insertError) throw insertError;
-
-      setTitle("");
-      setCategory("Places");
-      setDescription("");
-      setPhoto(null);
-      setMessage("Your contribution has been shared!");
-
-      const fileInput = document.getElementById("globe-contribution-photo");
-      if (fileInput) fileInput.value = "";
-
-      await loadPosts();
-    } catch (error) {
-      console.error("Contribution error:", error);
-      setMessage(error.message || "Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <section className="globe-contributions">
-      <div className="globe-contributions-heading">
-        <span className="globe-section-eyebrow">A little piece of home</span>
-        <h2>Share with the world</h2>
-        <p>
-          Share a place, tradition, celebration or piece of creativity
-          that makes this country special to you.
-        </p>
-      </div>
-
-      <form className="globe-contribution-form" onSubmit={submitContribution}>
-        <label>
-          Give your contribution a title
-          <input
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            placeholder="e.g. A festival I'll always remember"
-            maxLength={100}
-            required
-          />
-        </label>
-
-        <label>
-          What would you like to share?
-          <select
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-          >
-            <option>Food</option>
-            <option>Places</option>
-            <option>Art</option>
-            <option>Festivals</option>
-          </select>
-        </label>
-
-        <label>
-          Tell us about it
+          <span className="question-sparkle">✧</span>
+          <span className="eyebrow">TODAY'S QUESTION</span>
+          <h2>{question}</h2>
+          <p>It could be something big, or something very, very small.</p>
           <textarea
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-            placeholder="Share the story behind it..."
-            rows={4}
-            maxLength={1500}
+            rows={5}
+            value={answer}
+            onChange={(e) => {
+              setAnswer(e.target.value);
+              setSaved(false);
+            }}
+            placeholder="Your answer..."
           />
-        </label>
-
-        <label>
-          Add a photograph (optional, max 5 MB)
-          <input
-            id="globe-contribution-photo"
-            type="file"
-            accept="image/*"
-            onChange={(event) => setPhoto(event.target.files?.[0] || null)}
-          />
-        </label>
-
-        <button type="submit" disabled={loading}>
-          {loading ? "Sharing..." : "Share your contribution"}
-        </button>
-
-        {message && <p role="status">{message}</p>}
-      </form>
-
-      <div className="globe-contribution-list">
-        <h3>Stories from this place</h3>
-
-        {posts.length === 0 ? (
-          <p className="globe-no-contributions">
-            No stories have been shared here yet. You could be the first!
-          </p>
-        ) : (
-          <div className="globe-contribution-grid">
-            {posts.map((post) => (
-              <article className="globe-contribution-card" key={post.id}>
-                {post.photo_url && (
-                  <img src={post.photo_url} alt={post.title} />
-                )}
-                <span>{post.category}</span>
-                <h4>{post.title}</h4>
-                {post.description && <p>{post.description}</p>}
-                <small>Shared by {post.pseudonym}</small>
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-export function AroundTheGlobe() {
-  const { username } = useOutletContext();
-
-  const starterCountries = [
-    {
-      country: "United Arab Emirates",
-      code: "UAE",
-      emoji: "🇦🇪",
-      detail: "Our home. A land of desert landscapes, deep-rooted heritage and stories worth sharing.",
-      founderSpace: true,
-      featured: true,
-    },
-    {
-      country: "India",
-      code: "IND",
-      emoji: "🇮🇳",
-      detail: "A colourful collection of regional traditions, art, celebrations and everyday stories.",
-      founderSpace: true,
-      featured: false,
-    },
-    {
-      country: "Bangladesh",
-      code: "BGD",
-      emoji: "🇧🇩",
-      detail: "Discover river life, Bengali art, literature, crafts and cultural memories.",
-      founderSpace: true,
-      featured: false,
-    },
-  ];
-
-  const [countries, setCountries] = useState(() =>
-    readLocal("beyondCountries", starterCountries)
-  );
-
-  const [selectedCountry, setSelectedCountry] = useState(null);
-  const [newCountry, setNewCountry] = useState("");
-  const [festivalStop, setFestivalStop] = useState("village");
-
-  function addCountry(countryName = newCountry) {
-    const name = countryName.trim();
-
-    if (!name) return;
-
-    const alreadyExists = countries.some(
-      (place) =>
-        place.country.toLowerCase() === name.toLowerCase()
-    );
-
-    if (alreadyExists) {
-      setSelectedCountry(
-        countries.find(
-          (place) =>
-            place.country.toLowerCase() === name.toLowerCase()
-        ).country
-      );
-      return;
-    }
-
-    const updated = [
-      ...countries,
-      {
-        country: name,
-        code: "NEW",
-        emoji: "🌍",
-        detail:
-          "A new community-created space, ready to grow through stories and discoveries.",
-        founderSpace: false,
-        featured: false,
-      },
-    ];
-
-    setCountries(updated);
-    saveLocal("beyondCountries", updated);
-    setSelectedCountry(name);
-    setNewCountry("");
-  }
-
-  const selectedPlace = countries.find(
-    (place) =>
-      place.country.toLowerCase() ===
-      (selectedCountry || "").toLowerCase()
-  );
-
-  function getCountryTheme(country) {
-    const name = country.toLowerCase();
-
-    if (name.includes("united arab emirates")) return "uae-theme";
-    if (name === "india") return "india-theme";
-    if (name === "bangladesh") return "bangladesh-theme";
-
-    return "new-country-theme";
-  }
-
-  const festivalAreas = {
-    village: {
-      title: "Liwa Village",
-      subtitle: "A place to experience the festival's heritage and community atmosphere.",
-      icon: "🏘️",
-      details: [
-        "Explore traditional crafts and cultural displays.",
-        "Discover local food, hospitality and festival experiences.",
-        "Learn about the people and stories behind the region.",
-      ],
-    },
-    moreeb: {
-      title: "Tal Moreeb",
-      subtitle: "Discover one of the most recognisable landmarks of the Liwa desert.",
-      icon: "🏜️",
-      details: [
-        "Learn about the famous Moreeb Dune.",
-        "Discover the desert landscape and its significance.",
-        "Explore the motorsport heritage associated with the festival.",
-      ],
-    },
-    heritage: {
-      title: "Heritage Corner",
-      subtitle: "A closer look at traditions passed down through generations.",
-      icon: "🧵",
-      details: [
-        "Discover Al Sadu weaving and traditional crafts.",
-        "Explore falconry and camel heritage.",
-        "Learn about Emirati hospitality, poetry and cultural practices.",
-      ],
-    },
-    evenings: {
-      title: "Festival Evenings",
-      subtitle: "The atmosphere, performances and shared moments of Liwa.",
-      icon: "🌙",
-      details: [
-        "Discover cultural performances and entertainment.",
-        "Explore the festival's evening atmosphere.",
-        "Share photographs and memories from festival visits.",
-      ],
-    },
-  };
-
-  if (selectedCountry && !selectedPlace) {
-    return (
-      <div className="page globe-country-page">
-        <button
-          className="back-link"
-          onClick={() => setSelectedCountry(null)}
-        >
-          ← Back to Around the Globe
-        </button>
-
-        <section className="globe-new-country">
-          <span>🌍</span>
-          <span className="eyebrow">A NEW LITTLE WORLD</span>
-          <h1>{selectedCountry}</h1>
-          <p>
-            This country doesn't have a Beyond space yet.
-            Would you like to help create its first little corner?
-          </p>
-          <button
-            className="soft-button"
-            onClick={() => addCountry(selectedCountry)}
-          >
-            Create this country space <Plus size={16} />
+          <button className="soft-button" onClick={saveAnswer}>
+            Save my answer <Heart size={16} />
           </button>
+          {saved && <p className="success-note">Your answer has been saved on this device. ♡</p>}
         </section>
       </div>
     );
   }
 
-  if (selectedPlace) {
-    const theme = getCountryTheme(selectedPlace.country);
-    const isUAE = theme === "uae-theme";
-    const isIndia = theme === "india-theme";
-    const isBangladesh = theme === "bangladesh-theme";
+  // CALENDAR
 
+  export function CalendarPage() {
     return (
-      <div className={`page globe-country-page ${theme}`}>
-        <button
-          className="back-link"
-          onClick={() => setSelectedCountry(null)}
-        >
-          ← Back to Around the Globe
-        </button>
-
-        {isUAE ? (
-          <>
-            <section className="uae-country-banner">
-              <div className="uae-banner-content">
-                <span className="globe-country-kicker">
-                  ✧ OUR HOME · UNITED ARAB EMIRATES
-                </span>
-                <h1>The UAE</h1>
-                <p>
-                  Between the golden dunes and the blue waters,
-                  a story of heritage, hospitality, ambition and home.
-                </p>
-                <div className="uae-banner-tags">
-                  <span>Heritage</span>
-                  <span>Al Dhafra</span>
-                  <span>Traditions</span>
-                  <span>Our stories</span>
-                </div>
-              </div>
-              <div className="uae-banner-art">
-                <span>☼</span>
-                <span>🏜️</span>
-                <span>✧</span>
-              </div>
-            </section>
-
-
-<section className="culture-photo-intro uae-photo-intro">
-  <div className="culture-photo-heading">
-    <span className="globe-section-label">A GLIMPSE OF HOME</span>
-    <h2>Little moments, beautiful traditions.</h2>
-    <p>
-      Look closer. Every landscape, craft and gathering
-      has a story of its own.
-    </p>
-    <span className="culture-doodle doodle-one">✿</span>
-    <span className="culture-doodle doodle-two">☼</span>
-  </div>
-
-  <div className="culture-photo-grid uae-photo-grid">
-    <CulturePhoto
-      src="https://www.travelsdubai.com/digital_images/large/2025-08-06/inside-ezba-where-sustainability-meets-tradition-in-abu-dhabi-s-liwa-desert-1754463167-7210.jpg"
-      alt="A traditional Emirati majlis with patterned carpets and coffee"
-      label="The warmth of a majlis"
-      credit="Photo: Travels Dubai"
-    />
-
-
-<CulturePhoto
-  src={alSaduImage}
-  alt="Traditional Emirati Al Sadu weaving"
-  label="Threads of heritage"
-  credit="Photo: add the original photographer/source"
- />
-
-
-    <CulturePhoto
-      src="https://media.assettype.com/gulfnews/import/2016/7/28/1_16a080e6d3b.1869896_2107677495_16a080e6d3b_large.jpg?auto=format%2Ccompress&enlarge=true&fit=max&h=675&w=1200"
-      alt="Traditional palm-frond weaving at a Liwa festival"
-      label="Crafts of Liwa"
-      credit="Photo: Gulf News"
-    />
-  </div>
-</section>
-
-
-            <section className="uae-introduction">
-              <div>
-                <span className="globe-section-label">
-                  A PLACE WITH A STORY
-                </span>
-                <h2>Welcome to our home, the UAE.</h2>
-              </div>
-              <p>
-                This is a space to explore the United Arab Emirates
-                beyond its famous skylines: its landscapes, communities,
-                heritage, traditions, creativity and everyday life.
-                Every corner has something to teach us.
-              </p>
-            </section>
-
-            <section className="uae-featured-region">
-            <div className="uae-region-art">
-  <img
-    src={alDhafraImage}
-    alt="The historic oasis and desert landscape of Liwa, Al Dhafra"
-  />
-  <small className="uae-photo-credit">
-    Photo: <a href="SOURCE_URL" target="_blank" rel="noreferrer">
-      Image source
-    </a>
-  </small>
-</div>
-              <div className="uae-region-copy">
-                <span className="globe-section-label">
-                  OUR FEATURED REGION
-                </span>
-                <h2>Al Dhafra</h2>
-                <p>
-                  A region of vast desert landscapes, oases,
-                  coastal communities and deep-rooted heritage.
-                  Discover the places, people and traditions that
-                  make Al Dhafra special.
-                </p>
-                <div className="uae-mini-tags">
-                  <span>Liwa</span>
-                  <span>Madinat Zayed</span>
-                  <span>Desert heritage</span>
-                  <span>Coastal life</span>
-                </div>
-              </div>
-            </section>
-
-            <section className="uae-festival-section">
-              <div className="uae-section-heading">
-                <span className="globe-section-label">
-                  STEP INTO THE DESERT
-                </span>
-                <h2>A virtual Liwa Festival ✧</h2>
-                <p>
-                  Explore the festival through its places, heritage
-                  and experiences, wherever you are.
-                </p>
-              </div>
-
-              <div className="festival-explorer">
-                <div className="festival-tabs">
-                  <button
-                    className={festivalStop === "village" ? "active" : ""}
-                    onClick={() => setFestivalStop("village")}
-                  >
-                    🏘️ Village
-                  </button>
-                  <button
-                    className={festivalStop === "moreeb" ? "active" : ""}
-                    onClick={() => setFestivalStop("moreeb")}
-                  >
-                    🏜️ Tal Moreeb
-                  </button>
-                  <button
-                    className={festivalStop === "heritage" ? "active" : ""}
-                    onClick={() => setFestivalStop("heritage")}
-                  >
-                    🧵 Heritage
-                  </button>
-                  <button
-                    className={festivalStop === "evenings" ? "active" : ""}
-                    onClick={() => setFestivalStop("evenings")}
-                  >
-                    🌙 Evenings
-                  </button>
-                </div>
-
-                <div className="festival-stop-content">
-                  <span className="festival-stop-icon">
-                    {festivalAreas[festivalStop].icon}
-                  </span>
-                  <div>
-                    <span className="globe-section-label">
-                      YOUR FESTIVAL STOP
-                    </span>
-                    <h3>{festivalAreas[festivalStop].title}</h3>
-                    <p>{festivalAreas[festivalStop].subtitle}</p>
-                    <ul>
-                      {festivalAreas[festivalStop].details.map((detail) => (
-                        <li key={detail}>{detail}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-                <p className="festival-disclaimer">
-                  A cultural discovery experience inspired by Liwa Festival.
-                  This is not a live festival schedule or an official festival
-                  booking service.
-                </p>
-              </div>
-            </section>
-
-            <section className="uae-discover-section">
-              <div className="uae-section-heading">
-                <span className="globe-section-label">
-                  THE MANY SIDES OF OUR HOME
-                </span>
-                <h2>Explore Emirati heritage</h2>
-                <p>
-                  A collection of traditions, knowledge and cultural
-                  practices to discover and celebrate.
-                </p>
-              </div>
-
-              <div className="uae-heritage-grid">
-                <article>
-                  <span>☕</span>
-                  <h3>Hospitality & majlis</h3>
-                  <p>
-                    Arabic coffee, dates, welcoming guests and the
-                    traditions of gathering together.
-                  </p>
-                </article>
-                <article>
-                  <span>🧵</span>
-                  <h3>Al Sadu & Al Talli</h3>
-                  <p>
-                    Traditional weaving and embroidery, patterns,
-                    craftsmanship and skills passed between generations.
-                  </p>
-                </article>
-                <article>
-                  <span>🦅</span>
-                  <h3>Falconry</h3>
-                  <p>
-                    Discover the history and cultural significance
-                    of falconry in the UAE.
-                  </p>
-                </article>
-                <article>
-                  <span>🐪</span>
-                  <h3>Camels & desert life</h3>
-                  <p>
-                    Explore camel heritage, desert knowledge and
-                    the relationship between people and the land.
-                  </p>
-                </article>
-                <article>
-                  <span>🎶</span>
-                  <h3>Poetry & performing arts</h3>
-                  <p>
-                    Discover Nabati poetry, traditional music,
-                    dance and storytelling.
-                  </p>
-                </article>
-                <article>
-                  <span>🌊</span>
-                  <h3>Maritime heritage</h3>
-                  <p>
-                    Learn about coastal communities, fishing,
-                    pearl diving and traditional boats.
-                  </p>
-                </article>
-              </div>
-            </section>
-
-            <section className="uae-food-section">
-              <div>
-                <span className="globe-section-label">
-                  A TASTE OF HOME
-                </span>
-                <h2>Food & hospitality</h2>
-                <p>
-                  Discover Emirati food culture, traditional dishes,
-                  dates, coffee and the stories that make sharing
-                  a meal meaningful.
-                </p>
-              </div>
-              <div className="uae-food-chips">
-                <span>🍚 Machboos</span>
-                <span>🥘 Harees</span>
-                <span>🍞 Regag</span>
-                <span>☕ Gahwa</span>
-                <span>🌴 Dates</span>
-                <span>🍯 Luqaimat</span>
-              </div>
-            </section>
-
-            <section className="uae-places-section">
-              <div className="uae-section-heading">
-                <span className="globe-section-label">
-                  PLACES & LANDSCAPES
-                </span>
-                <h2>There is so much to discover.</h2>
-              </div>
-              <div className="uae-place-grid">
-                <article>
-                  <span>🏜️</span>
-                  <h3>Liwa & the Empty Quarter</h3>
-                  <p>Desert landscapes, dunes and oasis heritage.</p>
-                </article>
-                <article>
-                  <span>🌴</span>
-                  <h3>Al Ain</h3>
-                  <p>Oases, forts and the cultural landscape of the region.</p>
-                </article>
-                <article>
-                  <span>🏛️</span>
-                  <h3>Abu Dhabi</h3>
-                  <p>Heritage, architecture, art and modern life.</p>
-                </article>
-                <article>
-                  <span>🌊</span>
-                  <h3>The coast</h3>
-                  <p>Marine heritage, islands and coastal communities.</p>
-                </article>
-              </div>
-            </section>
-
-            <section className="uae-contribute-section">
-              <span className="globe-section-label">
-                THIS IS OUR SHARED SPACE
-              </span>
-              <h2>Help tell the story of the UAE.</h2>
-              <p>
-                Have a photograph from Liwa? A family recipe?
-                A tradition you want others to know about?
-                A favourite place in the Emirates?
-              </p>
-              <div className="uae-contribute-actions">
-                <Link to="/gallery" className="soft-button">
-                  Visit the Gallery <ArrowRight size={16} />
-                </Link>
-                <Link to="/inspiration" className="soft-button">
-                  Share an idea <ArrowRight size={16} />
-                </Link>
-              </div>
-            </section>
-            <CountryContributions country={selectedPlace.country} username={username} />
-          </>
-        ) : (
-          <section className={`globe-other-country ${theme}`}>
-            <div className="other-country-banner">
-              <span>{selectedPlace.emoji}</span>
-              <span className="globe-country-kicker">
-                {isIndia ? "A LAND OF MANY STORIES" :
-                 isBangladesh ? "RIVERS, ROOTS & STORIES" :
-                 "A COMMUNITY COUNTRY SPACE"}
-              </span>
-              <h1>{selectedPlace.country}</h1>
-              <p>{selectedPlace.detail}</p>
-            </div>
-
-<div className="culture-photo-intro other-country-photo-intro">
-  <div className="culture-photo-heading">
-    <span className="globe-section-label">
-      {isIndia ? "COLOURS OF INDIA" :
-       isBangladesh ? "LIFE ALONG THE RIVERS" :
-       "A GLIMPSE OF THIS PLACE"}
-    </span>
-
-    <h2>
-      {isIndia
-        ? "A thousand colours, a thousand stories."
-        : isBangladesh
-        ? "Where rivers carry stories."
-        : "Discover the little details."}
-    </h2>
-
-    <p>
-      {isIndia
-        ? "From lively markets to music, crafts and celebrations, discover the many different worlds within India."
-        : isBangladesh
-        ? "Explore the landscapes, craftsmanship and everyday moments that make Bangladesh special."
-        : "A little visual journey through this country's culture and everyday life."}
-    </p>
-    <span className="culture-doodle doodle-one">✿</span>
-    <span className="culture-doodle doodle-two">✧</span>
-  </div>
-
-  <div className="culture-photo-grid">
-    {isIndia ? (
-      <>
-        <CulturePhoto
-          src="https://www.orientrailjourneys.com/storage/blogs/87b2aa2b12f00142848e4086b0627ddc.jpeg"
-          alt="A colourful traditional craft market in Rajasthan"
-          label="Colours of the bazaar"
-          credit="Photo: Orient Rail Journeys"
+      <div className="page">
+        <PageHeading
+          eyebrow="THINGS TO LOOK FORWARD TO"
+          title="Our Calendar"
+          description="A little space for upcoming events, activities and moments together."
         />
 
-        <CulturePhoto
-          src="https://www.goldentriangletoursinindia.com/blog_images/culture-of-rajasthan.webp"
-          alt="A traditional Rajasthani cultural performance"
-          label="Music, dance and celebration"
-          credit="Photo: Golden Triangle Tours"
-        />
-      </>
-    ) : isBangladesh ? (
-      <>
-        <CulturePhoto
-          src="https://n1info.rs/media/original_images/1682625253-bangladesh-g136406b61_1920-1024x732.jpg"
-          alt="Traditional boats on a river in Bangladesh"
-          label="Life along the rivers"
-          credit="Photo: N1"
-        />
-
-        <CulturePhoto
-          src="https://bdfashionarchive.com/wp-content/uploads/2020/07/1-Nakshi-Katha-3.jpg"
-          alt="A traditional Nakshi Kantha embroidered textile"
-          label="Stories stitched into cloth"
-          credit="Photo: Bangladesh Fashion Archive"
-        />
-      </>
-    ) : null}
-  </div>
-</div>
-
-            <div className="other-country-welcome">
-              <span className="globe-section-label">
-                DISCOVER THIS LITTLE WORLD
-              </span>
-              <h2>
-                {isIndia ? "So many cultures, one incredible country." :
-                 isBangladesh ? "A country shaped by rivers and stories." :
-                 `Welcome to ${selectedPlace.country}.`}
-              </h2>
-              <p>
-                This space is ready to grow through the people who
-                know this country. Share its traditions, local places,
-                celebrations, food, art, photographs and memories.
-              </p>
-            </div>
-
-            <div className="other-country-topics">
-              {(isIndia
-                ? [
-                    ["🎨", "Arts & textiles", "Discover regional art, textiles, crafts and creative traditions."],
-                    ["🎉", "Festivals", "Explore celebrations and the many ways communities come together."],
-                    ["🍲", "Food & flavours", "Discover regional dishes, ingredients and food stories."],
-                    ["🏛️", "Places & history", "Explore landscapes, architecture and historical places."],
-                  ]
-                : isBangladesh
-                ? [
-                    ["🌊", "Rivers & landscapes", "Discover the rivers, countryside and natural beauty."],
-                    ["🧵", "Arts & crafts", "Explore Nakshi Kantha, textiles and traditional crafts."],
-                    ["📚", "Language & literature", "Discover Bengali literature, poetry and language heritage."],
-                    ["🎉", "Festivals & traditions", "Explore celebrations, music, food and community traditions."],
-                  ]
-                : [
-                    ["🎨", "Arts & crafts", "Discover creative traditions and local crafts."],
-                    ["🎉", "Celebrations", "Explore festivals and community gatherings."],
-                    ["🍲", "Food & culture", "Share dishes, recipes and food memories."],
-                    ["📍", "Places & stories", "Discover local places and personal experiences."],
-                  ]
-              ).map(([icon, title, description]) => (
-                <article key={title}>
-                  <span>{icon}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="other-country-bottom">
-              <h2>Every story adds something.</h2>
-              <p>
-                Help this country space grow with your own memories,
-                discoveries, photographs and recommendations.
-              </p>
-              <Link to="/gallery" className="soft-button">
-                Explore the Gallery <ArrowRight size={16} />
-              </Link>
-            </div>
-            <CountryContributions country={selectedPlace.country} username={username} />
-          </section>
-        )}
+        <div className="calendar-placeholder">
+          <CalendarDays size={42} />
+          <h2>Something lovely is coming.</h2>
+          <p>Community events and important dates will appear here.</p>
+          <span>EVENTS • ACTIVITIES • MEET-UPS</span>
+        </div>
       </div>
     );
   }
 
-  
-return (
-  <div className="page globe-page">
+  // FOUNDERS' DESK
 
-    <PageHeading
-      eyebrow="LET CURIOSITY TAKE YOU PLACES"
-      title="Around the Globe"
-      description="Every place has a story. Explore the world through the people, traditions and memories that make it special."
-    />
-
-    {/* INTRODUCTION BOX */}
-    <section className="around-globe-intro">
-
-      <div className="around-globe-quote">
-        “If you can't go out into the world, let the world come to you.”
-      </div>
-
-      <h2>A world beyond distance</h2>
-
-      <p>
-        Around the Globe is a little window into the world, created
-        for those whose journeys may not always take them far from
-        home. Through cultures, traditions, celebrations, places
-        and stories shared by people across the globe, it brings
-        the world closer, one discovery at a time.
-      </p>
-
-      <p>
-        We wanted to find a way to share a little piece of our home,
-        the UAE, with you, especially knowing that some of you may
-        not always have the opportunity to visit in person. This
-        became our way of bringing our home to you, while creating
-        a space for you to introduce your homes to us too. Through
-        your stories, traditions and everyday experiences, we can
-        discover the world through one another.
-      </p>
-
-      <p>
-        Whether it's exploring a festival in another country,
-        learning about a tradition, discovering a beautiful place
-        or experiencing someone's everyday life, there's always
-        something new to discover.
-      </p>
-
-      <p className="around-globe-closing">
-        Because exploration isn't only about how far you travel.
-        It's about how much of the world you get to experience.
-      </p>
-
-    </section>
-
-    {/* SEPARATE MAP SECTION */}
-    <section className="world-map-section">
-
-        <div className="world-map-heading">
-          <div>
-            <span className="eyebrow">YOUR PASSPORT TO THE WORLD</span>
-            <h2>Where shall we go today?</h2>
-            <p>Choose a country on the map to step into its little world.</p>
-          </div>
-          <span className="map-doodle">✧ 🌍 ✧</span>
-        </div>
-
-        <WorldMap
-          countries={countries}
-          onSelect={setSelectedCountry}
+  export function FoundersDesk() {
+    return (
+      <div className="page">
+        <PageHeading
+          eyebrow="A NOTE FROM THE PEOPLE BEHIND BEYOND"
+          title="The Founders' Desk"
+          description="A little introduction to the two people who dreamed this space into being."
         />
-      </section>
 
-      <section className="country-list-section globe-country-list">
-        <div className="country-list-heading">
-          <div>
-            <span className="eyebrow">LITTLE WORLDS TO EXPLORE</span>
-            <h2>Country spaces</h2>
-          </div>
-          <span className="country-count">{countries.length} spaces</span>
+      <section className="founders-paper">
+    <span className="founders-flower">✿</span>
+    <span className="eyebrow">A LETTER FROM THE FOUNDERS</span>
+    <h2>Hello, and welcome to Beyond.</h2>
+
+      <p>Dear you,</p>
+
+    <p>
+      We are Reshma and Sivani, two teenagers who started BEYOND with a simple thought — what if circumstances didn't have to mean missing out? What if, sharing your thoughts doesn't always mean being defined by your diagnosis? What if, even on the days when going out, exploring or being part of the world feels a little harder, there was still somewhere you could go?
+    </p>
+
+    <p>
+      Somewhere you could share a little piece of your day, discover a country you've never visited, write something that's been sitting in your heart, find a new interest, or simply spend a few moments feeling part of something.
+    </p>
+
+    <p>
+    That thought became BEYOND.
+    </p>
+
+    <p>
+    We know that everyone's story is different. Some chapters are lighter, some are more complicated, and some look nothing like we imagined they would. We don't want to define anyone by those chapters. We don't want this to be a place where you are known only by what you are going through.
+    </p>
+
+    <p>
+    We want it to be a place where you can be curious, creative, silly, thoughtful, adventurous, quiet, expressive — or simply yourself.
+    </p>
+
+    <p>
+      Here, you don't have to have an extraordinary story to share. A photograph of your afternoon, a song you can't stop listening to, a memory, a little doodle, or even a hello is enough. The smallest things can become the beginning of a connection.
+    </p>
+
+    <p>
+    And while we may not have all the answers, we hope we can keep creating little opportunities to make the world feel a little closer. Because we believe there is still so much to discover, so much to experience, and so many wonderful people we have yet to meet.
+    </p>
+
+    <p>
+      Thank you for finding your way here. Whether you stay for a moment or become part of our little corner of the world, we're glad this path brought you to BEYOND.
+    </p>
+
+    <p>
+      Here's to the places we'll discover, the stories we'll share, the friendships we'll make, all the things that make life bigger than any one chapter, and 
+    </p>
+
+
+    <p className="founders-signoff">
+      With warmth, <br />
+      Reshma & Sivani ♡
+      <br />
+      The ones who go BEYOND
+          </p>
+        </section>
+      </div>
+    );
+  }
+
+
+  // ABOUT US
+
+  export function AboutUs() {
+    return (
+      <div className="page">
+        <PageHeading
+          eyebrow="THE THOUGHT BEHIND THIS SPACE"
+          title="About Beyond"
+          description="A place to discover, express, connect and go a little beyond."
+        />
+
+        <section className="about-hero">
+          <span className="about-doodle">♡ ✿ ♡</span>
+          <h2>There is more to every person than what the world sees.</h2>
+          <p>
+          BEYOND is a digital community for people around the globe living with cancer, chronic illnesses, and other long-term conditions that may limit their everyday social participation.
+  We believe that a person's circumstances should never define the size of their world.
+          </p>
+        </section>
+
+        <div className="about-grid">
+          <article className="about-card">
+            <span>✧</span>
+            <h2>Why we began</h2>
+            <p>
+            We want to create a space where people can express themselves freely, share experiences, discover interests, explore creativity, celebrate small achievements, and inspire one another beyond their conditions.
+            </p>
+          </article>
+
+          <article className="about-card">
+            <span>♡</span>
+            <h2>Our vision</h2>
+            <p>
+              A world where everyone can find a place to belong equally, express
+              themselves freely and discover new possibilities through
+              meaningful connections.
+            </p>
+          </article>
+
+          <article className="about-card">
+            <span>✿</span>
+            <h2>Our mission</h2>
+            <p>
+              To create a welcoming community that brings people together
+              through creativity, shared interests, cultural discovery and
+              everyday moments of inspiration.
+            </p>
+          </article>
+        </div>
+      </div>
+    );
+  }
+
+  // AROUND THE GLOBE
+
+
+  // AROUND THE GLOBE
+
+
+  function CulturePhoto({ src, alt, label, credit }) {
+    return (
+      <article className="culture-photo-card">
+        <div className="culture-photo-frame">
+          <img src={src} alt={alt} loading="lazy" />
+          <span className="culture-photo-doodle">✧</span>
+        </div>
+        <div className="culture-photo-caption">
+          <span>{label}</span>
+          <small>{credit}</small>
+        </div>
+      </article>
+    );
+  }
+
+  function CountryContributions({ country, username, selectedCategory = "" }) {
+    const [posts, setPosts] = useState([]);
+    const [title, setTitle] = useState("");
+    const [category, setCategory] = useState("Places");
+    const [description, setDescription] = useState("");
+    const [photo, setPhoto] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState("");
+
+    async function loadPosts() {
+      let query = supabase
+        .from("globe_posts")
+        .select("*")
+        .eq("country", country);
+
+      if (selectedCategory) {
+        query = query.eq("category", selectedCategory);
+      }
+
+      const { data, error } = await query
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        setMessage("We couldn't load contributions just now.");
+        console.error("Globe posts:", error);
+        return;
+      }
+
+      setPosts(data || []);
+    }
+
+    useEffect(() => {
+      if (country) loadPosts();
+    }, [country]);
+
+    async function submitContribution(event) {
+      event.preventDefault();
+
+      if (!title.trim()) {
+        setMessage("Please add a title.");
+        return;
+      }
+
+      if (!username?.trim()) {
+        setMessage("Please sign in to share a contribution.");
+        return;
+      }
+
+      setLoading(true);
+      setMessage("");
+
+      let photoUrl = null;
+
+      try {
+        if (photo) {
+          if (!photo.type.startsWith("image/")) {
+            throw new Error("Please choose an image file.");
+          }
+
+          if (photo.size > 5 * 1024 * 1024) {
+            throw new Error("Please choose an image smaller than 5 MB.");
+          }
+
+          const safeName = photo.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+          const filePath = `around-the-globe/${Date.now()}-${safeName}`;
+
+          const { error: uploadError } = await supabase.storage
+            .from("beyond-gallery")
+            .upload(filePath, photo, {
+              contentType: photo.type,
+              upsert: false,
+            });
+
+          if (uploadError) throw uploadError;
+
+          const { data: urlData } = supabase.storage
+            .from("beyond-gallery")
+            .getPublicUrl(filePath);
+
+          photoUrl = urlData.publicUrl;
+        }
+
+        const { error: insertError } = await supabase
+          .from("globe_posts")
+          .insert({
+            country,
+            category,
+            title: title.trim(),
+            description: description.trim() || null,
+            photo_url: photoUrl,
+            pseudonym: username.trim(),
+            created_at: new Date().toISOString(),
+          });
+
+        if (insertError) throw insertError;
+
+        setTitle("");
+        setCategory("Places");
+        setDescription("");
+        setPhoto(null);
+        setMessage("Your contribution has been shared!");
+
+        const fileInput = document.getElementById("globe-contribution-photo");
+        if (fileInput) fileInput.value = "";
+
+        await loadPosts();
+      } catch (error) {
+        console.error("Contribution error:", error);
+        setMessage(error.message || "Something went wrong. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    return (
+      <section className="globe-contributions">
+        <div className="globe-contributions-heading">
+          <span className="globe-section-eyebrow">A little piece of home</span>
+          <h2>Share with the world</h2>
+          <p>
+            Share a place, tradition, celebration or piece of creativity
+            that makes this country special to you.
+          </p>
         </div>
 
-        <div className="globe-country-cards">
-          {countries.map((place) => {
-            const theme = getCountryTheme(place.country);
+        <form className="globe-contribution-form" onSubmit={submitContribution}>
+          <label>
+            Give your contribution a title
+            <input
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder="e.g. A festival I'll always remember"
+              maxLength={100}
+              required
+            />
+          </label>
 
-            return (
-              <button
-                className={`globe-country-card ${theme} ${
-                  place.featured ? "globe-featured-country-card" : ""
-                }`}
-                key={place.country}
-                onClick={() => setSelectedCountry(place.country)}
-              >
-                <span className="globe-card-emoji">{place.emoji}</span>
-                {place.featured && (
-                  <span className="globe-card-label">✧ OUR HOME</span>
-                )}
-                <h3>{place.country}</h3>
-                <p>{place.detail}</p>
-                <span className="globe-card-link">
-                  EXPLORE THIS SPACE <ArrowRight size={14} />
+          <label>
+            What would you like to share?
+            <select
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            >
+              <option>Food</option>
+              <option>Places</option>
+              <option>Art</option>
+              <option>Festivals</option>
+            </select>
+          </label>
+
+          <label>
+            Tell us about it
+            <textarea
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              placeholder="Share the story behind it..."
+              rows={4}
+              maxLength={1500}
+            />
+          </label>
+
+          <label>
+            Add a photograph (optional, max 5 MB)
+            <input
+              id="globe-contribution-photo"
+              type="file"
+              accept="image/*"
+              onChange={(event) => setPhoto(event.target.files?.[0] || null)}
+            />
+          </label>
+
+          <button type="submit" disabled={loading}>
+            {loading ? "Sharing..." : "Share your contribution"}
+          </button>
+
+          {message && <p role="status">{message}</p>}
+        </form>
+
+        <div className="globe-contribution-list">
+          <h3>Stories from this place</h3>
+
+          {posts.length === 0 ? (
+            <p className="globe-no-contributions">
+              No stories have been shared here yet. You could be the first!
+            </p>
+          ) : (
+            <div className="globe-contribution-grid">
+              {posts.map((post) => (
+                <article className="globe-contribution-card" key={post.id}>
+                  {post.photo_url && (
+                    <img src={post.photo_url} alt={post.title} />
+                  )}
+                  <span>{post.category}</span>
+                  <h4>{post.title}</h4>
+                  {post.description && <p>{post.description}</p>}
+                  <small>Shared by {post.pseudonym}</small>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  export function AroundTheGlobe() {
+    const { username } = useOutletContext();
+
+    const starterCountries = [
+      {
+        country: "United Arab Emirates",
+        code: "UAE",
+        emoji: "🇦🇪",
+        detail: "Our home. A land of desert landscapes, deep-rooted heritage and stories worth sharing.",
+        founderSpace: true,
+        featured: true,
+      },
+      {
+        country: "India",
+        code: "IND",
+        emoji: "🇮🇳",
+        detail: "A colourful collection of regional traditions, art, celebrations and everyday stories.",
+        founderSpace: true,
+        featured: false,
+      },
+      {
+        country: "Bangladesh",
+        code: "BGD",
+        emoji: "🇧🇩",
+        detail: "Discover river life, Bengali art, literature, crafts and cultural memories.",
+        founderSpace: true,
+        featured: false,
+      },
+    ];
+
+    const [countries, setCountries] = useState(() =>
+      readLocal("beyondCountries", starterCountries)
+    );
+
+    const [selectedCountry, setSelectedCountry] = useState(null);
+    const [newCountry, setNewCountry] = useState("");
+    const [festivalStop, setFestivalStop] = useState("village");
+
+    function addCountry(countryName = newCountry) {
+      const name = countryName.trim();
+
+      if (!name) return;
+
+      const alreadyExists = countries.some(
+        (place) =>
+          place.country.toLowerCase() === name.toLowerCase()
+      );
+
+      if (alreadyExists) {
+        setSelectedCountry(
+          countries.find(
+            (place) =>
+              place.country.toLowerCase() === name.toLowerCase()
+          ).country
+        );
+        return;
+      }
+
+      const updated = [
+        ...countries,
+        {
+          country: name,
+          code: "NEW",
+          emoji: "🌍",
+          detail:
+            "A new community-created space, ready to grow through stories and discoveries.",
+          founderSpace: false,
+          featured: false,
+        },
+      ];
+
+      setCountries(updated);
+      saveLocal("beyondCountries", updated);
+      setSelectedCountry(name);
+      setNewCountry("");
+    }
+
+    const selectedPlace = countries.find(
+      (place) =>
+        place.country.toLowerCase() ===
+        (selectedCountry || "").toLowerCase()
+    );
+
+    function getCountryTheme(country) {
+      const name = country.toLowerCase();
+
+      if (name.includes("united arab emirates")) return "uae-theme";
+      if (name === "india") return "india-theme";
+      if (name === "bangladesh") return "bangladesh-theme";
+
+      return "new-country-theme";
+    }
+
+    const festivalAreas = {
+      village: {
+        title: "Liwa Village",
+        subtitle: "A place to experience the festival's heritage and community atmosphere.",
+        icon: "🏘️",
+        details: [
+          "Explore traditional crafts and cultural displays.",
+          "Discover local food, hospitality and festival experiences.",
+          "Learn about the people and stories behind the region.",
+        ],
+      },
+      moreeb: {
+        title: "Tal Moreeb",
+        subtitle: "Discover one of the most recognisable landmarks of the Liwa desert.",
+        icon: "🏜️",
+        details: [
+          "Learn about the famous Moreeb Dune.",
+          "Discover the desert landscape and its significance.",
+          "Explore the motorsport heritage associated with the festival.",
+        ],
+      },
+      heritage: {
+        title: "Heritage Corner",
+        subtitle: "A closer look at traditions passed down through generations.",
+        icon: "🧵",
+        details: [
+          "Discover Al Sadu weaving and traditional crafts.",
+          "Explore falconry and camel heritage.",
+          "Learn about Emirati hospitality, poetry and cultural practices.",
+        ],
+      },
+      evenings: {
+        title: "Festival Evenings",
+        subtitle: "The atmosphere, performances and shared moments of Liwa.",
+        icon: "🌙",
+        details: [
+          "Discover cultural performances and entertainment.",
+          "Explore the festival's evening atmosphere.",
+          "Share photographs and memories from festival visits.",
+        ],
+      },
+    };
+
+    if (selectedCountry && !selectedPlace) {
+      return (
+        <div className="page globe-country-page">
+          <button
+            className="back-link"
+            onClick={() => setSelectedCountry(null)}
+          >
+            ← Back to Around the Globe
+          </button>
+
+          <section className="globe-new-country">
+            <span>🌍</span>
+            <span className="eyebrow">A NEW LITTLE WORLD</span>
+            <h1>{selectedCountry}</h1>
+            <p>
+              This country doesn't have a Beyond space yet.
+              Would you like to help create its first little corner?
+            </p>
+            <button
+              className="soft-button"
+              onClick={() => addCountry(selectedCountry)}
+            >
+              Create this country space <Plus size={16} />
+            </button>
+          </section>
+        </div>
+      );
+    }
+
+    if (selectedPlace) {
+      const theme = getCountryTheme(selectedPlace.country);
+      const isUAE = theme === "uae-theme";
+      const isIndia = theme === "india-theme";
+      const isBangladesh = theme === "bangladesh-theme";
+
+      return (
+        <div className={`page globe-country-page ${theme}`}>
+          <button
+            className="back-link"
+            onClick={() => setSelectedCountry(null)}
+          >
+            ← Back to Around the Globe
+          </button>
+
+          {isUAE ? (
+            <>
+              <section className="uae-country-banner">
+                <div className="uae-banner-content">
+                  <span className="globe-country-kicker">
+                    ✧ OUR HOME · UNITED ARAB EMIRATES
+                  </span>
+                  <h1>The UAE</h1>
+                  <p>
+                    Between the golden dunes and the blue waters,
+                    a story of heritage, hospitality, ambition and home.
+                  </p>
+                  <div className="uae-banner-tags">
+                    <span>Heritage</span>
+                    <span>Al Dhafra</span>
+                    <span>Traditions</span>
+                    <span>Our stories</span>
+                  </div>
+                </div>
+                <div className="uae-banner-art">
+                  <span>☼</span>
+                  <span>🏜️</span>
+                  <span>✧</span>
+                </div>
+              </section>
+
+
+  <section className="culture-photo-intro uae-photo-intro">
+    <div className="culture-photo-heading">
+      <span className="globe-section-label">A GLIMPSE OF HOME</span>
+      <h2>Little moments, beautiful traditions.</h2>
+      <p>
+        Look closer. Every landscape, craft and gathering
+        has a story of its own.
+      </p>
+      <span className="culture-doodle doodle-one">✿</span>
+      <span className="culture-doodle doodle-two">☼</span>
+    </div>
+
+    <div className="culture-photo-grid uae-photo-grid">
+      <CulturePhoto
+        src="https://www.travelsdubai.com/digital_images/large/2025-08-06/inside-ezba-where-sustainability-meets-tradition-in-abu-dhabi-s-liwa-desert-1754463167-7210.jpg"
+        alt="A traditional Emirati majlis with patterned carpets and coffee"
+        label="The warmth of a majlis"
+        credit="Photo: Travels Dubai"
+      />
+
+
+  <CulturePhoto
+    src={alSaduImage}
+    alt="Traditional Emirati Al Sadu weaving"
+    label="Threads of heritage"
+    credit="Photo: add the original photographer/source"
+  />
+
+
+      <CulturePhoto
+        src="https://media.assettype.com/gulfnews/import/2016/7/28/1_16a080e6d3b.1869896_2107677495_16a080e6d3b_large.jpg?auto=format%2Ccompress&enlarge=true&fit=max&h=675&w=1200"
+        alt="Traditional palm-frond weaving at a Liwa festival"
+        label="Crafts of Liwa"
+        credit="Photo: Gulf News"
+      />
+    </div>
+  </section>
+
+
+              <section className="uae-introduction">
+                <div>
+                  <span className="globe-section-label">
+                    A PLACE WITH A STORY
+                  </span>
+                  <h2>Welcome to our home, the UAE.</h2>
+                </div>
+                <p>
+                  This is a space to explore the United Arab Emirates
+                  beyond its famous skylines: its landscapes, communities,
+                  heritage, traditions, creativity and everyday life.
+                  Every corner has something to teach us.
+                </p>
+              </section>
+
+              <section className="uae-featured-region">
+              <div className="uae-region-art">
+    <img
+      src={alDhafraImage}
+      alt="The historic oasis and desert landscape of Liwa, Al Dhafra"
+    />
+    <small className="uae-photo-credit">
+      Photo: <a href="SOURCE_URL" target="_blank" rel="noreferrer">
+        Image source
+      </a>
+    </small>
+  </div>
+                <div className="uae-region-copy">
+                  <span className="globe-section-label">
+                    OUR FEATURED REGION
+                  </span>
+                  <h2>Al Dhafra</h2>
+                  <p>
+                    A region of vast desert landscapes, oases,
+                    coastal communities and deep-rooted heritage.
+                    Discover the places, people and traditions that
+                    make Al Dhafra special.
+                  </p>
+                  <div className="uae-mini-tags">
+                    <span>Liwa</span>
+                    <span>Madinat Zayed</span>
+                    <span>Desert heritage</span>
+                    <span>Coastal life</span>
+                  </div>
+                </div>
+              </section>
+
+              <section className="uae-festival-section">
+                <div className="uae-section-heading">
+                  <span className="globe-section-label">
+                    STEP INTO THE DESERT
+                  </span>
+                  <h2>A virtual Liwa Festival ✧</h2>
+                  <p>
+                    Explore the festival through its places, heritage
+                    and experiences, wherever you are.
+                  </p>
+                </div>
+
+                <div className="festival-explorer">
+                  <div className="festival-tabs">
+                    <button
+                      className={festivalStop === "village" ? "active" : ""}
+                      onClick={() => setFestivalStop("village")}
+                    >
+                      🏘️ Village
+                    </button>
+                    <button
+                      className={festivalStop === "moreeb" ? "active" : ""}
+                      onClick={() => setFestivalStop("moreeb")}
+                    >
+                      🏜️ Tal Moreeb
+                    </button>
+                    <button
+                      className={festivalStop === "heritage" ? "active" : ""}
+                      onClick={() => setFestivalStop("heritage")}
+                    >
+                      🧵 Heritage
+                    </button>
+                    <button
+                      className={festivalStop === "evenings" ? "active" : ""}
+                      onClick={() => setFestivalStop("evenings")}
+                    >
+                      🌙 Evenings
+                    </button>
+                  </div>
+
+                  <div className="festival-stop-content">
+                    <span className="festival-stop-icon">
+                      {festivalAreas[festivalStop].icon}
+                    </span>
+                    <div>
+                      <span className="globe-section-label">
+                        YOUR FESTIVAL STOP
+                      </span>
+                      <h3>{festivalAreas[festivalStop].title}</h3>
+                      <p>{festivalAreas[festivalStop].subtitle}</p>
+                      <ul>
+                        {festivalAreas[festivalStop].details.map((detail) => (
+                          <li key={detail}>{detail}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <p className="festival-disclaimer">
+                    A cultural discovery experience inspired by Liwa Festival.
+                    This is not a live festival schedule or an official festival
+                    booking service.
+                  </p>
+                </div>
+              </section>
+
+              <section className="uae-discover-section">
+                <div className="uae-section-heading">
+                  <span className="globe-section-label">
+                    THE MANY SIDES OF OUR HOME
+                  </span>
+                  <h2>Explore Emirati heritage</h2>
+                  <p>
+                    A collection of traditions, knowledge and cultural
+                    practices to discover and celebrate.
+                  </p>
+                </div>
+
+                <div className="uae-heritage-grid">
+                  <article>
+                    <span>☕</span>
+                    <h3>Hospitality & majlis</h3>
+                    <p>
+                      Arabic coffee, dates, welcoming guests and the
+                      traditions of gathering together.
+                    </p>
+                  </article>
+                  <article>
+                    <span>🧵</span>
+                    <h3>Al Sadu & Al Talli</h3>
+                    <p>
+                      Traditional weaving and embroidery, patterns,
+                      craftsmanship and skills passed between generations.
+                    </p>
+                  </article>
+                  <article>
+                    <span>🦅</span>
+                    <h3>Falconry</h3>
+                    <p>
+                      Discover the history and cultural significance
+                      of falconry in the UAE.
+                    </p>
+                  </article>
+                  <article>
+                    <span>🐪</span>
+                    <h3>Camels & desert life</h3>
+                    <p>
+                      Explore camel heritage, desert knowledge and
+                      the relationship between people and the land.
+                    </p>
+                  </article>
+                  <article>
+                    <span>🎶</span>
+                    <h3>Poetry & performing arts</h3>
+                    <p>
+                      Discover Nabati poetry, traditional music,
+                      dance and storytelling.
+                    </p>
+                  </article>
+                  <article>
+                    <span>🌊</span>
+                    <h3>Maritime heritage</h3>
+                    <p>
+                      Learn about coastal communities, fishing,
+                      pearl diving and traditional boats.
+                    </p>
+                  </article>
+                </div>
+              </section>
+
+              <section className="uae-food-section">
+                <div>
+                  <span className="globe-section-label">
+                    A TASTE OF HOME
+                  </span>
+                  <h2>Food & hospitality</h2>
+                  <p>
+                    Discover Emirati food culture, traditional dishes,
+                    dates, coffee and the stories that make sharing
+                    a meal meaningful.
+                  </p>
+                </div>
+                <div className="uae-food-chips">
+                  <span>🍚 Machboos</span>
+                  <span>🥘 Harees</span>
+                  <span>🍞 Regag</span>
+                  <span>☕ Gahwa</span>
+                  <span>🌴 Dates</span>
+                  <span>🍯 Luqaimat</span>
+                </div>
+              </section>
+
+              <section className="uae-places-section">
+                <div className="uae-section-heading">
+                  <span className="globe-section-label">
+                    PLACES & LANDSCAPES
+                  </span>
+                  <h2>There is so much to discover.</h2>
+                </div>
+                <div className="uae-place-grid">
+                  <article>
+                    <span>🏜️</span>
+                    <h3>Liwa & the Empty Quarter</h3>
+                    <p>Desert landscapes, dunes and oasis heritage.</p>
+                  </article>
+                  <article>
+                    <span>🌴</span>
+                    <h3>Al Ain</h3>
+                    <p>Oases, forts and the cultural landscape of the region.</p>
+                  </article>
+                  <article>
+                    <span>🏛️</span>
+                    <h3>Abu Dhabi</h3>
+                    <p>Heritage, architecture, art and modern life.</p>
+                  </article>
+                  <article>
+                    <span>🌊</span>
+                    <h3>The coast</h3>
+                    <p>Marine heritage, islands and coastal communities.</p>
+                  </article>
+                </div>
+              </section>
+
+              <section className="uae-contribute-section">
+                <span className="globe-section-label">
+                  THIS IS OUR SHARED SPACE
                 </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+                <h2>Help tell the story of the UAE.</h2>
+                <p>
+                  Have a photograph from Liwa? A family recipe?
+                  A tradition you want others to know about?
+                  A favourite place in the Emirates?
+                </p>
+                <div className="uae-contribute-actions">
+                  <Link to="/gallery" className="soft-button">
+                    Visit the Gallery <ArrowRight size={16} />
+                  </Link>
+                  <Link to="/inspiration" className="soft-button">
+                    Share an idea <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </section>
+              <CountryContributions country={selectedPlace.country} username={username} />
+            </>
+          ) : (
+            <section className={`globe-other-country ${theme}`}>
+              <div className="other-country-banner">
+                <span>{selectedPlace.emoji}</span>
+                <span className="globe-country-kicker">
+                  {isIndia ? "A LAND OF MANY STORIES" :
+                  isBangladesh ? "RIVERS, ROOTS & STORIES" :
+                  "A COMMUNITY COUNTRY SPACE"}
+                </span>
+                <h1>{selectedPlace.country}</h1>
+                <p>{selectedPlace.detail}</p>
+              </div>
 
-      <section className="suggest-country-panel">
-        <span className="eyebrow">THE WORLD IS BIGGER THAN THIS</span>
-        <h2>Want to bring another country to Beyond?</h2>
+  <div className="culture-photo-intro other-country-photo-intro">
+    <div className="culture-photo-heading">
+      <span className="globe-section-label">
+        {isIndia ? "COLOURS OF INDIA" :
+        isBangladesh ? "LIFE ALONG THE RIVERS" :
+        "A GLIMPSE OF THIS PLACE"}
+      </span>
+
+      <h2>
+        {isIndia
+          ? "A thousand colours, a thousand stories."
+          : isBangladesh
+          ? "Where rivers carry stories."
+          : "Discover the little details."}
+      </h2>
+
+      <p>
+        {isIndia
+          ? "From lively markets to music, crafts and celebrations, discover the many different worlds within India."
+          : isBangladesh
+          ? "Explore the landscapes, craftsmanship and everyday moments that make Bangladesh special."
+          : "A little visual journey through this country's culture and everyday life."}
+      </p>
+      <span className="culture-doodle doodle-one">✿</span>
+      <span className="culture-doodle doodle-two">✧</span>
+    </div>
+
+    <div className="culture-photo-grid">
+      {isIndia ? (
+        <>
+          <CulturePhoto
+            src="https://www.orientrailjourneys.com/storage/blogs/87b2aa2b12f00142848e4086b0627ddc.jpeg"
+            alt="A colourful traditional craft market in Rajasthan"
+            label="Colours of the bazaar"
+            credit="Photo: Orient Rail Journeys"
+          />
+
+          <CulturePhoto
+            src="https://www.goldentriangletoursinindia.com/blog_images/culture-of-rajasthan.webp"
+            alt="A traditional Rajasthani cultural performance"
+            label="Music, dance and celebration"
+            credit="Photo: Golden Triangle Tours"
+          />
+        </>
+      ) : isBangladesh ? (
+        <>
+          <CulturePhoto
+            src="https://n1info.rs/media/original_images/1682625253-bangladesh-g136406b61_1920-1024x732.jpg"
+            alt="Traditional boats on a river in Bangladesh"
+            label="Life along the rivers"
+            credit="Photo: N1"
+          />
+
+          <CulturePhoto
+            src="https://bdfashionarchive.com/wp-content/uploads/2020/07/1-Nakshi-Katha-3.jpg"
+            alt="A traditional Nakshi Kantha embroidered textile"
+            label="Stories stitched into cloth"
+            credit="Photo: Bangladesh Fashion Archive"
+          />
+        </>
+      ) : null}
+    </div>
+  </div>
+
+              <div className="other-country-welcome">
+                <span className="globe-section-label">
+                  DISCOVER THIS LITTLE WORLD
+                </span>
+                <h2>
+                  {isIndia ? "So many cultures, one incredible country." :
+                  isBangladesh ? "A country shaped by rivers and stories." :
+                  `Welcome to ${selectedPlace.country}.`}
+                </h2>
+                <p>
+                  This space is ready to grow through the people who
+                  know this country. Share its traditions, local places,
+                  celebrations, food, art, photographs and memories.
+                </p>
+              </div>
+
+              <div className="other-country-topics">
+                {(isIndia
+                  ? [
+                      ["🎨", "Arts & textiles", "Discover regional art, textiles, crafts and creative traditions."],
+                      ["🎉", "Festivals", "Explore celebrations and the many ways communities come together."],
+                      ["🍲", "Food & flavours", "Discover regional dishes, ingredients and food stories."],
+                      ["🏛️", "Places & history", "Explore landscapes, architecture and historical places."],
+                    ]
+                  : isBangladesh
+                  ? [
+                      ["🌊", "Rivers & landscapes", "Discover the rivers, countryside and natural beauty."],
+                      ["🧵", "Arts & crafts", "Explore Nakshi Kantha, textiles and traditional crafts."],
+                      ["📚", "Language & literature", "Discover Bengali literature, poetry and language heritage."],
+                      ["🎉", "Festivals & traditions", "Explore celebrations, music, food and community traditions."],
+                    ]
+                  : [
+                      ["🎨", "Arts & crafts", "Discover creative traditions and local crafts."],
+                      ["🎉", "Celebrations", "Explore festivals and community gatherings."],
+                      ["🍲", "Food & culture", "Share dishes, recipes and food memories."],
+                      ["📍", "Places & stories", "Discover local places and personal experiences."],
+                    ]
+                ).map(([icon, title, description]) => (
+                  <article key={title}>
+                    <span>{icon}</span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+
+              <div className="other-country-bottom">
+                <h2>Every story adds something.</h2>
+                <p>
+                  Help this country space grow with your own memories,
+                  discoveries, photographs and recommendations.
+                </p>
+                <Link to="/gallery" className="soft-button">
+                  Explore the Gallery <ArrowRight size={16} />
+                </Link>
+              </div>
+              <CountryContributions country={selectedPlace.country} username={username} />
+            </section>
+          )}
+        </div>
+      );
+    }
+
+    
+  return (
+    <div className="page globe-page">
+
+      <PageHeading
+        eyebrow="LET CURIOSITY TAKE YOU PLACES"
+        title="Around the Globe"
+        description="Every place has a story. Explore the world through the people, traditions and memories that make it special."
+      />
+
+      {/* INTRODUCTION BOX */}
+      <section className="around-globe-intro">
+
+        <div className="around-globe-quote">
+          “If you can't go out into the world, let the world come to you.”
+        </div>
+
+        <h2>A world beyond distance</h2>
+
         <p>
-          Add a country space and let its people fill it with stories,
-          traditions, recommendations and discoveries.
+          Around the Globe is a little window into the world, created
+          for those whose journeys may not always take them far from
+          home. Through cultures, traditions, celebrations, places
+          and stories shared by people across the globe, it brings
+          the world closer, one discovery at a time.
         </p>
 
-        <div className="suggest-country-form">
-          <input
-            value={newCountry}
-            onChange={(e) => setNewCountry(e.target.value)}
-            placeholder="Enter a country name..."
-            aria-label="Country name"
-          />
-          <button className="soft-button" onClick={() => addCountry()}>
-            Add a country <Plus size={16} />
-          </button>
-        </div>
-      </section>
-    </div>
-  );
-}
+        <p>
+          We wanted to find a way to share a little piece of our home,
+          the UAE, with you, especially knowing that some of you may
+          not always have the opportunity to visit in person. This
+          became our way of bringing our home to you, while creating
+          a space for you to introduce your homes to us too. Through
+          your stories, traditions and everyday experiences, we can
+          discover the world through one another.
+        </p>
 
-export { Partnership };
-export { GalleryPage };
+        <p>
+          Whether it's exploring a festival in another country,
+          learning about a tradition, discovering a beautiful place
+          or experiencing someone's everyday life, there's always
+          something new to discover.
+        </p>
+
+        <p className="around-globe-closing">
+          Because exploration isn't only about how far you travel.
+          It's about how much of the world you get to experience.
+        </p>
+
+      </section>
+
+      {/* SEPARATE MAP SECTION */}
+      <section className="world-map-section">
+
+          <div className="world-map-heading">
+            <div>
+              <span className="eyebrow">YOUR PASSPORT TO THE WORLD</span>
+              <h2>Where shall we go today?</h2>
+              <p>Choose a country on the map to step into its little world.</p>
+            </div>
+            <span className="map-doodle">✧ 🌍 ✧</span>
+          </div>
+
+          <WorldMap
+            countries={countries}
+            onSelect={setSelectedCountry}
+          />
+        </section>
+
+        <section className="country-list-section globe-country-list">
+          <div className="country-list-heading">
+            <div>
+              <span className="eyebrow">LITTLE WORLDS TO EXPLORE</span>
+              <h2>Country spaces</h2>
+            </div>
+            <span className="country-count">{countries.length} spaces</span>
+          </div>
+
+          <div className="globe-country-cards">
+            {countries.map((place) => {
+              const theme = getCountryTheme(place.country);
+
+              return (
+                <button
+                  className={`globe-country-card ${theme} ${
+                    place.featured ? "globe-featured-country-card" : ""
+                  }`}
+                  key={place.country}
+                  onClick={() => setSelectedCountry(place.country)}
+                >
+                  <span className="globe-card-emoji">{place.emoji}</span>
+                  {place.featured && (
+                    <span className="globe-card-label">✧ OUR HOME</span>
+                  )}
+                  <h3>{place.country}</h3>
+                  <p>{place.detail}</p>
+                  <span className="globe-card-link">
+                    EXPLORE THIS SPACE <ArrowRight size={14} />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="suggest-country-panel">
+          <span className="eyebrow">THE WORLD IS BIGGER THAN THIS</span>
+          <h2>Want to bring another country to Beyond?</h2>
+          <p>
+            Add a country space and let its people fill it with stories,
+            traditions, recommendations and discoveries.
+          </p>
+
+          <div className="suggest-country-form">
+            <input
+              value={newCountry}
+              onChange={(e) => setNewCountry(e.target.value)}
+              placeholder="Enter a country name..."
+              aria-label="Country name"
+            />
+            <button className="soft-button" onClick={() => addCountry()}>
+              Add a country <Plus size={16} />
+            </button>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  export { Partnership };
+  export { GalleryPage };

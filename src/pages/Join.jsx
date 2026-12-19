@@ -99,20 +99,11 @@ function Join() {
     setStep((current) => Math.max(current - 1, 1));
   };
 
- const finishJoining = async () => {
+
+const finishJoining = async () => {
   setError("");
 
   try {
-    // Create a Supabase anonymous session
-    const { error: authError } =
-      await supabase.auth.signInAnonymously();
-
-    if (authError) {
-      console.error("Sign-in error:", authError);
-      setError("We could not create your account. Please try again.");
-      return;
-    }
-
     const profile = {
       pseudonym: pseudonym.trim(),
       bio: bio.trim(),
@@ -127,12 +118,26 @@ function Join() {
       ],
     };
 
+    // Save the profile before authentication starts
+    sessionStorage.setItem("beyondProfile", JSON.stringify(profile));
+
+    const { error: authError } =
+      await supabase.auth.signInAnonymously();
+
+    if (authError) {
+      console.error("Sign-in error:", authError);
+      sessionStorage.removeItem("beyondProfile");
+      setError("We could not create your account. Please try again.");
+      return;
+    }
+
     navigate("/community", { state: { profile } });
   } catch (err) {
     console.error("Joining error:", err);
     setError("Something went wrong. Please try again.");
   }
 };
+
 
   return (
     <main className="join-page">
