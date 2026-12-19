@@ -1,3 +1,4 @@
+import { supabase } from "../lib/supabase";
 import alDhafraImage from "../assets/al-dhafra.jpeg";
 import beyondLogo from "../assets/logo.png";
 import { useEffect, useState } from "react";
@@ -1000,6 +1001,205 @@ function CulturePhoto({ src, alt, label, credit }) {
   );
 }
 
+function CountryContributions({ country, username }) {
+  const [posts, setPosts] = useState([]);
+  const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("Places");
+  const [description, setDescription] = useState("");
+  const [photo, setPhoto] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  async function loadPosts() {
+    const { data, error } = await supabase
+      .from("globe_posts")
+      .select("*")
+      .eq("country", country)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      setMessage("We couldn't load contributions just now.");
+      console.error("Globe posts:", error);
+      return;
+    }
+
+    setPosts(data || []);
+  }
+
+  useEffect(() => {
+    if (country) loadPosts();
+  }, [country]);
+
+  async function submitContribution(event) {
+    event.preventDefault();
+
+    if (!title.trim()) {
+      setMessage("Please add a title.");
+      return;
+    }
+
+    if (!username?.trim()) {
+      setMessage("Please sign in to share a contribution.");
+      return;
+    }
+
+    setLoading(true);
+    setMessage("");
+
+    let photoUrl = null;
+
+    try {
+      if (photo) {
+        if (!photo.type.startsWith("image/")) {
+          throw new Error("Please choose an image file.");
+        }
+
+        if (photo.size > 5 * 1024 * 1024) {
+          throw new Error("Please choose an image smaller than 5 MB.");
+        }
+
+        const safeName = photo.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+        const filePath = `around-the-globe/${Date.now()}-${safeName}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from("beyond-gallery")
+          .upload(filePath, photo, {
+            contentType: photo.type,
+            upsert: false,
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = supabase.storage
+          .from("beyond-gallery")
+          .getPublicUrl(filePath);
+
+        photoUrl = urlData.publicUrl;
+      }
+
+      const { error: insertError } = await supabase
+        .from("globe_posts")
+        .insert({
+          country,
+          category,
+          title: title.trim(),
+          description: description.trim() || null,
+          photo_url: photoUrl,
+          pseudonym: username.trim(),
+          created_at: new Date().toISOString(),
+        });
+
+      if (insertError) throw insertError;
+
+      setTitle("");
+      setCategory("Places");
+      setDescription("");
+      setPhoto(null);
+      setMessage("Your contribution has been shared!");
+
+      const fileInput = document.getElementById("globe-contribution-photo");
+      if (fileInput) fileInput.value = "";
+
+      await loadPosts();
+    } catch (error) {
+      console.error("Contribution error:", error);
+      setMessage(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="globe-contributions">
+      <div className="globe-contributions-heading">
+        <span className="globe-section-eyebrow">A little piece of home</span>
+        <h2>Share with the world</h2>
+        <p>
+          Share a place, tradition, celebration or piece of creativity
+          that makes this country special to you.
+        </p>
+      </div>
+
+      <form className="globe-contribution-form" onSubmit={submitContribution}>
+        <label>
+          Give your contribution a title
+          <input
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            placeholder="e.g. A festival I'll always remember"
+            maxLength={100}
+            required
+          />
+        </label>
+
+        <label>
+          What would you like to share?
+          <select
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+          >
+            <option>Food</option>
+            <option>Places</option>
+            <option>Art</option>
+            <option>Festivals</option>
+          </select>
+        </label>
+
+        <label>
+          Tell us about it
+          <textarea
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            placeholder="Share the story behind it..."
+            rows={4}
+            maxLength={1500}
+          />
+        </label>
+
+        <label>
+          Add a photograph (optional, max 5 MB)
+          <input
+            id="globe-contribution-photo"
+            type="file"
+            accept="image/*"
+            onChange={(event) => setPhoto(event.target.files?.[0] || null)}
+          />
+        </label>
+
+        <button type="submit" disabled={loading}>
+          {loading ? "Sharing..." : "Share your contribution"}
+        </button>
+
+        {message && <p role="status">{message}</p>}
+      </form>
+
+      <div className="globe-contribution-list">
+        <h3>Stories from this place</h3>
+
+        {posts.length === 0 ? (
+          <p className="globe-no-contributions">
+            No stories have been shared here yet. You could be the first!
+          </p>
+        ) : (
+          <div className="globe-contribution-grid">
+            {posts.map((post) => (
+              <article className="globe-contribution-card" key={post.id}>
+                {post.photo_url && (
+                  <img src={post.photo_url} alt={post.title} />
+                )}
+                <span>{post.category}</span>
+                <h4>{post.title}</h4>
+                {post.description && <p>{post.description}</p>}
+                <small>Shared by {post.pseudonym}</small>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function AroundTheGlobe() {
   const starterCountries = [
     {
@@ -1492,6 +1692,7 @@ export function AroundTheGlobe() {
                 </Link>
               </div>
             </section>
+            <CountryContributions country={selectedPlace.country} username={username} />
           </>
         ) : (
           <section className={`globe-other-country ${theme}`}>
@@ -1626,6 +1827,7 @@ export function AroundTheGlobe() {
                 Explore the Gallery <ArrowRight size={16} />
               </Link>
             </div>
+            <CountryContributions country={selectedPlace.country} username={username} />
           </section>
         )}
       </div>
