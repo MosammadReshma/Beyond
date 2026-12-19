@@ -1548,54 +1548,115 @@ useEffect(() => {
     },
   ];
 
- const [countries, setCountries] = useState(() =>
-  readLocal("beyondCountries", starterCountries)
-);
-
+const [countries, setCountries] = useState(starterCountries);
 const [selectedCountry, setSelectedCountry] = useState(null);
+
+async function loadCountries() {
+  const { data, error } = await supabase
+    .from("globe_countries")
+    .select("country")
+    .order("country");
+
+  if (error) {
+    console.error("Could not load globe countries:", error);
+    return;
+  }
+
+  const sharedCountries = (data || []).map((item) => {
+    const existing = starterCountries.find(
+      (place) =>
+        place.country.toLowerCase() === item.country.toLowerCase()
+    );
+
+    return existing || {
+      country: item.country,
+      code: "NEW",
+      emoji: "🌍",
+      detail:
+        "A community-created space, ready to grow through stories and discoveries.",
+      founderSpace: false,
+      featured: false,
+    };
+  });
+
+  // Keep the featured countries first, followed by community countries.
+  const orderedCountries = [
+    ...starterCountries.filter((starter) =>
+      sharedCountries.some(
+        (place) => place.country === starter.country
+      )
+    ),
+    ...sharedCountries.filter(
+      (place) =>
+        !starterCountries.some(
+          (starter) => starter.country === place.country
+        )
+    ),
+  ];
+
+  setCountries(orderedCountries);
+}
+
+useEffect(() => {
+  loadCountries();
+
+  const channel = supabase
+    .channel("globe-countries-updates")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "globe_countries",
+      },
+      () => loadCountries()
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}, []);
 
 const [newCountry, setNewCountry] = useState("");
   const [festivalStop, setFestivalStop] = useState("village");
 
-  function addCountry(countryName = newCountry) {
-    const name = countryName.trim();
+ async function addCountry(countryName = newCountry) {
+  const name = countryName.trim();
 
-    if (!name) return;
+  if (!name) return;
 
-    const alreadyExists = countries.some(
-      (place) =>
-        place.country.toLowerCase() === name.toLowerCase()
+  const alreadyExists = countries.some(
+    (place) =>
+      place.country.toLowerCase() === name.toLowerCase()
+  );
+
+  if (alreadyExists) {
+    setSelectedCountry(
+      countries.find(
+        (place) =>
+          place.country.toLowerCase() === name.toLowerCase()
+      ).country
     );
-
-    if (alreadyExists) {
-      setSelectedCountry(
-        countries.find(
-          (place) =>
-            place.country.toLowerCase() === name.toLowerCase()
-        ).country
-      );
-      return;
-    }
-
-    const updated = [
-      ...countries,
-      {
-        country: name,
-        code: "NEW",
-        emoji: "🌍",
-        detail:
-          "A new community-created space, ready to grow through stories and discoveries.",
-        founderSpace: false,
-        featured: false,
-      },
-    ];
-
-    setCountries(updated);
-    saveLocal("beyondCountries", updated);
-    setSelectedCountry(name);
-    setNewCountry("");
+    return;
   }
 
+  const { error } = await supabase
+    .from("globe_countries")
+    .insert({ country: name });
+
+  // A duplicate means the country is already shared.
+  if (error && error.code !== "23505") {
+    console.error("Could not add country:", error);
+    alert("We couldn't add this country. Please try again.");
+    return;
+  }
+
+  await loadCountries();
+  setSelectedCountry(name);
+  setNewCountry("");
+}
+   
   const selectedPlace = countries.find(
     (place) =>
       place.country.toLowerCase() ===
