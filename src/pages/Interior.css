@@ -3261,3 +3261,543 @@
   height: 100%;
   object-fit: cover;
 }
+/* Around the Globe — category cards */
+.globe-category-picker {
+  display: block !important;
+  width: 100%;
+  margin: 30px 0 !important;
+}
+
+.globe-category-label {
+  display: block;
+  margin-bottom: 16px;
+  color: #59466e !important;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.globe-category-tiles {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.globe-category-tiles .globe-category-tile {
+  appearance: none;
+  min-height: 155px;
+  padding: 22px 12px !important;
+  border: 1px solid #e3d4f0 !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, #fffaff, #f1e8fa) !important;
+  color: #59466e !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 5px 16px rgba(100, 75, 125, 0.09);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.globe-category-tiles .globe-category-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(100, 75, 125, 0.15);
+}
+
+.globe-category-tiles .globe-category-tile.active {
+  border: 2px solid #a987cb !important;
+  background: linear-gradient(145deg, #eee1fa, #e4d4f3) !important;
+  box-shadow: 0 6px 20px rgba(120, 90, 150, 0.17);
+}
+
+.globe-category-tiles .globe-category-emoji {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.globe-category-tiles .globe-category-tile strong {
+  font-size: 16px;
+  color: #59466e !important;
+}
+
+.globe-category-tiles .globe-category-tile small {
+  font-size: 12px;
+  color: #79698a !important;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .globe-category-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================
+   AROUND THE GLOBE — CONTRIBUTION FORM
+===================================== */
+
+.globe-contributions {
+  margin: 45px auto;
+  padding: 35px;
+  max-width: 1100px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #fcf9ff, #f3ebfa);
+  border: 1px solid #eadcf4;
+  box-shadow: 0 10px 30px rgba(91, 65, 117, 0.07);
+}
+
+.globe-contributions-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.globe-contributions-heading h2 {
+  color: #59436f;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.globe-contributions-heading p {
+  color: #81718e;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.globe-section-eyebrow {
+  color: #a17dbd;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Form layout */
+.globe-contribution-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #eee3f5;
+  border-radius: 22px;
+}
+
+.globe-contribution-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #604b74;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* Title and description */
+.globe-contribution-form input:not([type="file"]),
+.globe-contribution-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 17px;
+  border: 1px solid #e5d8ee;
+  border-radius: 13px;
+  background: #fdfbff;
+  color: #51405f;
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.globe-contribution-form input:focus,
+.globe-contribution-form textarea:focus {
+  border-color: #ae8bc9;
+  box-shadow: 0 0 0 3px rgba(174, 139, 201, 0.15);
+}
+
+.globe-contribution-form textarea {
+  min-height: 135px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Photograph upload */
+.globe-contribution-form input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px dashed #c9afd9;
+  border-radius: 14px;
+  background: #faf6ff;
+  color: #79658b;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Share button */
+.globe-contribution-form button[type="submit"] {
+  align-self: center;
+  min-width: 230px;
+  padding: 15px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #9672b5, #76518f);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(118, 81, 143, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.globe-contribution-form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(118, 81, 143, 0.27);
+}
+
+.globe-contribution-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Feedback message */
+.globe-contribution-form [role="status"] {
+  text-align: center;
+  color: #70558a;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Stories section */
+.globe-contribution-list {
+  margin-top: 42px;
+}
+
+.globe-contribution-list h3 {
+  color: #59436f;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+  .globe-contributions {
+    padding: 20px 14px;
+  }
+
+  .globe-contribution-form {
+    padding: 20px 15px;
+  }
+
+  .globe-contributions-heading h2 {
+    font-size: 23px;
+  }
+}
+
+/* =====================================
+   AROUND THE GLOBE — COMMUNITY STORIES
+===================================== */
+
+.globe-contribution-list {
+  margin-top: 48px;
+  padding: 30px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #fbf8ff, #f5effa);
+  border: 1px solid #eee3f5;
+}
+
+.globe-contribution-list h3 {
+  color: #59436f;
+  font-size: 25px;
+  text-align: center;
+  margin: 0 0 28px;
+}
+
+.globe-contribution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.globe-contribution-grid article {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #eee5f3;
+  border-radius: 20px;
+  box-shadow: 0 5px 18px rgba(91, 65, 117, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.globe-contribution-grid article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px rgba(91, 65, 117, 0.13);
+}
+
+.globe-contribution-grid article img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.globe-contribution-grid article > span {
+  align-self: flex-start;
+  margin: 18px 18px 8px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: #f0e5f8;
+  color: #795b94;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.globe-contribution-grid article h4 {
+  margin: 5px 18px 9px;
+  color: #59436f;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.globe-contribution-grid article p {
+  margin: 0 18px 18px;
+  color: #776b81;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.globe-contribution-grid article small {
+  margin: auto 18px 18px;
+  padding-top: 13px;
+  border-top: 1px solid #f0e9f4;
+  color: #a08eae;
+  font-size: 12px;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+  .globe-contribution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .globe-contribution-list {
+    padding: 20px 13px;
+  }
+
+  .globe-contribution-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.topbar-profile {
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.profile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(45, 30, 55, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.profile-modal {
+  position: relative;
+  background: #fffafd;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  border-radius: 22px;
+  box-shadow: 0 12px 45px rgba(50, 30, 60, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-modal h2 {
+  color: #75558f;
+  margin: 0;
+}
+
+.profile-modal > p {
+  color: #81738a;
+  margin: 0 0 10px;
+}
+
+.profile-modal label {
+  color: #75558f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-modal input:not([type="file"]),
+.profile-modal textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #dfd0e9;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.profile-close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: #75558f;
+}
+
+.profile-photo-edit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.profile-photo-edit img,
+.profile-photo-edit > span {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee4f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+}
+
+.profile-photo-edit input {
+  display: block;
+  margin-top: 8px;
+  max-width: 220px;
+}
+
+.profile-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.profile-modal-actions button {
+  padding: 10px 17px;
+  border-radius: 20px;
+  border: 1px solid #d8c4e8;
+  background: #f1e9f7;
+  color: #75558f;
+  cursor: pointer;
+}
+
+.profile-modal-actions button:last-child {
+  background: #75558f;
+  color: white;
+}
+
+.profile-error {
+  color: #b44343 !important;
+}
+
+.profile-modal {
+  gap: 20px;
+  padding: 38px;
+}
+
+.profile-modal > h2 {
+  margin-bottom: -12px;
+}
+
+.profile-modal > p {
+  line-height: 1.6;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.profile-field label {
+  font-size: 15px;
+}
+
+.profile-field input,
+.profile-field textarea {
+  min-height: 44px;
+}
+
+.profile-hint {
+  font-size: 13px;
+  color: #96869e;
+  margin: -5px 0 2px !important;
+}
+
+.profile-edit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-edit-item input {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-edit-item button {
+  border: none;
+  background: #f4e9f1;
+  color: #936a91;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.profile-add-button {
+  align-self: flex-start;
+  border: 1px dashed #c9afd9;
+  background: #faf5fc;
+  color: #75558f;
+  padding: 9px 15px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.profile-modal-actions {
+  gap: 14px;
+  padding-top: 12px;
+}
+
+@media (max-width: 520px) {
+  .profile-modal {
+    padding: 26px 20px;
+    gap: 16px;
+  }
+}

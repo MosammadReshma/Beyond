@@ -131,6 +131,29 @@ const finishJoining = async () => {
       return;
     }
 
+    const { data: updatedUser, error: profileError } =
+  await supabase.auth.updateUser({
+    data: {
+      pseudonym: profile.pseudonym,
+      bio: profile.bio,
+    },
+  });
+
+if (profileError) {
+  console.error("Profile save error:", profileError);
+  throw profileError;
+}
+
+console.log(
+  "Saved Beyond pseudonym:",
+  updatedUser.user.user_metadata.pseudonym
+);
+
+console.log(
+  "Saved Beyond pseudonym:",
+  updatedUser.user.user_metadata.pseudonym
+);
+
     navigate("/community", { state: { profile } });
   } catch (err) {
     console.error("Joining error:", err);

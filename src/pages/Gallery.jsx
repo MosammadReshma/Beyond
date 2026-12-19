@@ -11,6 +11,7 @@ import {
   Sparkles,
   Upload,
   ArrowUpRight,
+  Trash2,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import "./Gallery.css";
@@ -41,6 +42,8 @@ export default function GalleryPage() {
   const [category, setCategory] = useState("Photography");
   const [description, setDescription] = useState("");
   const [saving, setSaving] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -85,6 +88,21 @@ export default function GalleryPage() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+  async function getCurrentUser() {
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error) {
+      console.error("Could not identify current user:", error);
+      return;
+    }
+
+    setCurrentUserId(data.user?.id || null);
+  }
+
+  getCurrentUser();
+}, []);
 
   const filteredPhotos =
     activeCategory === "All"
@@ -208,7 +226,61 @@ const { data: newPost, error: insertError } = await supabase
       setSaving(false);
     }
   }
+  async function handleDelete(photo) {
+  if (!currentUserId || photo.user_id !== currentUserId) {
+    return;
+  }
 
+  const confirmed = window.confirm(
+    "Are you sure you want to remove this creation from the Gallery? This cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  try {
+    setDeletingId(photo.id);
+    setError("");
+
+    // Delete only this user's Gallery entry.
+    const { data: deletedPost, error: deleteError } = await supabase
+      .from("gallery_posts")
+      .delete()
+      .eq("id", photo.id)
+      .eq("user_id", currentUserId)
+      .select("id")
+      .maybeSingle();
+
+    if (deleteError) throw deleteError;
+
+    if (!deletedPost) {
+      throw new Error(
+        "The photo could not be deleted. You may not have permission."
+      );
+    }
+
+    // Remove the image file from Supabase Storage.
+    if (photo.image_path) {
+      const { error: storageError } = await supabase.storage
+        .from(BUCKET_NAME)
+        .remove([photo.image_path]);
+
+      if (storageError) {
+        console.error("Image file cleanup failed:", storageError);
+      }
+    }
+
+    setPhotos((previous) =>
+      previous.filter((item) => item.id !== photo.id)
+    );
+
+    setSelected(null);
+  } catch (err) {
+    console.error("Gallery deletion error:", err);
+    setError(err.message || "The photo could not be deleted. Please try again.");
+  } finally {
+    setDeletingId(null);
+  }
+}
   return (
     <div className="page gallery-page">
       <header className="gallery-heading">
@@ -329,6 +401,16 @@ const { data: newPost, error: insertError } = await supabase
                   <span className="gallery-contributor">
                     Shared by {featuredPhoto.contributor}
                   </span>
+                  {featuredPhoto.user_id === currentUserId && (
+  <button
+    className="gallery-delete-button"
+    onClick={() => handleDelete(featuredPhoto)}
+    disabled={deletingId === featuredPhoto.id}
+  >
+    <Trash2 size={15} />
+    {deletingId === featuredPhoto.id ? "Deleting..." : "Delete my creation"}
+  </button>
+)}
                 </div>
                 <span className="gallery-featured-flower">✿</span>
               </div>
@@ -362,6 +444,16 @@ const { data: newPost, error: insertError } = await supabase
                     <span className="museum-contributor">
                       by {photo.contributor}
                     </span>
+                    {photo.user_id === currentUserId && (
+  <button
+    className="gallery-delete-button"
+    onClick={() => handleDelete(photo)}
+    disabled={deletingId === photo.id}
+  >
+    <Trash2 size={15} />
+    {deletingId === photo.id ? "Deleting..." : "Delete"}
+  </button>
+)}
                   </div>
                 </article>
               ))}
@@ -498,6 +590,16 @@ const { data: newPost, error: insertError } = await supabase
                 <h2>{selected.title}</h2>
                 {selected.description && <p>{selected.description}</p>}
                 <p>Shared by {selected.contributor}</p>
+                {selected.user_id === currentUserId && (
+  <button
+    className="gallery-delete-button"
+    onClick={() => handleDelete(selected)}
+    disabled={deletingId === selected.id}
+  >
+    <Trash2 size={15} />
+    {deletingId === selected.id ? "Deleting..." : "Delete my creation"}
+  </button>
+)}
               </div>
             </div>
           </div>

@@ -76,6 +76,7 @@ const handleLogout = async () => {
   const location = useLocation();
   const [profile, setProfile] = useState(() => getSavedProfile(location.state));
 const [menuOpen, setMenuOpen] = useState(false);
+const [profileOpen, setProfileOpen] = useState(false);
   useEffect(() => {
   const loadProfile = async () => {
     if (location.state?.profile) {
@@ -207,7 +208,11 @@ const [menuOpen, setMenuOpen] = useState(false);
             a little room for all that you are ♡
           </span>
 
-          <div className="topbar-profile">
+          <button
+  type="button"
+  className="topbar-profile"
+  onClick={() => setProfileOpen(true)}
+>
   <div className="topbar-avatar">
     {profile.photo ? (
       <img src={profile.photo} alt="Profile" />
@@ -215,15 +220,24 @@ const [menuOpen, setMenuOpen] = useState(false);
       <span>✿</span>
     )}
   </div>
-
   <span>{username}</span>
-</div>
+</button>
 
 <button onClick={handleLogout} className="logout-button">
   Log out
 </button>
         </header>
 
+{profileOpen && (
+  <ProfileEditor
+    profile={profile}
+    onClose={() => setProfileOpen(false)}
+    onSave={(updatedProfile) => {
+      setProfile(updatedProfile);
+      setProfileOpen(false);
+    }}
+  />
+)}
         <div className="interior-content">
           <Outlet context={{ profile, username }} />
         </div>
@@ -232,6 +246,199 @@ const [menuOpen, setMenuOpen] = useState(false);
           Your story is still unfolding. Keep discovering, creating and being you. ♡
         </footer>
       </main>
+    </div>
+  );
+}
+
+
+function ProfileEditor({ profile, onClose, onSave }) {
+  const [pseudonym, setPseudonym] = useState(profile.pseudonym || "");
+  const [bio, setBio] = useState(profile.bio || "");
+  const [interests, setInterests] = useState(profile.interests || []);
+  const [purposes, setPurposes] = useState(profile.purposes || []);
+  const [photo, setPhoto] = useState(profile.photo || "");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image file.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => setPhoto(reader.result);
+    reader.readAsDataURL(file);
+  };
+
+  const updateItem = (setter, items, index, value) => {
+    setter(items.map((item, i) => i === index ? value : item));
+  };
+
+  const addItem = (setter, items) => {
+    setter([...items, ""]);
+  };
+
+  const removeItem = (setter, items, index) => {
+    setter(items.filter((_, i) => i !== index));
+  };
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setError("");
+
+    const updatedProfile = {
+      ...profile,
+      pseudonym: pseudonym.trim(),
+      bio: bio.trim(),
+      photo,
+      interests: interests.map(item => item.trim()).filter(Boolean),
+      purposes: purposes.map(item => item.trim()).filter(Boolean),
+    };
+
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({
+        data: {
+          pseudonym: updatedProfile.pseudonym,
+          bio: updatedProfile.bio,
+          interests: updatedProfile.interests,
+          purposes: updatedProfile.purposes,
+        },
+      });
+
+      if (updateError) throw updateError;
+
+      sessionStorage.setItem(
+        "beyondProfile",
+        JSON.stringify(updatedProfile)
+      );
+
+      onSave(updatedProfile);
+    } catch (err) {
+      console.error("Profile update failed:", err);
+      setError("We couldn't save your changes. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="profile-modal-overlay">
+      <form className="profile-modal" onSubmit={handleSave}>
+        <button
+          type="button"
+          className="profile-close"
+          onClick={onClose}
+        >
+          ×
+        </button>
+
+        <span className="eyebrow">YOUR LITTLE CORNER</span>
+        <h2>My Profile ♡</h2>
+        <p>Edit your details whenever you like.</p>
+
+        <div className="profile-photo-edit">
+          {photo ? <img src={photo} alt="Your profile" /> : <span>✿</span>}
+          <label>
+            Change picture
+            <input type="file" accept="image/*" onChange={handlePhotoChange} />
+          </label>
+        </div>
+
+        <div className="profile-field">
+          <label>Pseudonym</label>
+          <input
+            value={pseudonym}
+            onChange={(e) => setPseudonym(e.target.value)}
+            maxLength={30}
+            required
+          />
+        </div>
+
+        <div className="profile-field">
+          <label>About me</label>
+          <textarea
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+            rows={3}
+          />
+        </div>
+
+        <div className="profile-field">
+          <label>My interests</label>
+          <p className="profile-hint">Change, add or remove your interests.</p>
+
+          {interests.map((item, index) => (
+            <div className="profile-edit-item" key={index}>
+              <input
+                value={item}
+                onChange={(e) =>
+                  updateItem(setInterests, interests, index, e.target.value)
+                }
+                placeholder="Your interest"
+              />
+              <button
+                type="button"
+                onClick={() => removeItem(setInterests, interests, index)}
+              >
+                ×
+              </button>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            className="profile-add-button"
+            onClick={() => addItem(setInterests, interests)}
+          >
+            + Add an interest
+          </button>
+        </div>
+
+        <div className="profile-field">
+          <label>What I'm here for</label>
+          <p className="profile-hint">You can update your reasons for joining.</p>
+
+          {purposes.map((item, index) => (
+            <div className="profile-edit-item" key={index}>
+              <input
+                value={item}
+                onChange={(e) =>
+                  updateItem(setPurposes, purposes, index, e.target.value)
+                }
+                placeholder="What you're here for"
+              />
+              <button
+                type="button"
+                onClick={() => removeItem(setPurposes, purposes, index)}
+              >
+                ×
+              </button>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            className="profile-add-button"
+            onClick={() => addItem(setPurposes, purposes)}
+          >
+            + Add a purpose
+          </button>
+        </div>
+
+        {error && <p className="profile-error">{error}</p>}
+
+        <div className="profile-modal-actions">
+          <button type="button" onClick={onClose}>Cancel</button>
+          <button type="submit" disabled={saving}>
+            {saving ? "Saving..." : "Save changes ♡"}
+          </button>
+        </div>
+      </form>
     </div>
   );
 }
@@ -1099,17 +1306,28 @@ const filteredPosts = posts.filter(
       return;
     }
 
-    if (!username?.trim()) {
-      setMessage("Please sign in to share a contribution.");
-      return;
-    }
-
     setLoading(true);
     setMessage("");
 
     let photoUrl = null;
 
     try {
+      const {
+  data: { user },
+  error: userError,
+} = await supabase.auth.getUser();
+
+if (userError || !user) {
+  throw new Error("Your community session could not be found. Please return to the Commons and try again.");
+}
+
+const savedProfile = getSavedProfile();
+
+const contributorName =
+  username?.trim() ||
+  savedProfile.pseudonym?.trim() ||
+  user.user_metadata?.pseudonym?.trim() ||
+  "Beyond community member";
       if (photo) {
         if (!photo.type.startsWith("image/")) {
           throw new Error("Please choose an image file.");
@@ -1146,7 +1364,7 @@ const filteredPosts = posts.filter(
           title: title.trim(),
           description: description.trim() || null,
           photo_url: photoUrl,
-          pseudonym: username.trim(),
+          pseudonym: contributorName,
           created_at: new Date().toISOString(),
         });
 

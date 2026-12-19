@@ -766,3 +766,26 @@
     font-size: 0.9rem;
   }
 }
+.gallery-delete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 8px 13px;
+  border: 1px solid #e8cbd8;
+  border-radius: 20px;
+  background: #fff7fa;
+  color: #a45f7d;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.gallery-delete-button:hover {
+  background: #f9e6ee;
+}
+
+.gallery-delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
