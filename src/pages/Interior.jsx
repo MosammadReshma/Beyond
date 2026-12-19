@@ -9,6 +9,7 @@ import {
   Outlet,
   useLocation,
   useOutletContext,
+  useNavigate,
 } from "react-router-dom";
 import {
   Home, Image, BookOpen, Lightbulb, CalendarDays,
@@ -59,20 +60,71 @@ function getSavedProfile(locationState) {
 
 
 export function InteriorLayout() {
-  const location = useLocation();
-  const profile = getSavedProfile(location.state);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
+const handleLogout = async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    console.error("Logout failed:", error);
+    return;
+  }
+
+  sessionStorage.removeItem("beyondProfile");
+  navigate("/join", { replace: true });
+};
+  const location = useLocation();
+  const [profile, setProfile] = useState(() => getSavedProfile(location.state));
+const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
+  const loadProfile = async () => {
     if (location.state?.profile) {
+      const savedProfile = location.state.profile;
+
+      setProfile(savedProfile);
       sessionStorage.setItem(
         "beyondProfile",
-        JSON.stringify(location.state.profile)
+        JSON.stringify(savedProfile)
       );
+      return;
     }
-  }, [location.state]);
 
-  const username = profile.pseudonym || "friend";
+    const cachedProfile = getSavedProfile(null);
+
+    const { data: { user }, error } = await supabase.auth.getUser();
+
+    if (error) {
+      console.error("Could not retrieve profile:", error);
+    }
+
+    const metadata = user?.user_metadata || {};
+
+    const recoveredProfile = {
+  ...cachedProfile,
+  pseudonym:
+    location.state?.profile?.pseudonym ||
+    metadata.pseudonym ||
+    cachedProfile.pseudonym ||
+    "",
+  bio:
+    location.state?.profile?.bio ||
+    metadata.bio ||
+    cachedProfile.bio ||
+    "",
+};
+
+    setProfile(recoveredProfile);
+
+    sessionStorage.setItem(
+      "beyondProfile",
+      JSON.stringify(recoveredProfile)
+    );
+  };
+
+  loadProfile();
+}, [location.state]);
+
+  const username = profile.pseudonym || "";
 
   return (
     <div className="interior">
@@ -156,16 +208,20 @@ export function InteriorLayout() {
           </span>
 
           <div className="topbar-profile">
-            <span>{username}</span>
+  <div className="topbar-avatar">
+    {profile.photo ? (
+      <img src={profile.photo} alt="Profile" />
+    ) : (
+      <span>✿</span>
+    )}
+  </div>
 
-            <div className="tiny-avatar">
-              {profile.photo ? (
-                <img src={profile.photo} alt="Profile" />
-              ) : (
-                <UserRound size={17} />
-              )}
-            </div>
-          </div>
+  <span>{username}</span>
+</div>
+
+<button onClick={handleLogout} className="logout-button">
+  Log out
+</button>
         </header>
 
         <div className="interior-content">
@@ -221,7 +277,7 @@ export function Commons() {
   );
   const [newPost, setNewPost] = useState("");
 
-  const firstName = username === "friend" ? "there" : username;
+  const firstName = username;
 
   function shareWithEveryone() {
     if (!newPost.trim()) return;
@@ -1011,6 +1067,9 @@ function CountryContributions({ country, username }) {
   const [photo, setPhoto] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+const filteredPosts = posts.filter(
+  (post) => post.category === category
+);
 
   async function loadPosts() {
     const { data, error } = await supabase
@@ -1134,18 +1193,33 @@ function CountryContributions({ country, username }) {
           />
         </label>
 
-        <label>
-          What would you like to share?
-          <select
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-          >
-            <option>Food</option>
-            <option>Places</option>
-            <option>Art</option>
-            <option>Festivals</option>
-          </select>
-        </label>
+<div className="globe-category-picker">
+  <span className="globe-category-label">
+    What would you like to share?
+  </span>
+
+  <div className="globe-category-tiles">
+    {[
+      { name: "Food", emoji: "🍲", detail: "Recipes & flavours" },
+      { name: "Places", emoji: "🏞️", detail: "Places & landscapes" },
+      { name: "Art", emoji: "🎨", detail: "Creativity & crafts" },
+      { name: "Festivals", emoji: "🎉", detail: "Celebrations & traditions" },
+    ].map((item) => (
+      <button
+        type="button"
+        key={item.name}
+        className={`globe-category-tile ${
+          category === item.name ? "active" : ""
+        }`}
+        onClick={() => setCategory(item.name)}
+      >
+        <span className="globe-category-emoji">{item.emoji}</span>
+        <strong>{item.name}</strong>
+        <small>{item.detail}</small>
+      </button>
+    ))}
+  </div>
+</div>
 
         <label>
           Tell us about it
@@ -1176,15 +1250,14 @@ function CountryContributions({ country, username }) {
       </form>
 
       <div className="globe-contribution-list">
-        <h3>Stories from this place</h3>
-
-        {posts.length === 0 ? (
+       <h3>Stories in {category}</h3>
+        {filteredPosts.length === 0 ? (
           <p className="globe-no-contributions">
             No stories have been shared here yet. You could be the first!
           </p>
         ) : (
           <div className="globe-contribution-grid">
-            {posts.map((post) => (
+           {filteredPosts.map((post) => (
               <article className="globe-contribution-card" key={post.id}>
                 {post.photo_url && (
                   <img src={post.photo_url} alt={post.title} />
@@ -1203,6 +1276,34 @@ function CountryContributions({ country, username }) {
 }
 
 export function AroundTheGlobe() {
+   const [username, setUsername] = useState(
+  () => getSavedProfile().pseudonym || ""
+);
+
+useEffect(() => {
+  let active = true;
+
+  async function loadUsername() {
+    const savedProfile = getSavedProfile();
+
+    const { data: { user } } = await supabase.auth.getUser();
+
+    const pseudonym =
+      savedProfile.pseudonym ||
+      user?.user_metadata?.pseudonym ||
+      "";
+
+    if (active) {
+      setUsername(pseudonym);
+    }
+  }
+
+  loadUsername();
+
+  return () => {
+    active = false;
+  };
+}, []);
   const starterCountries = [
     {
       country: "United Arab Emirates",
@@ -1230,12 +1331,13 @@ export function AroundTheGlobe() {
     },
   ];
 
-  const [countries, setCountries] = useState(() =>
-    readLocal("beyondCountries", starterCountries)
-  );
+ const [countries, setCountries] = useState(() =>
+  readLocal("beyondCountries", starterCountries)
+);
 
-  const [selectedCountry, setSelectedCountry] = useState(null);
-  const [newCountry, setNewCountry] = useState("");
+const [selectedCountry, setSelectedCountry] = useState(null);
+
+const [newCountry, setNewCountry] = useState("");
   const [festivalStop, setFestivalStop] = useState("village");
 
   function addCountry(countryName = newCountry) {
@@ -1918,9 +2020,10 @@ return (
           {countries.map((place) => {
             const theme = getCountryTheme(place.country);
 
-            return (
-              <button
-                className={`globe-country-card ${theme} ${
+return (
+  <button
+    type="button"
+    className={`globe-country-card ${theme} ${
                   place.featured ? "globe-featured-country-card" : ""
                 }`}
                 key={place.country}
